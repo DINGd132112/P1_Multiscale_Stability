@@ -1,0 +1,1513 @@
+{
+  "dataset": "psm",
+  "baseline": "ae",
+  "baseline_config": {
+    "window": 8,
+    "hidden": [
+      32,
+      16
+    ],
+    "latent": 4,
+    "epochs": 3,
+    "batch_size": 2048,
+    "lr": 0.001
+  },
+  "seed": 42,
+  "device": "cuda",
+  "bundle": {
+    "dataset": "psm",
+    "display_name": "PSM",
+    "n_features": 25,
+    "n_fit": 79489,
+    "n_val": 26496,
+    "n_calib": 26496,
+    "n_test": 87841,
+    "n_test_positive": 24381,
+    "split": {
+      "fit": {
+        "start": 0,
+        "stop": 79489,
+        "n_rows": 79489
+      },
+      "val": {
+        "start": 79489,
+        "stop": 105985,
+        "n_rows": 26496
+      },
+      "calib": {
+        "start": 105985,
+        "stop": 132481,
+        "n_rows": 26496
+      },
+      "test": {
+        "start": 0,
+        "stop": 87841,
+        "n_rows": 87841,
+        "official_split": true
+      },
+      "n_train_effective": 132481,
+      "warmup_drop": 0,
+      "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+    },
+    "cache_hit": true,
+    "cache_file": "psm_ef3e2792770c575e.npz",
+    "raw": {
+      "train_rows_raw": 132481,
+      "test_rows": 87841,
+      "warmup_drop_rows": 0
+    },
+    "raw_sha256": {
+      "train_sha256": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+      "test_sha256": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+      "label_sha256": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+    },
+    "cache_key": "ef3e2792770c575e"
+  },
+  "timing": {
+    "fit_seconds": 0.517,
+    "score_seconds": 0.244
+  },
+  "metrics_primary": {
+    "n_steps": 87841,
+    "n_positive": 24381,
+    "anomaly_rate": 0.27755831559294636,
+    "merge_gap": 0,
+    "auroc": 0.7067652417054592,
+    "auprc_ap": 0.5436732191399637,
+    "auprc_trapz": 0.5436637735620541,
+    "threshold_source": "calibration_split",
+    "target_fpr": 0.01,
+    "realized_calibration_fpr": 0.010001509661835748,
+    "threshold": 5.5859904289245605,
+    "precision": 0.5439666716262461,
+    "recall": 0.2999056642467495,
+    "f1": 0.3866430478809191,
+    "tp": 7312,
+    "fp": 6130,
+    "fn": 17069,
+    "tn": 57330,
+    "n_events": 72,
+    "n_detected": 41,
+    "event_recall": 0.5694444444444444,
+    "first_detection_delays": [
+      95,
+      185,
+      1,
+      21,
+      2,
+      2,
+      0,
+      0,
+      1,
+      253,
+      3093,
+      1,
+      1,
+      0,
+      5,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      112,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      10,
+      0,
+      1,
+      8,
+      10,
+      0,
+      50
+    ],
+    "mean_first_detection_delay": 94.46341463414635,
+    "median_first_detection_delay": 1.0,
+    "max_first_detection_delay": 3093.0,
+    "missed_events": [
+      {
+        "start": 89,
+        "end": 91,
+        "length": 3
+      },
+      {
+        "start": 2609,
+        "end": 2609,
+        "length": 1
+      },
+      {
+        "start": 3000,
+        "end": 3002,
+        "length": 3
+      },
+      {
+        "start": 3793,
+        "end": 3795,
+        "length": 3
+      },
+      {
+        "start": 4440,
+        "end": 4443,
+        "length": 4
+      },
+      {
+        "start": 5167,
+        "end": 5167,
+        "length": 1
+      },
+      {
+        "start": 7397,
+        "end": 7398,
+        "length": 2
+      },
+      {
+        "start": 7799,
+        "end": 8148,
+        "length": 350
+      },
+      {
+        "start": 15213,
+        "end": 15213,
+        "length": 1
+      },
+      {
+        "start": 15630,
+        "end": 15987,
+        "length": 358
+      },
+      {
+        "start": 17530,
+        "end": 17532,
+        "length": 3
+      },
+      {
+        "start": 17564,
+        "end": 17567,
+        "length": 4
+      },
+      {
+        "start": 26853,
+        "end": 26859,
+        "length": 7
+      },
+      {
+        "start": 33884,
+        "end": 33898,
+        "length": 15
+      },
+      {
+        "start": 33967,
+        "end": 33969,
+        "length": 3
+      },
+      {
+        "start": 33987,
+        "end": 33989,
+        "length": 3
+      },
+      {
+        "start": 35623,
+        "end": 35702,
+        "length": 80
+      },
+      {
+        "start": 38424,
+        "end": 38466,
+        "length": 43
+      },
+      {
+        "start": 41957,
+        "end": 41958,
+        "length": 2
+      },
+      {
+        "start": 44757,
+        "end": 45153,
+        "length": 397
+      },
+      {
+        "start": 47225,
+        "end": 47248,
+        "length": 24
+      },
+      {
+        "start": 47279,
+        "end": 47318,
+        "length": 40
+      },
+      {
+        "start": 65894,
+        "end": 65934,
+        "length": 41
+      },
+      {
+        "start": 68805,
+        "end": 68828,
+        "length": 24
+      },
+      {
+        "start": 68860,
+        "end": 68897,
+        "length": 38
+      },
+      {
+        "start": 72423,
+        "end": 72533,
+        "length": 111
+      },
+      {
+        "start": 74477,
+        "end": 74477,
+        "length": 1
+      },
+      {
+        "start": 76537,
+        "end": 76537,
+        "length": 1
+      },
+      {
+        "start": 76909,
+        "end": 77065,
+        "length": 157
+      },
+      {
+        "start": 78365,
+        "end": 78763,
+        "length": 399
+      },
+      {
+        "start": 82581,
+        "end": 82850,
+        "length": 270
+      }
+    ],
+    "n_normal_steps": 63460,
+    "fp_steps": 6130,
+    "far_per_10k_normal": 965.9628112196659,
+    "n_alarm_events": 279,
+    "fp_alarm_events": 127,
+    "anomaly_step_coverage": 0.2999056642467495
+  },
+  "metrics_by_fpr": {
+    "fpr_0.001": {
+      "n_steps": 87841,
+      "n_positive": 24381,
+      "anomaly_rate": 0.27755831559294636,
+      "merge_gap": 0,
+      "auroc": 0.7067652417054592,
+      "auprc_ap": 0.5436732191399637,
+      "auprc_trapz": 0.5436637735620541,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.001,
+      "realized_calibration_fpr": 0.0010190217391304348,
+      "threshold": 9.110527038574219,
+      "precision": 0.963855421686747,
+      "recall": 0.016406217956605552,
+      "f1": 0.032263268269075655,
+      "tp": 400,
+      "fp": 15,
+      "fn": 23981,
+      "tn": 63445,
+      "n_events": 72,
+      "n_detected": 29,
+      "event_recall": 0.4027777777777778,
+      "first_detection_delays": [
+        95,
+        1,
+        21,
+        2,
+        2,
+        0,
+        0,
+        253,
+        3093,
+        1,
+        1,
+        0,
+        5,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        466,
+        263,
+        96,
+        0,
+        1,
+        13,
+        0,
+        1161
+      ],
+      "mean_first_detection_delay": 188.93103448275863,
+      "median_first_detection_delay": 1.0,
+      "max_first_detection_delay": 3093.0,
+      "missed_events": [
+        {
+          "start": 89,
+          "end": 91,
+          "length": 3
+        },
+        {
+          "start": 2609,
+          "end": 2609,
+          "length": 1
+        },
+        {
+          "start": 3000,
+          "end": 3002,
+          "length": 3
+        },
+        {
+          "start": 3793,
+          "end": 3795,
+          "length": 3
+        },
+        {
+          "start": 4440,
+          "end": 4443,
+          "length": 4
+        },
+        {
+          "start": 4875,
+          "end": 5155,
+          "length": 281
+        },
+        {
+          "start": 5167,
+          "end": 5167,
+          "length": 1
+        },
+        {
+          "start": 7397,
+          "end": 7398,
+          "length": 2
+        },
+        {
+          "start": 7799,
+          "end": 8148,
+          "length": 350
+        },
+        {
+          "start": 15213,
+          "end": 15213,
+          "length": 1
+        },
+        {
+          "start": 15248,
+          "end": 15251,
+          "length": 4
+        },
+        {
+          "start": 15630,
+          "end": 15987,
+          "length": 358
+        },
+        {
+          "start": 17530,
+          "end": 17532,
+          "length": 3
+        },
+        {
+          "start": 17564,
+          "end": 17567,
+          "length": 4
+        },
+        {
+          "start": 26853,
+          "end": 26859,
+          "length": 7
+        },
+        {
+          "start": 33884,
+          "end": 33898,
+          "length": 15
+        },
+        {
+          "start": 33919,
+          "end": 33919,
+          "length": 1
+        },
+        {
+          "start": 33967,
+          "end": 33969,
+          "length": 3
+        },
+        {
+          "start": 33987,
+          "end": 33989,
+          "length": 3
+        },
+        {
+          "start": 35623,
+          "end": 35702,
+          "length": 80
+        },
+        {
+          "start": 38424,
+          "end": 38466,
+          "length": 43
+        },
+        {
+          "start": 41957,
+          "end": 41958,
+          "length": 2
+        },
+        {
+          "start": 44757,
+          "end": 45153,
+          "length": 397
+        },
+        {
+          "start": 47225,
+          "end": 47248,
+          "length": 24
+        },
+        {
+          "start": 47279,
+          "end": 47318,
+          "length": 40
+        },
+        {
+          "start": 54337,
+          "end": 54339,
+          "length": 3
+        },
+        {
+          "start": 55525,
+          "end": 56524,
+          "length": 1000
+        },
+        {
+          "start": 57501,
+          "end": 57503,
+          "length": 3
+        },
+        {
+          "start": 65641,
+          "end": 65642,
+          "length": 2
+        },
+        {
+          "start": 65741,
+          "end": 65742,
+          "length": 2
+        },
+        {
+          "start": 65765,
+          "end": 65780,
+          "length": 16
+        },
+        {
+          "start": 65812,
+          "end": 65831,
+          "length": 20
+        },
+        {
+          "start": 65894,
+          "end": 65934,
+          "length": 41
+        },
+        {
+          "start": 68805,
+          "end": 68828,
+          "length": 24
+        },
+        {
+          "start": 68860,
+          "end": 68897,
+          "length": 38
+        },
+        {
+          "start": 68904,
+          "end": 68953,
+          "length": 50
+        },
+        {
+          "start": 72423,
+          "end": 72533,
+          "length": 111
+        },
+        {
+          "start": 74477,
+          "end": 74477,
+          "length": 1
+        },
+        {
+          "start": 75977,
+          "end": 75994,
+          "length": 18
+        },
+        {
+          "start": 76537,
+          "end": 76537,
+          "length": 1
+        },
+        {
+          "start": 76909,
+          "end": 77065,
+          "length": 157
+        },
+        {
+          "start": 78365,
+          "end": 78763,
+          "length": 399
+        },
+        {
+          "start": 82581,
+          "end": 82850,
+          "length": 270
+        }
+      ],
+      "n_normal_steps": 63460,
+      "fp_steps": 15,
+      "far_per_10k_normal": 2.363693665300977,
+      "n_alarm_events": 112,
+      "fp_alarm_events": 14,
+      "anomaly_step_coverage": 0.016406217956605552
+    },
+    "fpr_0.005": {
+      "n_steps": 87841,
+      "n_positive": 24381,
+      "anomaly_rate": 0.27755831559294636,
+      "merge_gap": 0,
+      "auroc": 0.7067652417054592,
+      "auprc_ap": 0.5436732191399637,
+      "auprc_trapz": 0.5436637735620541,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.005,
+      "realized_calibration_fpr": 0.005019625603864734,
+      "threshold": 5.821676731109619,
+      "precision": 0.5465871337964361,
+      "recall": 0.296911529469669,
+      "f1": 0.384797342192691,
+      "tp": 7239,
+      "fp": 6005,
+      "fn": 17142,
+      "tn": 57455,
+      "n_events": 72,
+      "n_detected": 41,
+      "event_recall": 0.5694444444444444,
+      "first_detection_delays": [
+        95,
+        188,
+        1,
+        21,
+        2,
+        2,
+        0,
+        0,
+        1,
+        253,
+        3093,
+        1,
+        1,
+        0,
+        5,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        10,
+        0,
+        1,
+        8,
+        10,
+        0,
+        50
+      ],
+      "mean_first_detection_delay": 94.53658536585365,
+      "median_first_detection_delay": 1.0,
+      "max_first_detection_delay": 3093.0,
+      "missed_events": [
+        {
+          "start": 89,
+          "end": 91,
+          "length": 3
+        },
+        {
+          "start": 2609,
+          "end": 2609,
+          "length": 1
+        },
+        {
+          "start": 3000,
+          "end": 3002,
+          "length": 3
+        },
+        {
+          "start": 3793,
+          "end": 3795,
+          "length": 3
+        },
+        {
+          "start": 4440,
+          "end": 4443,
+          "length": 4
+        },
+        {
+          "start": 5167,
+          "end": 5167,
+          "length": 1
+        },
+        {
+          "start": 7397,
+          "end": 7398,
+          "length": 2
+        },
+        {
+          "start": 7799,
+          "end": 8148,
+          "length": 350
+        },
+        {
+          "start": 15213,
+          "end": 15213,
+          "length": 1
+        },
+        {
+          "start": 15630,
+          "end": 15987,
+          "length": 358
+        },
+        {
+          "start": 17530,
+          "end": 17532,
+          "length": 3
+        },
+        {
+          "start": 17564,
+          "end": 17567,
+          "length": 4
+        },
+        {
+          "start": 26853,
+          "end": 26859,
+          "length": 7
+        },
+        {
+          "start": 33884,
+          "end": 33898,
+          "length": 15
+        },
+        {
+          "start": 33967,
+          "end": 33969,
+          "length": 3
+        },
+        {
+          "start": 33987,
+          "end": 33989,
+          "length": 3
+        },
+        {
+          "start": 35623,
+          "end": 35702,
+          "length": 80
+        },
+        {
+          "start": 38424,
+          "end": 38466,
+          "length": 43
+        },
+        {
+          "start": 41957,
+          "end": 41958,
+          "length": 2
+        },
+        {
+          "start": 44757,
+          "end": 45153,
+          "length": 397
+        },
+        {
+          "start": 47225,
+          "end": 47248,
+          "length": 24
+        },
+        {
+          "start": 47279,
+          "end": 47318,
+          "length": 40
+        },
+        {
+          "start": 65894,
+          "end": 65934,
+          "length": 41
+        },
+        {
+          "start": 68805,
+          "end": 68828,
+          "length": 24
+        },
+        {
+          "start": 68860,
+          "end": 68897,
+          "length": 38
+        },
+        {
+          "start": 72423,
+          "end": 72533,
+          "length": 111
+        },
+        {
+          "start": 74477,
+          "end": 74477,
+          "length": 1
+        },
+        {
+          "start": 76537,
+          "end": 76537,
+          "length": 1
+        },
+        {
+          "start": 76909,
+          "end": 77065,
+          "length": 157
+        },
+        {
+          "start": 78365,
+          "end": 78763,
+          "length": 399
+        },
+        {
+          "start": 82581,
+          "end": 82850,
+          "length": 270
+        }
+      ],
+      "n_normal_steps": 63460,
+      "fp_steps": 6005,
+      "far_per_10k_normal": 946.2653640088245,
+      "n_alarm_events": 242,
+      "fp_alarm_events": 99,
+      "anomaly_step_coverage": 0.296911529469669
+    },
+    "fpr_0.01": {
+      "n_steps": 87841,
+      "n_positive": 24381,
+      "anomaly_rate": 0.27755831559294636,
+      "merge_gap": 0,
+      "auroc": 0.7067652417054592,
+      "auprc_ap": 0.5436732191399637,
+      "auprc_trapz": 0.5436637735620541,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.01,
+      "realized_calibration_fpr": 0.010001509661835748,
+      "threshold": 5.5859904289245605,
+      "precision": 0.5439666716262461,
+      "recall": 0.2999056642467495,
+      "f1": 0.3866430478809191,
+      "tp": 7312,
+      "fp": 6130,
+      "fn": 17069,
+      "tn": 57330,
+      "n_events": 72,
+      "n_detected": 41,
+      "event_recall": 0.5694444444444444,
+      "first_detection_delays": [
+        95,
+        185,
+        1,
+        21,
+        2,
+        2,
+        0,
+        0,
+        1,
+        253,
+        3093,
+        1,
+        1,
+        0,
+        5,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        10,
+        0,
+        1,
+        8,
+        10,
+        0,
+        50
+      ],
+      "mean_first_detection_delay": 94.46341463414635,
+      "median_first_detection_delay": 1.0,
+      "max_first_detection_delay": 3093.0,
+      "missed_events": [
+        {
+          "start": 89,
+          "end": 91,
+          "length": 3
+        },
+        {
+          "start": 2609,
+          "end": 2609,
+          "length": 1
+        },
+        {
+          "start": 3000,
+          "end": 3002,
+          "length": 3
+        },
+        {
+          "start": 3793,
+          "end": 3795,
+          "length": 3
+        },
+        {
+          "start": 4440,
+          "end": 4443,
+          "length": 4
+        },
+        {
+          "start": 5167,
+          "end": 5167,
+          "length": 1
+        },
+        {
+          "start": 7397,
+          "end": 7398,
+          "length": 2
+        },
+        {
+          "start": 7799,
+          "end": 8148,
+          "length": 350
+        },
+        {
+          "start": 15213,
+          "end": 15213,
+          "length": 1
+        },
+        {
+          "start": 15630,
+          "end": 15987,
+          "length": 358
+        },
+        {
+          "start": 17530,
+          "end": 17532,
+          "length": 3
+        },
+        {
+          "start": 17564,
+          "end": 17567,
+          "length": 4
+        },
+        {
+          "start": 26853,
+          "end": 26859,
+          "length": 7
+        },
+        {
+          "start": 33884,
+          "end": 33898,
+          "length": 15
+        },
+        {
+          "start": 33967,
+          "end": 33969,
+          "length": 3
+        },
+        {
+          "start": 33987,
+          "end": 33989,
+          "length": 3
+        },
+        {
+          "start": 35623,
+          "end": 35702,
+          "length": 80
+        },
+        {
+          "start": 38424,
+          "end": 38466,
+          "length": 43
+        },
+        {
+          "start": 41957,
+          "end": 41958,
+          "length": 2
+        },
+        {
+          "start": 44757,
+          "end": 45153,
+          "length": 397
+        },
+        {
+          "start": 47225,
+          "end": 47248,
+          "length": 24
+        },
+        {
+          "start": 47279,
+          "end": 47318,
+          "length": 40
+        },
+        {
+          "start": 65894,
+          "end": 65934,
+          "length": 41
+        },
+        {
+          "start": 68805,
+          "end": 68828,
+          "length": 24
+        },
+        {
+          "start": 68860,
+          "end": 68897,
+          "length": 38
+        },
+        {
+          "start": 72423,
+          "end": 72533,
+          "length": 111
+        },
+        {
+          "start": 74477,
+          "end": 74477,
+          "length": 1
+        },
+        {
+          "start": 76537,
+          "end": 76537,
+          "length": 1
+        },
+        {
+          "start": 76909,
+          "end": 77065,
+          "length": 157
+        },
+        {
+          "start": 78365,
+          "end": 78763,
+          "length": 399
+        },
+        {
+          "start": 82581,
+          "end": 82850,
+          "length": 270
+        }
+      ],
+      "n_normal_steps": 63460,
+      "fp_steps": 6130,
+      "far_per_10k_normal": 965.9628112196659,
+      "n_alarm_events": 279,
+      "fp_alarm_events": 127,
+      "anomaly_step_coverage": 0.2999056642467495
+    },
+    "fpr_0.02": {
+      "n_steps": 87841,
+      "n_positive": 24381,
+      "anomaly_rate": 0.27755831559294636,
+      "merge_gap": 0,
+      "auroc": 0.7067652417054592,
+      "auprc_ap": 0.5436732191399637,
+      "auprc_trapz": 0.5436637735620541,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.02,
+      "realized_calibration_fpr": 0.020003019323671496,
+      "threshold": 5.307272434234619,
+      "precision": 0.5364004044489383,
+      "recall": 0.3046224519092736,
+      "f1": 0.38857352133308914,
+      "tp": 7427,
+      "fp": 6419,
+      "fn": 16954,
+      "tn": 57041,
+      "n_events": 72,
+      "n_detected": 41,
+      "event_recall": 0.5694444444444444,
+      "first_detection_delays": [
+        95,
+        185,
+        1,
+        21,
+        2,
+        2,
+        0,
+        0,
+        1,
+        253,
+        711,
+        1,
+        1,
+        0,
+        5,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        17,
+        10,
+        0,
+        1,
+        8,
+        10,
+        0,
+        50
+      ],
+      "mean_first_detection_delay": 36.36585365853659,
+      "median_first_detection_delay": 1.0,
+      "max_first_detection_delay": 711.0,
+      "missed_events": [
+        {
+          "start": 89,
+          "end": 91,
+          "length": 3
+        },
+        {
+          "start": 2609,
+          "end": 2609,
+          "length": 1
+        },
+        {
+          "start": 3000,
+          "end": 3002,
+          "length": 3
+        },
+        {
+          "start": 3793,
+          "end": 3795,
+          "length": 3
+        },
+        {
+          "start": 4440,
+          "end": 4443,
+          "length": 4
+        },
+        {
+          "start": 5167,
+          "end": 5167,
+          "length": 1
+        },
+        {
+          "start": 7397,
+          "end": 7398,
+          "length": 2
+        },
+        {
+          "start": 7799,
+          "end": 8148,
+          "length": 350
+        },
+        {
+          "start": 15213,
+          "end": 15213,
+          "length": 1
+        },
+        {
+          "start": 15630,
+          "end": 15987,
+          "length": 358
+        },
+        {
+          "start": 17530,
+          "end": 17532,
+          "length": 3
+        },
+        {
+          "start": 17564,
+          "end": 17567,
+          "length": 4
+        },
+        {
+          "start": 26853,
+          "end": 26859,
+          "length": 7
+        },
+        {
+          "start": 33884,
+          "end": 33898,
+          "length": 15
+        },
+        {
+          "start": 33967,
+          "end": 33969,
+          "length": 3
+        },
+        {
+          "start": 33987,
+          "end": 33989,
+          "length": 3
+        },
+        {
+          "start": 35623,
+          "end": 35702,
+          "length": 80
+        },
+        {
+          "start": 38424,
+          "end": 38466,
+          "length": 43
+        },
+        {
+          "start": 41957,
+          "end": 41958,
+          "length": 2
+        },
+        {
+          "start": 44757,
+          "end": 45153,
+          "length": 397
+        },
+        {
+          "start": 47225,
+          "end": 47248,
+          "length": 24
+        },
+        {
+          "start": 47279,
+          "end": 47318,
+          "length": 40
+        },
+        {
+          "start": 65894,
+          "end": 65934,
+          "length": 41
+        },
+        {
+          "start": 68805,
+          "end": 68828,
+          "length": 24
+        },
+        {
+          "start": 68860,
+          "end": 68897,
+          "length": 38
+        },
+        {
+          "start": 72423,
+          "end": 72533,
+          "length": 111
+        },
+        {
+          "start": 74477,
+          "end": 74477,
+          "length": 1
+        },
+        {
+          "start": 76537,
+          "end": 76537,
+          "length": 1
+        },
+        {
+          "start": 76909,
+          "end": 77065,
+          "length": 157
+        },
+        {
+          "start": 78365,
+          "end": 78763,
+          "length": 399
+        },
+        {
+          "start": 82581,
+          "end": 82850,
+          "length": 270
+        }
+      ],
+      "n_normal_steps": 63460,
+      "fp_steps": 6419,
+      "far_per_10k_normal": 1011.5033091711314,
+      "n_alarm_events": 355,
+      "fp_alarm_events": 195,
+      "anomaly_step_coverage": 0.3046224519092736
+    },
+    "fpr_0.05": {
+      "n_steps": 87841,
+      "n_positive": 24381,
+      "anomaly_rate": 0.27755831559294636,
+      "merge_gap": 0,
+      "auroc": 0.7067652417054592,
+      "auprc_ap": 0.5436732191399637,
+      "auprc_trapz": 0.5436637735620541,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.05,
+      "realized_calibration_fpr": 0.050007548309178744,
+      "threshold": 4.828512191772461,
+      "precision": 0.4833903892481298,
+      "recall": 0.31274352979779335,
+      "f1": 0.37977835885941974,
+      "tp": 7625,
+      "fp": 8149,
+      "fn": 16756,
+      "tn": 55311,
+      "n_events": 72,
+      "n_detected": 41,
+      "event_recall": 0.5694444444444444,
+      "first_detection_delays": [
+        95,
+        182,
+        1,
+        21,
+        2,
+        2,
+        0,
+        0,
+        1,
+        253,
+        516,
+        1,
+        1,
+        0,
+        5,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        105,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        10,
+        0,
+        1,
+        5,
+        7,
+        0,
+        50
+      ],
+      "mean_first_detection_delay": 31.146341463414632,
+      "median_first_detection_delay": 1.0,
+      "max_first_detection_delay": 516.0,
+      "missed_events": [
+        {
+          "start": 89,
+          "end": 91,
+          "length": 3
+        },
+        {
+          "start": 2609,
+          "end": 2609,
+          "length": 1
+        },
+        {
+          "start": 3000,
+          "end": 3002,
+          "length": 3
+        },
+        {
+          "start": 3793,
+          "end": 3795,
+          "length": 3
+        },
+        {
+          "start": 4440,
+          "end": 4443,
+          "length": 4
+        },
+        {
+          "start": 5167,
+          "end": 5167,
+          "length": 1
+        },
+        {
+          "start": 7397,
+          "end": 7398,
+          "length": 2
+        },
+        {
+          "start": 7799,
+          "end": 8148,
+          "length": 350
+        },
+        {
+          "start": 15213,
+          "end": 15213,
+          "length": 1
+        },
+        {
+          "start": 15630,
+          "end": 15987,
+          "length": 358
+        },
+        {
+          "start": 17530,
+          "end": 17532,
+          "length": 3
+        },
+        {
+          "start": 17564,
+          "end": 17567,
+          "length": 4
+        },
+        {
+          "start": 26853,
+          "end": 26859,
+          "length": 7
+        },
+        {
+          "start": 33884,
+          "end": 33898,
+          "length": 15
+        },
+        {
+          "start": 33967,
+          "end": 33969,
+          "length": 3
+        },
+        {
+          "start": 33987,
+          "end": 33989,
+          "length": 3
+        },
+        {
+          "start": 35623,
+          "end": 35702,
+          "length": 80
+        },
+        {
+          "start": 38424,
+          "end": 38466,
+          "length": 43
+        },
+        {
+          "start": 41957,
+          "end": 41958,
+          "length": 2
+        },
+        {
+          "start": 44757,
+          "end": 45153,
+          "length": 397
+        },
+        {
+          "start": 47225,
+          "end": 47248,
+          "length": 24
+        },
+        {
+          "start": 47279,
+          "end": 47318,
+          "length": 40
+        },
+        {
+          "start": 65894,
+          "end": 65934,
+          "length": 41
+        },
+        {
+          "start": 68805,
+          "end": 68828,
+          "length": 24
+        },
+        {
+          "start": 68860,
+          "end": 68897,
+          "length": 38
+        },
+        {
+          "start": 72423,
+          "end": 72533,
+          "length": 111
+        },
+        {
+          "start": 74477,
+          "end": 74477,
+          "length": 1
+        },
+        {
+          "start": 76537,
+          "end": 76537,
+          "length": 1
+        },
+        {
+          "start": 76909,
+          "end": 77065,
+          "length": 157
+        },
+        {
+          "start": 78365,
+          "end": 78763,
+          "length": 399
+        },
+        {
+          "start": 82581,
+          "end": 82850,
+          "length": 270
+        }
+      ],
+      "n_normal_steps": 63460,
+      "fp_steps": 8149,
+      "far_per_10k_normal": 1284.1159785691775,
+      "n_alarm_events": 544,
+      "fp_alarm_events": 364,
+      "anomaly_step_coverage": 0.31274352979779335
+    }
+  },
+  "online_capable": true
+}

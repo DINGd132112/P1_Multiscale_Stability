@@ -1,0 +1,97 @@
+# P1 — Multiscale Probabilistic Relational Modeling
+
+Independent research project for **W0–W1** of Paper 1. It establishes the environment, the
+audited data, the frozen data protocol, the baseline framework and the evaluation framework
+before any hypothesis experiment is started.
+
+* **Phase:** W0 PASS, W1 PASS
+* **Protocol:** `p1-data-v1.0` (`docs/DATA_PROTOCOL.md`), frozen
+* **Pre-registration:** `p1-pre-v1.0` (`docs/PREREGISTRATION.md`), registered, not executed
+* **No H1–H4 experiment has been run.**
+
+## Project layout
+
+```
+docs/                 objective, pre-registration, data protocol, baseline protocol,
+                      decision gates, acceptance, changelog, data audit reports
+configs/              base.yaml, datasets/*.yaml, baselines/*.yaml, smoke.yaml
+data/manifests/       local_data_inventory.csv|json, dataset_versions.json,
+                      quality_report.json, environment.lock.json, raw_file_hashes.json
+data/processed/       derived cached arrays (gitignored; rebuildable from raw)
+src/common/           paths, config, logging, seeding, hashing, run context
+src/data/             dataset specs, raw IO, quality audit, splits, causal scaling
+src/baselines/        unified interface + AE, LSTM predictor, VAR, statistical,
+                      graph residual, PyPOTS adapter, registry
+src/evaluation/       point metrics, event metrics, calibration, result bundle
+experiments/          experiment definitions for W2+ (empty at W0–W1)
+scripts/              W0/W1 audit + smoke + recomputation entry points
+tests/                unit tests (metrics, events, splits, scaling, quality, baselines, ...)
+results/              audit/, tables/, figures/, raw/, logs/
+```
+
+## Quick start
+
+The project reuses the pre-installed GPU environment and installs nothing:
+
+```
+interpreter : D:\Anaconda\python.exe   (CPython 3.9.13)
+torch       : 2.7.0.dev20250227+cu128  (CUDA 12.8, sm_120 verified)
+```
+
+Reproduce the W0–W1 evidence (from the project root):
+
+```powershell
+$env:PYTHONUTF8=1
+
+# W0
+python scripts/w0_environment_audit.py        # results/audit/environment_report.md
+python scripts/w0_freeze_requirements.py      # requirements*.txt + manifests/environment.lock.json
+python -m pytest tests -q                     # 107 unit tests
+
+# W1
+python scripts/w1_scan_data.py                # data/manifests/local_data_inventory.csv
+python scripts/w1_audit.py                    # dataset_versions.json + quality_report.json + docs
+python scripts/w1_smoke_baselines.py          # interface check + GPU smoke on 3 datasets
+python scripts/w1_recompute_metrics.py        # independent metric recomputation
+python scripts/w1_report_tables.py            # markdown views of the result tables
+```
+
+Everything is written under `results/`; raw data is only ever read.
+
+## What is frozen
+
+| artefact | file | version |
+|---|---|---|
+| data protocol | `docs/DATA_PROTOCOL.md` | `p1-data-v1.0` |
+| baseline protocol | `docs/BASELINE_PROTOCOL.md` | `p1-baselines-v1.0` |
+| pre-registration | `docs/PREREGISTRATION.md` | `p1-pre-v1.0` |
+| decision gates | `docs/DECISION_GATES.md` | — |
+
+Changing any frozen item requires a new version, a `CHANGELOG.md` entry, and re-running the
+audits. Changes made after inspecting test results are prohibited.
+
+## Status snapshot
+
+| item | status | evidence |
+|---|---|---|
+| W0 | **PASS** | `results/audit/environment_report.md`, `git log` |
+| W1 | **PASS** | `docs/W0_W1_ACCEPTANCE.md` |
+| SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
+| GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
+| baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |
+| GPU smoke | 3/3 datasets | `results/tables/w1_smoke_results.csv` |
+| metrics | independently recomputed, max abs diff 1.1e-16 | `results/audit/w1_recompute.md` |
+
+## Known limitations (carried forward)
+
+1. The distributed CSVs have **no timestamps**: duplicate/order/continuity checks are
+   NOT_EVALUABLE and the sampling interval is documented, not measured.
+2. No labelled validation/calibration split is distributed; Val and Calib are carved from the
+   official training split and Calib is *assumed* normal.
+3. The calibration FPR does not transfer to test on SWaT/PSM at the smoke-test operating point
+   (`docs/DATA_PROTOCOL.md` §4) — every future result must report the realised test FPR.
+4. PyPOTS `anomaly_detection` wrappers only emit binary decisions in v1.5; the adapter scores
+   with the imputation model's reconstruction error and is not strictly online.
+5. `numba` is broken in the shared environment (unrelated to this project, unused here).
+
+Do not start W2+ or H1–H4 without passing the gates in `docs/DECISION_GATES.md`.

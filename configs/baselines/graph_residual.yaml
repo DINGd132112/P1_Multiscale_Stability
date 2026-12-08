@@ -1,0 +1,11 @@
+_base: base.yaml
+
+baseline:
+  name: graph_residual
+  family: graph_anomaly_detection
+  online_capable: true
+  deterministic: true
+  notes: static correlation graph; dynamic/learned graphs are out of scope for W1
+  config:
+    top_k: 5
+    var_floor: 1.0e-8

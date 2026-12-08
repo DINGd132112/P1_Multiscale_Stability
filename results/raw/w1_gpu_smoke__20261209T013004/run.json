@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "run_id": "w1_gpu_smoke__20261209T013004",
+    "experiment": "w1_gpu_smoke",
+    "parts": [],
+    "created_utc": "2026-12-08T17:30:04Z",
+    "project_root": "D:/第三篇论文/P1_Multiscale_Stability",
+    "host": "DESKTOP-OL4DJSH",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "python": "3.9.13",
+    "config_hash": "324249bdc0a63cbc134310cd665e55393d59a22169fe340b1784531ad4f1bac9",
+    "git_commit": "10f407742fd0c3efc7eb73090aafd25757eeb989"
+  },
+  "config": {
+    "experiment": {
+      "name": "w1_gpu_smoke",
+      "seed": 42,
+      "light_model": {
+        "name": "ae",
+        "config": {
+          "window": 8,
+          "hidden": [
+            32,
+            16
+          ],
+          "latent": 4,
+          "epochs": 3,
+          "batch_size": 2048,
+          "lr": 0.001
+        }
+      },
+      "datasets": [
+        "swat",
+        "psm",
+        "msl"
+      ],
+      "interface_check": {
+        "fit_rows": 3000,
+        "score_rows": 2000,
+        "pypots": {
+          "n_steps": 16,
+          "epochs": 1,
+          "batch_size": 32
+        }
+      }
+    },
+    "_meta": {
+      "source_config": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\smoke.yaml",
+      "config_hash": "82cb555e3d512f89cb95350ed16c555a1836bdb0ac8a329e44fe9fd0a18c3eff"
+    }
+  }
+}

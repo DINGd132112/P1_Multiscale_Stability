@@ -1,0 +1,11 @@
+{
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/swat/train.csv|133562093|1794061082": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/swat/test.csv|120119224|1794061082": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/swat/test_label.csv|1349767|1794061082": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/psm/train.csv|38672877|1794061081": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/psm/test.csv|25755905|1794061081": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/psm/test_label.csv|263530|1794061081": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/train.csv|6908284|1794061081": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/test.csv|8781394|1794061081": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/test_label.csv|221197|1794061081": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+}

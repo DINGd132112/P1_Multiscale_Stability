@@ -1,0 +1,14 @@
+_base: base.yaml
+
+baseline:
+  name: ae
+  family: deep_learning_reconstruction
+  online_capable: true
+  config:
+    window: 16
+    hidden: [64, 32]
+    latent: 8
+    epochs: 10
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 0.0

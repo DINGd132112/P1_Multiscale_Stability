@@ -1,0 +1,15 @@
+_base: base.yaml
+
+dataset:
+  name: swat
+  display_name: SWaT
+  n_features: 51
+  documented_sampling_seconds: 1
+  timestamps_present: false
+  # documented training-head trim (plant start-up); the official test boundary is untouched
+  warmup_drop_rows: 21600
+  official_split:
+    train_rows_raw: 495000
+    test_rows: 449919
+  column_name_normalisation: strip whitespace + UTF-8 BOM
+  provenance: iTrust Secure Water Treatment testbed (SUTD, Singapore)

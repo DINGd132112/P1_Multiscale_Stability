@@ -1,0 +1,16 @@
+_base: base.yaml
+
+baseline:
+  name: var
+  family: classical_statistical
+  online_capable: true
+  deterministic: true
+  notes: >-
+    Truncated-SVD least squares (rcond) rather than normal equations: the lagged design is
+    near-collinear because many channels are near-constant, which makes an unregularised
+    solve numerically explosive.
+  config:
+    lags: 5
+    rcond: 1.0e-6
+    whiten: true
+    score_cap: 1.0e6

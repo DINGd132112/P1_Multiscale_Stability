@@ -1,0 +1,728 @@
+{
+  "dataset": "swat",
+  "baseline": "ae",
+  "baseline_config": {
+    "window": 8,
+    "hidden": [
+      32,
+      16
+    ],
+    "latent": 4,
+    "epochs": 3,
+    "batch_size": 2048,
+    "lr": 0.001
+  },
+  "seed": 42,
+  "device": "cuda",
+  "bundle": {
+    "dataset": "swat",
+    "display_name": "SWaT",
+    "n_features": 51,
+    "n_fit": 284040,
+    "n_val": 94680,
+    "n_calib": 94680,
+    "n_test": 449919,
+    "n_test_positive": 54621,
+    "split": {
+      "fit": {
+        "start": 0,
+        "stop": 284040,
+        "n_rows": 284040
+      },
+      "val": {
+        "start": 284040,
+        "stop": 378720,
+        "n_rows": 94680
+      },
+      "calib": {
+        "start": 378720,
+        "stop": 473400,
+        "n_rows": 94680
+      },
+      "test": {
+        "start": 0,
+        "stop": 449919,
+        "n_rows": 449919,
+        "official_split": true
+      },
+      "n_train_effective": 473400,
+      "warmup_drop": 21600,
+      "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+    },
+    "cache_hit": false,
+    "cache_file": "swat_a2d8c9a8b82f5c30.npz",
+    "raw": {
+      "train_rows_raw": 495000,
+      "test_rows": 449919,
+      "warmup_drop_rows": 21600
+    },
+    "raw_sha256": {
+      "train_sha256": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+      "test_sha256": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+      "label_sha256": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+    },
+    "cache_key": "a2d8c9a8b82f5c30",
+    "identity_checks": [
+      {
+        "check": "train_rows == 495000",
+        "ok": true,
+        "actual": 495000,
+        "expected": 495000
+      },
+      {
+        "check": "test_rows == 449919",
+        "ok": true,
+        "actual": 449919,
+        "expected": 449919
+      },
+      {
+        "check": "n_features == 51",
+        "ok": true,
+        "actual": 51,
+        "expected": 51
+      }
+    ],
+    "identity_checks_passed": true
+  },
+  "timing": {
+    "fit_seconds": 1.538,
+    "score_seconds": 1.868
+  },
+  "metrics_primary": {
+    "n_steps": 449919,
+    "n_positive": 54621,
+    "anomaly_rate": 0.12140185233342002,
+    "merge_gap": 0,
+    "auroc": 0.8178659751158356,
+    "auprc_ap": 0.711665421728904,
+    "auprc_trapz": 0.7116523716335218,
+    "threshold_source": "calibration_split",
+    "target_fpr": 0.01,
+    "realized_calibration_fpr": 0.010002112378538234,
+    "threshold": 1.0995455980300903,
+    "precision": 0.16317161886096762,
+    "recall": 0.8993244356566156,
+    "f1": 0.27622544747037947,
+    "tp": 49122,
+    "fp": 251923,
+    "fn": 5499,
+    "tn": 143375,
+    "n_events": 35,
+    "n_detected": 26,
+    "event_recall": 0.7428571428571429,
+    "first_detection_delays": [
+      73,
+      0,
+      0,
+      0,
+      259,
+      48,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mean_first_detection_delay": 14.615384615384615,
+    "median_first_detection_delay": 0.0,
+    "max_first_detection_delay": 259.0,
+    "missed_events": [
+      {
+        "start": 1754,
+        "end": 2693,
+        "length": 940
+      },
+      {
+        "start": 4920,
+        "end": 5302,
+        "length": 383
+      },
+      {
+        "start": 6459,
+        "end": 6848,
+        "length": 390
+      },
+      {
+        "start": 7705,
+        "end": 8133,
+        "length": 429
+      },
+      {
+        "start": 73800,
+        "end": 74520,
+        "length": 721
+      },
+      {
+        "start": 90685,
+        "end": 90917,
+        "length": 233
+      },
+      {
+        "start": 92140,
+        "end": 92570,
+        "length": 431
+      },
+      {
+        "start": 93445,
+        "end": 93720,
+        "length": 276
+      },
+      {
+        "start": 117000,
+        "end": 117720,
+        "length": 721
+      }
+    ],
+    "n_normal_steps": 395298,
+    "fp_steps": 251923,
+    "far_per_10k_normal": 6372.989491472256,
+    "n_alarm_events": 331,
+    "fp_alarm_events": 302,
+    "anomaly_step_coverage": 0.8993244356566156
+  },
+  "metrics_by_fpr": {
+    "fpr_0.001": {
+      "n_steps": 449919,
+      "n_positive": 54621,
+      "anomaly_rate": 0.12140185233342002,
+      "merge_gap": 0,
+      "auroc": 0.8178659751158356,
+      "auprc_ap": 0.711665421728904,
+      "auprc_trapz": 0.7116523716335218,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.001,
+      "realized_calibration_fpr": 0.0010033798056611745,
+      "threshold": 5.026262283325195,
+      "precision": 0.2020815806552412,
+      "recall": 0.7695941121546658,
+      "f1": 0.3201084390563365,
+      "tp": 42036,
+      "fp": 165979,
+      "fn": 12585,
+      "tn": 229319,
+      "n_events": 35,
+      "n_detected": 23,
+      "event_recall": 0.6571428571428571,
+      "first_detection_delays": [
+        82,
+        0,
+        27,
+        142,
+        57,
+        0,
+        0,
+        675,
+        1009,
+        1886,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_first_detection_delay": 168.6086956521739,
+      "median_first_detection_delay": 0.0,
+      "max_first_detection_delay": 1886.0,
+      "missed_events": [
+        {
+          "start": 1754,
+          "end": 2693,
+          "length": 940
+        },
+        {
+          "start": 4920,
+          "end": 5302,
+          "length": 383
+        },
+        {
+          "start": 6459,
+          "end": 6848,
+          "length": 390
+        },
+        {
+          "start": 7705,
+          "end": 8133,
+          "length": 429
+        },
+        {
+          "start": 73800,
+          "end": 74520,
+          "length": 721
+        },
+        {
+          "start": 90685,
+          "end": 90917,
+          "length": 233
+        },
+        {
+          "start": 92140,
+          "end": 92570,
+          "length": 431
+        },
+        {
+          "start": 93445,
+          "end": 93720,
+          "length": 276
+        },
+        {
+          "start": 103092,
+          "end": 103808,
+          "length": 717
+        },
+        {
+          "start": 117000,
+          "end": 117720,
+          "length": 721
+        },
+        {
+          "start": 172268,
+          "end": 172588,
+          "length": 321
+        },
+        {
+          "start": 172910,
+          "end": 173521,
+          "length": 612
+        }
+      ],
+      "n_normal_steps": 395298,
+      "fp_steps": 165979,
+      "far_per_10k_normal": 4198.832273373506,
+      "n_alarm_events": 239,
+      "fp_alarm_events": 202,
+      "anomaly_step_coverage": 0.7695941121546658
+    },
+    "fpr_0.005": {
+      "n_steps": 449919,
+      "n_positive": 54621,
+      "anomaly_rate": 0.12140185233342002,
+      "merge_gap": 0,
+      "auroc": 0.8178659751158356,
+      "auprc_ap": 0.711665421728904,
+      "auprc_trapz": 0.7116523716335218,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.005,
+      "realized_calibration_fpr": 0.005006337135614702,
+      "threshold": 2.098078727722168,
+      "precision": 0.17295889831149003,
+      "recall": 0.837901173541312,
+      "f1": 0.2867310083857245,
+      "tp": 45767,
+      "fp": 218845,
+      "fn": 8854,
+      "tn": 176453,
+      "n_events": 35,
+      "n_detected": 26,
+      "event_recall": 0.7428571428571429,
+      "first_detection_delays": [
+        74,
+        0,
+        0,
+        142,
+        265,
+        48,
+        0,
+        0,
+        668,
+        71,
+        18,
+        303,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_first_detection_delay": 61.11538461538461,
+      "median_first_detection_delay": 0.0,
+      "max_first_detection_delay": 668.0,
+      "missed_events": [
+        {
+          "start": 1754,
+          "end": 2693,
+          "length": 940
+        },
+        {
+          "start": 4920,
+          "end": 5302,
+          "length": 383
+        },
+        {
+          "start": 6459,
+          "end": 6848,
+          "length": 390
+        },
+        {
+          "start": 7705,
+          "end": 8133,
+          "length": 429
+        },
+        {
+          "start": 73800,
+          "end": 74520,
+          "length": 721
+        },
+        {
+          "start": 90685,
+          "end": 90917,
+          "length": 233
+        },
+        {
+          "start": 92140,
+          "end": 92570,
+          "length": 431
+        },
+        {
+          "start": 93445,
+          "end": 93720,
+          "length": 276
+        },
+        {
+          "start": 117000,
+          "end": 117720,
+          "length": 721
+        }
+      ],
+      "n_normal_steps": 395298,
+      "fp_steps": 218845,
+      "far_per_10k_normal": 5536.20306705321,
+      "n_alarm_events": 247,
+      "fp_alarm_events": 208,
+      "anomaly_step_coverage": 0.837901173541312
+    },
+    "fpr_0.01": {
+      "n_steps": 449919,
+      "n_positive": 54621,
+      "anomaly_rate": 0.12140185233342002,
+      "merge_gap": 0,
+      "auroc": 0.8178659751158356,
+      "auprc_ap": 0.711665421728904,
+      "auprc_trapz": 0.7116523716335218,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.01,
+      "realized_calibration_fpr": 0.010002112378538234,
+      "threshold": 1.0995455980300903,
+      "precision": 0.16317161886096762,
+      "recall": 0.8993244356566156,
+      "f1": 0.27622544747037947,
+      "tp": 49122,
+      "fp": 251923,
+      "fn": 5499,
+      "tn": 143375,
+      "n_events": 35,
+      "n_detected": 26,
+      "event_recall": 0.7428571428571429,
+      "first_detection_delays": [
+        73,
+        0,
+        0,
+        0,
+        259,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_first_detection_delay": 14.615384615384615,
+      "median_first_detection_delay": 0.0,
+      "max_first_detection_delay": 259.0,
+      "missed_events": [
+        {
+          "start": 1754,
+          "end": 2693,
+          "length": 940
+        },
+        {
+          "start": 4920,
+          "end": 5302,
+          "length": 383
+        },
+        {
+          "start": 6459,
+          "end": 6848,
+          "length": 390
+        },
+        {
+          "start": 7705,
+          "end": 8133,
+          "length": 429
+        },
+        {
+          "start": 73800,
+          "end": 74520,
+          "length": 721
+        },
+        {
+          "start": 90685,
+          "end": 90917,
+          "length": 233
+        },
+        {
+          "start": 92140,
+          "end": 92570,
+          "length": 431
+        },
+        {
+          "start": 93445,
+          "end": 93720,
+          "length": 276
+        },
+        {
+          "start": 117000,
+          "end": 117720,
+          "length": 721
+        }
+      ],
+      "n_normal_steps": 395298,
+      "fp_steps": 251923,
+      "far_per_10k_normal": 6372.989491472256,
+      "n_alarm_events": 331,
+      "fp_alarm_events": 302,
+      "anomaly_step_coverage": 0.8993244356566156
+    },
+    "fpr_0.02": {
+      "n_steps": 449919,
+      "n_positive": 54621,
+      "anomaly_rate": 0.12140185233342002,
+      "merge_gap": 0,
+      "auroc": 0.8178659751158356,
+      "auprc_ap": 0.711665421728904,
+      "auprc_trapz": 0.7116523716335218,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.02,
+      "realized_calibration_fpr": 0.02000422475707647,
+      "threshold": 0.7708268165588379,
+      "precision": 0.15540057393599763,
+      "recall": 0.9031874187583531,
+      "f1": 0.26517558146410164,
+      "tp": 49333,
+      "fp": 268124,
+      "fn": 5288,
+      "tn": 127174,
+      "n_events": 35,
+      "n_detected": 26,
+      "event_recall": 0.7428571428571429,
+      "first_detection_delays": [
+        64,
+        0,
+        0,
+        0,
+        250,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_first_detection_delay": 13.615384615384615,
+      "median_first_detection_delay": 0.0,
+      "max_first_detection_delay": 250.0,
+      "missed_events": [
+        {
+          "start": 1754,
+          "end": 2693,
+          "length": 940
+        },
+        {
+          "start": 4920,
+          "end": 5302,
+          "length": 383
+        },
+        {
+          "start": 6459,
+          "end": 6848,
+          "length": 390
+        },
+        {
+          "start": 7705,
+          "end": 8133,
+          "length": 429
+        },
+        {
+          "start": 73800,
+          "end": 74520,
+          "length": 721
+        },
+        {
+          "start": 90685,
+          "end": 90917,
+          "length": 233
+        },
+        {
+          "start": 92140,
+          "end": 92570,
+          "length": 431
+        },
+        {
+          "start": 93445,
+          "end": 93720,
+          "length": 276
+        },
+        {
+          "start": 117000,
+          "end": 117720,
+          "length": 721
+        }
+      ],
+      "n_normal_steps": 395298,
+      "fp_steps": 268124,
+      "far_per_10k_normal": 6782.83219242192,
+      "n_alarm_events": 285,
+      "fp_alarm_events": 263,
+      "anomaly_step_coverage": 0.9031874187583531
+    },
+    "fpr_0.05": {
+      "n_steps": 449919,
+      "n_positive": 54621,
+      "anomaly_rate": 0.12140185233342002,
+      "merge_gap": 0,
+      "auroc": 0.8178659751158356,
+      "auprc_ap": 0.711665421728904,
+      "auprc_trapz": 0.7116523716335218,
+      "threshold_source": "calibration_split",
+      "target_fpr": 0.05,
+      "realized_calibration_fpr": 0.05,
+      "threshold": 0.48069509863853455,
+      "precision": 0.147851473889501,
+      "recall": 0.9188224309331576,
+      "f1": 0.2547156165384723,
+      "tp": 50187,
+      "fp": 289255,
+      "fn": 4434,
+      "tn": 106043,
+      "n_events": 35,
+      "n_detected": 31,
+      "event_recall": 0.8857142857142857,
+      "first_detection_delays": [
+        22,
+        64,
+        67,
+        0,
+        0,
+        0,
+        0,
+        239,
+        250,
+        38,
+        0,
+        318,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_first_detection_delay": 32.193548387096776,
+      "median_first_detection_delay": 0.0,
+      "max_first_detection_delay": 318.0,
+      "missed_events": [
+        {
+          "start": 6459,
+          "end": 6848,
+          "length": 390
+        },
+        {
+          "start": 73800,
+          "end": 74520,
+          "length": 721
+        },
+        {
+          "start": 90685,
+          "end": 90917,
+          "length": 233
+        },
+        {
+          "start": 93445,
+          "end": 93720,
+          "length": 276
+        }
+      ],
+      "n_normal_steps": 395298,
+      "fp_steps": 289255,
+      "far_per_10k_normal": 7317.390930386696,
+      "n_alarm_events": 333,
+      "fp_alarm_events": 305,
+      "anomaly_step_coverage": 0.9188224309331576
+    }
+  },
+  "online_capable": true
+}

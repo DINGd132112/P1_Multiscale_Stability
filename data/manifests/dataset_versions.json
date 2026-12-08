@@ -1,0 +1,284 @@
+{
+  "swat": {
+    "dataset": "swat",
+    "display_name": "SWaT",
+    "provenance": "iTrust Secure Water Treatment testbed (SUTD, Singapore); 51 physical sensor/actuator tags; distributed as train/test CSV without timestamps",
+    "identity_checks": [
+      {
+        "check": "train_rows == 495000",
+        "ok": true,
+        "actual": 495000,
+        "expected": 495000
+      },
+      {
+        "check": "test_rows == 449919",
+        "ok": true,
+        "actual": 449919,
+        "expected": 449919
+      },
+      {
+        "check": "n_features == 51",
+        "ok": true,
+        "actual": 51,
+        "expected": 51
+      }
+    ],
+    "identity_checks_passed": true,
+    "source_files": {
+      "train": "D:/第三篇论文/data/raw/swat/train.csv",
+      "test": "D:/第三篇论文/data/raw/swat/test.csv",
+      "label": "D:/第三篇论文/data/raw/swat/test_label.csv"
+    },
+    "sha256": {
+      "train_sha256": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+      "test_sha256": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+      "label_sha256": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+    },
+    "n_variables": 51,
+    "n_rows": {
+      "train_raw": 495000,
+      "test": 449919
+    },
+    "column_names": {
+      "first_5": [
+        "FIT101",
+        "LIT101",
+        "MV101",
+        "P101",
+        "P102"
+      ],
+      "last_5": [
+        "PIT503",
+        "FIT601",
+        "P601",
+        "P602",
+        "P603"
+      ],
+      "all_unique": true,
+      "normalisation_applied": "leading/trailing whitespace and UTF-8 BOM stripped",
+      "transformations": "none — raw CSV parsed as-is, no renaming beyond stripping"
+    },
+    "timestamps": {
+      "present": false,
+      "consequence": "duplicate/order/continuity checks are NOT_EVALUABLE",
+      "sampling_interval_documented_seconds": 1,
+      "sampling_interval_verified_from_data": false,
+      "duration_inferred_days": 5.729,
+      "duration_note": "inferred from the documented sampling interval; not measured"
+    },
+    "label_coding": {
+      "file": "test_label.csv",
+      "format": "single CSV column, header 'label', UTF-8 BOM in some files",
+      "values": "binary 0/1"
+    },
+    "official_split": {
+      "description": "official train / test as distributed; test boundary never modified",
+      "train_rows": 495000,
+      "test_rows": 449919,
+      "train_fraction": 0.5238544256174339,
+      "warmup_trim_applied_to_train_head": 21600,
+      "warmup_rationale": "First 21,600 rows (6 h at the documented 1 s sampling) are plant start-up: a measured distribution shift versus the rest of the training split is reported in docs/DATA_QUALITY_AUDIT.md. Dropping them is a documented training-head trim only; the official test boundary is untouched.",
+      "test_rows_after_trim": 449919
+    },
+    "notes": "Some test.csv headers contain leading spaces; normalised by stripping. ROW-COUNT CORRECTION: a pre-existing local manifest in this workspace recorded 516,600 training rows for SWaT. The distributed file actually contains 495,000 data rows (verified twice, by block newline count and by chunked pandas read), and 495,000 - 21,600 (the documented warm-up trim) = 473,400, which matches the previously produced processed arrays. The old manifest therefore conflated the raw and warm-up-trimmed counts; the corrected value is used here.",
+    "version_status": "CONFIRMED",
+    "blocking_reasons": [],
+    "cross_check_notes": [
+      "SWaT training-row count: a pre-existing local manifest recorded 516,600; the actual distributed file has 495,000 data rows (verified by two independent counting methods). 495,000 - 21,600 warm-up = 473,400, matching the previously produced processed arrays, so the old manifest conflated raw and trimmed counts. The verified value is used.",
+      "Exactly one raw copy of each target dataset exists in the scanned roots; all other per-dataset files are derived arrays (canonical/processed .npy) under the workspace root."
+    ],
+    "limitations": [
+      "no timestamp column in the distributed CSV: sampling interval is documented, not measured",
+      "no labelled validation/calibration data is distributed: those blocks are carved from the head/tail of the official training split and are assumed normal (documented risk)",
+      "variable semantics for PSM and MSL are anonymised by the distributor"
+    ]
+  },
+  "psm": {
+    "dataset": "psm",
+    "display_name": "PSM",
+    "provenance": "eBay pooled server metrics (PSM, as used in TSAD literature); 25 anonymised feature_0..feature_24 columns; distributed as train/test CSV without timestamps",
+    "identity_checks": [
+      {
+        "check": "train_rows == 132481",
+        "ok": true,
+        "actual": 132481,
+        "expected": 132481
+      },
+      {
+        "check": "test_rows == 87841",
+        "ok": true,
+        "actual": 87841,
+        "expected": 87841
+      },
+      {
+        "check": "n_features == 25",
+        "ok": true,
+        "actual": 25,
+        "expected": 25
+      }
+    ],
+    "identity_checks_passed": true,
+    "source_files": {
+      "train": "D:/第三篇论文/data/raw/psm/train.csv",
+      "test": "D:/第三篇论文/data/raw/psm/test.csv",
+      "label": "D:/第三篇论文/data/raw/psm/test_label.csv"
+    },
+    "sha256": {
+      "train_sha256": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+      "test_sha256": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+      "label_sha256": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+    },
+    "n_variables": 25,
+    "n_rows": {
+      "train_raw": 132481,
+      "test": 87841
+    },
+    "column_names": {
+      "first_5": [
+        "feature_0",
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "last_5": [
+        "feature_20",
+        "feature_21",
+        "feature_22",
+        "feature_23",
+        "feature_24"
+      ],
+      "all_unique": true,
+      "normalisation_applied": "leading/trailing whitespace and UTF-8 BOM stripped",
+      "transformations": "none — raw CSV parsed as-is, no renaming beyond stripping"
+    },
+    "timestamps": {
+      "present": false,
+      "consequence": "duplicate/order/continuity checks are NOT_EVALUABLE",
+      "sampling_interval_documented_seconds": 60,
+      "sampling_interval_verified_from_data": false,
+      "duration_inferred_days": 92.001,
+      "duration_note": "inferred from the documented sampling interval; not measured"
+    },
+    "label_coding": {
+      "file": "test_label.csv",
+      "format": "single CSV column, header 'label', UTF-8 BOM in some files",
+      "values": "binary 0/1"
+    },
+    "official_split": {
+      "description": "official train / test as distributed; test boundary never modified",
+      "train_rows": 132481,
+      "test_rows": 87841,
+      "train_fraction": 0.6013062699140349,
+      "warmup_trim_applied_to_train_head": 0,
+      "warmup_rationale": "No start-up shift was measured for PSM; no rows are dropped.",
+      "test_rows_after_trim": 87841
+    },
+    "notes": "Training split contains genuine missing values (natural sensor gaps).",
+    "version_status": "CONFIRMED",
+    "blocking_reasons": [],
+    "cross_check_notes": [
+      "SWaT training-row count: a pre-existing local manifest recorded 516,600; the actual distributed file has 495,000 data rows (verified by two independent counting methods). 495,000 - 21,600 warm-up = 473,400, matching the previously produced processed arrays, so the old manifest conflated raw and trimmed counts. The verified value is used.",
+      "Exactly one raw copy of each target dataset exists in the scanned roots; all other per-dataset files are derived arrays (canonical/processed .npy) under the workspace root."
+    ],
+    "limitations": [
+      "no timestamp column in the distributed CSV: sampling interval is documented, not measured",
+      "no labelled validation/calibration data is distributed: those blocks are carved from the head/tail of the official training split and are assumed normal (documented risk)",
+      "variable semantics for PSM and MSL are anonymised by the distributor"
+    ]
+  },
+  "msl": {
+    "dataset": "msl",
+    "display_name": "MSL",
+    "provenance": "NASA Mars Science Laboratory telemetry distributed via the Telemanom release; 55 anonymised col_0..col_54 columns; distributed as train/test CSV without timestamps",
+    "identity_checks": [
+      {
+        "check": "train_rows == 58317",
+        "ok": true,
+        "actual": 58317,
+        "expected": 58317
+      },
+      {
+        "check": "test_rows == 73729",
+        "ok": true,
+        "actual": 73729,
+        "expected": 73729
+      },
+      {
+        "check": "n_features == 55",
+        "ok": true,
+        "actual": 55,
+        "expected": 55
+      }
+    ],
+    "identity_checks_passed": true,
+    "source_files": {
+      "train": "D:/第三篇论文/data/raw/msl/train.csv",
+      "test": "D:/第三篇论文/data/raw/msl/test.csv",
+      "label": "D:/第三篇论文/data/raw/msl/test_label.csv"
+    },
+    "sha256": {
+      "train_sha256": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+      "test_sha256": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+      "label_sha256": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+    },
+    "n_variables": 55,
+    "n_rows": {
+      "train_raw": 58317,
+      "test": 73729
+    },
+    "column_names": {
+      "first_5": [
+        "col_0",
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "last_5": [
+        "col_50",
+        "col_51",
+        "col_52",
+        "col_53",
+        "col_54"
+      ],
+      "all_unique": true,
+      "normalisation_applied": "leading/trailing whitespace and UTF-8 BOM stripped",
+      "transformations": "none — raw CSV parsed as-is, no renaming beyond stripping"
+    },
+    "timestamps": {
+      "present": false,
+      "consequence": "duplicate/order/continuity checks are NOT_EVALUABLE",
+      "sampling_interval_documented_seconds": 60,
+      "sampling_interval_verified_from_data": false,
+      "duration_inferred_days": 40.498,
+      "duration_note": "inferred from the documented sampling interval; not measured"
+    },
+    "label_coding": {
+      "file": "test_label.csv",
+      "format": "single CSV column, header 'label', UTF-8 BOM in some files",
+      "values": "binary 0/1"
+    },
+    "official_split": {
+      "description": "official train / test as distributed; test boundary never modified",
+      "train_rows": 58317,
+      "test_rows": 73729,
+      "train_fraction": 0.4416415491571119,
+      "warmup_trim_applied_to_train_head": 0,
+      "warmup_rationale": "No start-up shift is claimed for MSL; no rows are dropped.",
+      "test_rows_after_trim": 73729
+    },
+    "notes": "Test split contains large transients (documented in the quality audit).",
+    "version_status": "CONFIRMED",
+    "blocking_reasons": [],
+    "cross_check_notes": [
+      "SWaT training-row count: a pre-existing local manifest recorded 516,600; the actual distributed file has 495,000 data rows (verified by two independent counting methods). 495,000 - 21,600 warm-up = 473,400, matching the previously produced processed arrays, so the old manifest conflated raw and trimmed counts. The verified value is used.",
+      "Exactly one raw copy of each target dataset exists in the scanned roots; all other per-dataset files are derived arrays (canonical/processed .npy) under the workspace root."
+    ],
+    "limitations": [
+      "no timestamp column in the distributed CSV: sampling interval is documented, not measured",
+      "no labelled validation/calibration data is distributed: those blocks are carved from the head/tail of the official training split and are assumed normal (documented risk)",
+      "variable semantics for PSM and MSL are anonymised by the distributor"
+    ]
+  }
+}

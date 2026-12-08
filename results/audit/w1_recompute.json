@@ -1,0 +1,308 @@
+{
+  "run_dir": "D:\\第三篇论文\\P1_Multiscale_Stability\\results\\raw\\w1_gpu_smoke__20261209T013240_176948_0000",
+  "tolerance": 1e-09,
+  "n_cases": 3,
+  "all_pass": true,
+  "cases": [
+    {
+      "dataset": "msl",
+      "baseline": "ae",
+      "target_fpr": 0.01,
+      "all_match": true,
+      "max_abs_diff": 0.0,
+      "fields": [
+        {
+          "field": "auroc",
+          "stored": 0.565871922814376,
+          "recomputed": 0.565871922814376,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "auprc_ap",
+          "stored": 0.1454883653563086,
+          "recomputed": 0.1454883653563086,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "threshold",
+          "stored": 5.4815850257873535,
+          "recomputed": 5.4815850257873535,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "precision",
+          "stored": 0.292358803986711,
+          "recomputed": 0.292358803986711,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "recall",
+          "stored": 0.0339943342776204,
+          "recomputed": 0.0339943342776204,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "f1",
+          "stored": 0.06090667897104626,
+          "recomputed": 0.06090667897104626,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "fp_steps",
+          "stored": 639.0,
+          "recomputed": 639.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "far_per_10k_normal",
+          "stored": 96.87248912269,
+          "recomputed": 96.87248912269,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_events",
+          "stored": 36.0,
+          "recomputed": 36.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_detected",
+          "stored": 24.0,
+          "recomputed": 24.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "event_recall",
+          "stored": 0.6666666666666666,
+          "recomputed": 0.6666666666666666,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "mean_first_detection_delay",
+          "stored": 74.54166666666667,
+          "recomputed": 74.54166666666667,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "realized_calibration_fpr",
+          "stored": 0.010030864197530864,
+          "recomputed": 0.010030864197530864,
+          "abs_diff": 0.0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "dataset": "psm",
+      "baseline": "ae",
+      "target_fpr": 0.01,
+      "all_match": true,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "fields": [
+        {
+          "field": "auroc",
+          "stored": 0.7067652417054592,
+          "recomputed": 0.7067652417054593,
+          "abs_diff": 1.1102230246251565e-16,
+          "match": true
+        },
+        {
+          "field": "auprc_ap",
+          "stored": 0.5436732191399637,
+          "recomputed": 0.5436732191399637,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "threshold",
+          "stored": 5.5859904289245605,
+          "recomputed": 5.5859904289245605,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "precision",
+          "stored": 0.5439666716262461,
+          "recomputed": 0.5439666716262461,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "recall",
+          "stored": 0.2999056642467495,
+          "recomputed": 0.2999056642467495,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "f1",
+          "stored": 0.3866430478809191,
+          "recomputed": 0.3866430478809191,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "fp_steps",
+          "stored": 6130.0,
+          "recomputed": 6130.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "far_per_10k_normal",
+          "stored": 965.9628112196659,
+          "recomputed": 965.9628112196659,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_events",
+          "stored": 72.0,
+          "recomputed": 72.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_detected",
+          "stored": 41.0,
+          "recomputed": 41.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "event_recall",
+          "stored": 0.5694444444444444,
+          "recomputed": 0.5694444444444444,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "mean_first_detection_delay",
+          "stored": 94.46341463414635,
+          "recomputed": 94.46341463414635,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "realized_calibration_fpr",
+          "stored": 0.010001509661835748,
+          "recomputed": 0.010001509661835748,
+          "abs_diff": 0.0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "dataset": "swat",
+      "baseline": "ae",
+      "target_fpr": 0.01,
+      "all_match": true,
+      "max_abs_diff": 1.1102230246251565e-16,
+      "fields": [
+        {
+          "field": "auroc",
+          "stored": 0.8178659751158356,
+          "recomputed": 0.8178659751158357,
+          "abs_diff": 1.1102230246251565e-16,
+          "match": true
+        },
+        {
+          "field": "auprc_ap",
+          "stored": 0.711665421728904,
+          "recomputed": 0.7116654217289039,
+          "abs_diff": 1.1102230246251565e-16,
+          "match": true
+        },
+        {
+          "field": "threshold",
+          "stored": 1.0995455980300903,
+          "recomputed": 1.0995455980300903,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "precision",
+          "stored": 0.16317161886096762,
+          "recomputed": 0.16317161886096762,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "recall",
+          "stored": 0.8993244356566156,
+          "recomputed": 0.8993244356566156,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "f1",
+          "stored": 0.27622544747037947,
+          "recomputed": 0.27622544747037947,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "fp_steps",
+          "stored": 251923.0,
+          "recomputed": 251923.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "far_per_10k_normal",
+          "stored": 6372.989491472256,
+          "recomputed": 6372.989491472256,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_events",
+          "stored": 35.0,
+          "recomputed": 35.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "n_detected",
+          "stored": 26.0,
+          "recomputed": 26.0,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "event_recall",
+          "stored": 0.7428571428571429,
+          "recomputed": 0.7428571428571429,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "mean_first_detection_delay",
+          "stored": 14.615384615384615,
+          "recomputed": 14.615384615384615,
+          "abs_diff": 0.0,
+          "match": true
+        },
+        {
+          "field": "realized_calibration_fpr",
+          "stored": 0.010002112378538234,
+          "recomputed": 0.010002112378538234,
+          "abs_diff": 0.0,
+          "match": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# P1 — Multiscale Probabilistic Relational Modeling
+# Independent project; raw data is referenced read-only and never copied here.
+
+# derived / large artefacts (rebuildable from raw data + scripts)
+data/processed/
+data/cache/
+*.npy
+*.npz
+*.pt
+*.pth
+*.pypots
+checkpoints/
+
+# per-run raw score arrays are large; the run metadata, configs and metrics ARE tracked
+results/raw/**/*.npz
+
+# console logs are regenerable
+results/logs/
+_scratch/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

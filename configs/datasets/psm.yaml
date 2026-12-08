@@ -1,0 +1,14 @@
+_base: base.yaml
+
+dataset:
+  name: psm
+  display_name: PSM
+  n_features: 25
+  documented_sampling_seconds: 60
+  timestamps_present: false
+  warmup_drop_rows: 0
+  official_split:
+    train_rows_raw: 132481
+    test_rows: 87841
+  column_name_normalisation: strip whitespace + UTF-8 BOM
+  provenance: eBay pooled server metrics (PSM), 25 anonymised feature columns

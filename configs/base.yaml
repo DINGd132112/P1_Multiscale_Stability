@@ -1,0 +1,41 @@
+# Base configuration — every other config inherits from this file.
+# Frozen values are part of the W1 protocol; changing them requires a CHANGELOG entry and a
+# new data-protocol version.
+
+project:
+  name: P1_Multiscale_Stability
+  codename: P1
+  phase: W0-W1
+
+runtime:
+  # Formal training must use the GPU. A missing GPU is an error, never a silent CPU fallback.
+  device: cuda
+  deterministic: true
+  # neural seeds (deterministic baselines ignore this)
+  seeds: [42, 43, 44, 45, 46]
+  num_workers: 0
+
+data:
+  # read-only location of the raw datasets (never copied into the project)
+  raw_root: D:/第三篇论文/data/raw
+  split:
+    fit_frac: 0.6
+    val_frac: 0.2
+    calib_frac: 0.2
+  preprocessing:
+    imputation: causal_ffill_then_train_median
+    standardisation: zscore_train_only
+    scale_floor: 1.0e-8
+    feature_screening: none
+  label_usage: evaluation_only
+
+evaluation:
+  target_fprs: [0.001, 0.005, 0.01, 0.02, 0.05]
+  primary_fpr: 0.01
+  merge_gap: 0
+  event_matching: within_event
+  thresholds_from: calibration_split
+
+logging:
+  level: INFO
+  save_run_config: true

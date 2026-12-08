@@ -1,0 +1,14 @@
+_base: base.yaml
+
+baseline:
+  name: lstm_pred
+  family: deep_learning_forecasting
+  online_capable: true
+  config:
+    window: 32
+    hidden: 64
+    num_layers: 1
+    epochs: 10
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 0.0

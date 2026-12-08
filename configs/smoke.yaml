@@ -1,0 +1,24 @@
+# W1.5 GPU smoke configuration.
+# A light model (AE) is run end-to-end on SWaT / PSM / MSL, plus a one-batch interface check
+# for every registered baseline. This is NOT the full multi-seed experiment suite.
+
+experiment:
+  name: w1_gpu_smoke
+  seed: 42
+  light_model:
+    name: ae
+    config:
+      window: 8
+      hidden: [32, 16]
+      latent: 4
+      epochs: 3
+      batch_size: 2048
+      lr: 0.001
+  datasets: [swat, psm, msl]
+  interface_check:
+    fit_rows: 3000
+    score_rows: 2000
+    pypots:
+      n_steps: 16
+      epochs: 1
+      batch_size: 32

@@ -1,0 +1,11 @@
+_base: base.yaml
+
+baseline:
+  name: statistical
+  family: classical_statistical
+  online_capable: true
+  deterministic: true
+  config:
+    method: ewma
+    ewma_lambda: 0.2
+    scale_floor: 1.0e-8

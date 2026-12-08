@@ -1,0 +1,20 @@
+_base: base.yaml
+
+baseline:
+  name: pypots
+  family: pypots_imputation_reconstruction
+  online_capable: false
+  notes: >-
+    PyPOTS anomaly_detection wrappers return only binary decisions in pypots 1.5, so the
+    adapter scores with the underlying imputation model's reconstruction error. Window
+    reconstruction is not strictly online; flag is reported in every result row.
+  config:
+    model: DLinear
+    n_steps: 32
+    epochs: 10
+    batch_size: 64
+    lr: 0.001
+    stride_ratio: 0.5
+    model_kwargs:
+      moving_avg_window_size: 5
+      individual: true

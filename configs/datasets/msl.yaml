@@ -1,0 +1,14 @@
+_base: base.yaml
+
+dataset:
+  name: msl
+  display_name: MSL
+  n_features: 55
+  documented_sampling_seconds: 60
+  timestamps_present: false
+  warmup_drop_rows: 0
+  official_split:
+    train_rows_raw: 58317
+    test_rows: 73729
+  column_name_normalisation: strip whitespace + UTF-8 BOM
+  provenance: NASA Mars Science Laboratory telemetry via the Telemanom release

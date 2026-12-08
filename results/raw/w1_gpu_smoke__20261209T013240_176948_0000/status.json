@@ -1,0 +1,10 @@
+{
+  "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+  "state": "completed",
+  "updated_utc": "2026-12-08T17:32:54Z",
+  "dir": "D:/第三篇论文/P1_Multiscale_Stability/results/raw/w1_gpu_smoke__20261209T013240_176948_0000",
+  "completed_utc": "2026-12-08T17:32:54Z",
+  "n_interface_pass": 6,
+  "n_interface": 6,
+  "n_smoke": 3
+}

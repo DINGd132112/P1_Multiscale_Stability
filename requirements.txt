@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# P1_Multiscale_Stability — dependency record (W0.3)
+#
+# POLICY: this project REUSES the pre-installed interpreter and installs nothing.
+#         The shared environment is also used by other research projects on this
+#         machine and must not be modified. No PyTorch / CUDA upgrade is permitted
+#         without a written reason and a new environment audit.
+#
+#   interpreter : D:\Anaconda\python.exe  (CPython 3.9.13)
+#   torch       : 2.7.0.dev20250227+cu128  (CUDA 12.8, sm_120 verified on RTX 5080)
+#
+# Reproduce the environment record:  python scripts/w0_freeze_requirements.py
+# Verify the environment:            python scripts/w0_environment_audit.py
+# ---------------------------------------------------------------------------
+
+# Direct dependencies (exact versions as installed)
+
+numpy==1.26.4
+pandas==1.4.4
+scipy==1.13.1
+scikit-learn==1.0.2
+torch==2.7.0.dev20250227+cu128
+pyyaml==6.0
+pytest==7.1.2
+pypots==1.5
+matplotlib==3.5.2
+statsmodels==0.13.2
+torch-geometric==2.6.1
