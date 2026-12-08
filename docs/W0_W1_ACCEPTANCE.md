@@ -159,10 +159,13 @@ python scripts\w1_audit.py
 python scripts\w1_smoke_baselines.py
 python scripts\w1_recompute_metrics.py
 python scripts\w1_report_tables.py
+python scripts\w0_w1_verify_deliverables.py
 ```
 
 Expected: environment PASS, 105 tests passed (1 skipped: GPU-absent guard), 6/6 baseline
-interfaces PASS, 3/3 dataset smoke, recomputation max abs diff ≤ 1e-9.
+interfaces PASS, 3/3 dataset smoke, recomputation max abs diff ≤ 1e-9, and the final deliverable
+check `all_pass = true` (51 required items, 0 missing, 205 documentation references resolved,
+15 numeric cross-checks passed).
 
 ## 9. Evidence index
 
@@ -182,4 +185,5 @@ interfaces PASS, 3/3 dataset smoke, recomputation max abs diff ≤ 1e-9.
 | independent recomputation | `results/audit/w1_recompute.json`, `.md` |
 | run artefacts | `results/raw/w1_gpu_smoke__*/` |
 | logs | `results/logs/` |
+| final deliverable check | `results/audit/w0_w1_deliverable_check.json` |
 | change history | `docs/CHANGELOG.md` |

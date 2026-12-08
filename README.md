@@ -54,6 +54,7 @@ python scripts/w1_audit.py                    # dataset_versions.json + quality_
 python scripts/w1_smoke_baselines.py          # interface check + GPU smoke on 3 datasets
 python scripts/w1_recompute_metrics.py        # independent metric recomputation
 python scripts/w1_report_tables.py            # markdown views of the result tables
+python scripts/w0_w1_verify_deliverables.py   # final deliverable/numeric cross-check
 ```
 
 Everything is written under `results/`; raw data is only ever read.

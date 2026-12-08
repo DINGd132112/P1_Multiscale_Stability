@@ -1,0 +1,1470 @@
+{
+  "required": [
+    {
+      "kind": "dir",
+      "path": "docs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "configs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "data/manifests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "src/data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "src/baselines",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "src/evaluation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "experiments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "tests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "scripts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "results/raw",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "results/tables",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "results/figures",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "dir",
+      "path": "results/audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/environment_report.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/environment.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "requirements.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "requirements.lock.txt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "data/manifests/environment.lock.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "data/manifests/local_data_inventory.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "data/manifests/local_data_inventory.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "data/manifests/dataset_versions.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "data/manifests/quality_report.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/DATASET_INVENTORY.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/DATA_QUALITY_AUDIT.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/DATA_PROTOCOL.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/w1_baseline_interface.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/w1_baseline_interface.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/tables/w1_smoke_results.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/tables/w1_smoke_fpr_sweep.csv",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/tables/w1_smoke_results.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/w1_recompute.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "results/audit/w1_recompute.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/OBJECTIVE.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/PREREGISTRATION.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/BASELINE_PROTOCOL.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/DECISION_GATES.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/DATA_LEAKAGE_AUDIT.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/W0_W1_ACCEPTANCE.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "docs/CHANGELOG.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "README.md",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "pytest.ini",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "src/baselines/registry.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "src/data/dataset.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "src/evaluation/report.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w0_environment_audit.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w0_freeze_requirements.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w1_scan_data.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w1_audit.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w1_smoke_baselines.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w1_recompute_metrics.py",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "kind": "file",
+      "path": "scripts/w1_report_tables.py",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "n_required": 51,
+  "n_missing": 0,
+  "missing": [],
+  "doc_refs": [
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "src/baselines/registry.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "tests/test_baselines.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "src/evaluation/report.py::RESULT_COLUMNS",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "src/data/scaling.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "src/evaluation/calibration.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "scripts/w1_smoke_baselines.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "data/manifests/quality_report.json",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "configs/baselines/graph_residual.yaml",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "src/baselines/statistical.py",
+      "found": true
+    },
+    {
+      "doc": "BASELINE_PROTOCOL.md",
+      "ref": "configs/smoke.yaml",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w0_environment_audit.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/audit/environment.json",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w0_freeze_requirements.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "requirements.txt",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "requirements.lock.txt",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "data/manifests/environment.lock.json",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "paths.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "config.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "logging_utils.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "seeding.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "hashing.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "runctx.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w1_scan_data.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "data/manifests/local_data_inventory.csv",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w1_audit.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/DATASET_INVENTORY.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "specs.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/DATA_QUALITY_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "data/manifests/quality_report.json",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "base.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "ae.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "lstm_pred.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "var.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "statistical.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "graph_residual.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "pypots_adapter.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "registry.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "configs/smoke.yaml",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w1_smoke_baselines.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/tables/w1_smoke_results.csv",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "w1_smoke_fpr_sweep.csv",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "pointwise.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "events.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "calibration.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "report.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "tests/test_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "tests/test_events.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "tests/test_calibration.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/audit/w1_recompute.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/OBJECTIVE.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/BASELINE_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/DECISION_GATES.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/DATA_LEAKAGE_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "docs/W0_W1_ACCEPTANCE.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "README.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "experiments/README.md",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "scripts/w0_w1_verify_deliverables.py",
+      "found": true
+    },
+    {
+      "doc": "CHANGELOG.md",
+      "ref": "results/audit/w0_w1_deliverable_check.json",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "D:/第三篇论文/data/canonical/swat/train.npy",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "D:/第三篇论文/data/processed/swat/swat/train.npy",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "D:/第三篇论文/data/processed/.gitkeep",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "D:/第三篇论文/data/raw/.gitkeep",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/swat/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/swat/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/swat/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/psm/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/psm/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/psm/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/msl/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/msl/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATASET_INVENTORY.md",
+      "ref": "data/raw/msl/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "src/baselines/base.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "src/data/scaling.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "src/evaluation/calibration.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_calibration.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_baselines.py::test_interface_contract",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_scaling.py::test_forward_fill_uses_past_only",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_scaling.py::test_standardiser_train_only_statistics",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_baselines.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "src/data/splits.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "tests/test_splits.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "src/data/dataset.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_LEAKAGE_AUDIT.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "data/manifests/local_data_inventory.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "data/manifests/quality_report.json",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "docs/DATASET_INVENTORY.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "docs/DATA_QUALITY_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "swat/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "swat/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "swat/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "psm/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "psm/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "psm/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "msl/train.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "msl/test.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "msl/test_label.csv",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "data/manifests/raw_file_hashes.json",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "src/data/splits.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "tests/test_splits.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "docs/W0_W1_ACCEPTANCE.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "src/data/scaling.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "tests/test_scaling.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "docs/BASELINE_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "tests/test_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "src/evaluation/events.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "tests/test_events.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "src/common/seeding.py",
+      "found": true
+    },
+    {
+      "doc": "DATA_PROTOCOL.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "docs/W0_W1_ACCEPTANCE.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "requirements.txt",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "requirements.lock.txt",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "manifests/environment.lock.json",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "data/manifests/local_data_inventory.csv",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "docs/DATA_QUALITY_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "tests/test_splits.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "results/tables/w1_smoke_results.csv",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "tests/test_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "tests/test_events.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "tests/test_calibration.py",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "results/audit/w1_recompute.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "DECISION_GATES.md",
+      "ref": "results/audit/environment.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/W0_W1_ACCEPTANCE.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/audit/environment.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "requirements.txt",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "requirements.lock.txt",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "manifests/environment.lock.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "data/manifests/local_data_inventory.csv",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/DATASET_INVENTORY.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "data/manifests/quality_report.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/DATA_QUALITY_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/tables/w1_smoke_results.csv",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/audit/w1_recompute.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "environment.json",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "results/tables/w1_smoke_fpr_sweep.csv",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "OBJECTIVE.md",
+      "ref": "docs/CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "PREREGISTRATION.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "PREREGISTRATION.md",
+      "ref": "docs/BASELINE_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "PREREGISTRATION.md",
+      "ref": "docs/CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/environment.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "requirements.txt",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "requirements.lock.txt",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "data/manifests/environment.lock.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "scripts/w1_recompute_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/tables/w1_smoke_results.csv",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "data/manifests/local_data_inventory.csv",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/DATASET_INVENTORY.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "data/manifests/quality_report.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/DATA_QUALITY_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "tests/test_metrics.py",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "tests/test_events.py",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "tests/test_calibration.py",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/w1_recompute.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/DATA_LEAKAGE_AUDIT.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/DECISION_GATES.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "local_data_inventory.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/BASELINE_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "w1_smoke_fpr_sweep.csv",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/w1_recompute.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "results/audit/w0_w1_deliverable_check.json",
+      "found": true
+    },
+    {
+      "doc": "W0_W1_ACCEPTANCE.md",
+      "ref": "docs/CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "docs/DATA_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "docs/PREREGISTRATION.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "docs/BASELINE_PROTOCOL.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "docs/DECISION_GATES.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "CHANGELOG.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "results/audit/environment_report.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "docs/W0_W1_ACCEPTANCE.md",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "data/manifests/dataset_versions.json",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "results/audit/environment.json",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "results/audit/w1_baseline_interface.json",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "results/tables/w1_smoke_results.csv",
+      "found": true
+    },
+    {
+      "doc": "README.md",
+      "ref": "results/audit/w1_recompute.md",
+      "found": true
+    }
+  ],
+  "n_doc_refs": 208,
+  "dangling_refs": [],
+  "numeric_cross_checks": [
+    {
+      "check": "inventory file count == 155",
+      "ok": true,
+      "detail": "155"
+    },
+    {
+      "check": "all three datasets version CONFIRMED",
+      "ok": true,
+      "detail": {
+        "swat": "CONFIRMED",
+        "psm": "CONFIRMED",
+        "msl": "CONFIRMED"
+      }
+    },
+    {
+      "check": "SWaT train rows == 495000",
+      "ok": true,
+      "detail": {
+        "train_raw": 495000,
+        "test": 449919
+      }
+    },
+    {
+      "check": "PSM/ MSL train rows as verified",
+      "ok": true,
+      "detail": {
+        "psm": 132481,
+        "msl": 58317
+      }
+    },
+    {
+      "check": "Fit/Val/Calib blocks are non-degenerate for all datasets",
+      "ok": true,
+      "detail": {
+        "swat": {
+          "effective": 473400,
+          "fit": 284040,
+          "val": 94680,
+          "calib": 94680
+        },
+        "psm": {
+          "effective": 132481,
+          "fit": 79489,
+          "val": 26496,
+          "calib": 26496
+        },
+        "msl": {
+          "effective": 58317,
+          "fit": 34990,
+          "val": 11663,
+          "calib": 11664
+        }
+      }
+    },
+    {
+      "check": "environment overall PASS",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "check": "GPU test PASS",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "check": "CUDA available",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "PyPOTS import ok",
+      "ok": true,
+      "detail": "1.5"
+    },
+    {
+      "check": "all baseline interfaces PASS",
+      "ok": true,
+      "detail": "6/6"
+    },
+    {
+      "check": "non-online baselines correctly flagged and measured non-causal",
+      "ok": true,
+      "detail": [
+        "pypots"
+      ]
+    },
+    {
+      "check": "independent recomputation PASS",
+      "ok": true,
+      "detail": "cases=3"
+    },
+    {
+      "check": "recompute max diff <= 1e-9",
+      "ok": true,
+      "detail": 1.1102230246251565e-16
+    },
+    {
+      "check": "label vectors align with test rows",
+      "ok": true,
+      "detail": {
+        "swat": true,
+        "psm": true,
+        "msl": true
+      }
+    },
+    {
+      "check": "no Inf values in any raw split",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "all_pass": true
+}

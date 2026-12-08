@@ -122,6 +122,14 @@ they change.
   `docs/DATA_LEAKAGE_AUDIT.md`, `docs/W0_W1_ACCEPTANCE.md`, `README.md`,
   `experiments/README.md`, this changelog.
 
+### Final verification
+* `scripts/w0_w1_verify_deliverables.py` → `results/audit/w0_w1_deliverable_check.json`:
+  51 required deliverables present (0 missing), 205 documentation path references resolved
+  (0 dangling), 15 numeric cross-checks between the JSON artefacts and the reports all pass.
+* Test suite: **105 passed, 1 skipped** (`pytest tests -o addopts=""`).
+* Git repository initialised with a single W0–W1 commit; 108 files tracked (large derived arrays
+  and per-run score arrays excluded, run metadata and metrics tracked).
+
 ---
 
 ## Open items (deliberately not done in this phase)
