@@ -1,0 +1,17 @@
+2026-12-09T11:20:41 | INFO    | w17_c | W1.7-C starting
+2026-12-09T11:20:41 | INFO    | w17_c | [msl] loading canonical arrays
+2026-12-09T11:20:42 | INFO    | w17_c | [msl] marginal median |shift| calib=0.016 sigma test=0.011 sigma; KS(calib,testnorm) median=0.000; corr delta=0.001
+2026-12-09T11:20:42 | INFO    | w17_c | [smap] loading canonical arrays
+2026-12-09T11:20:43 | INFO    | w17_c | [smap] marginal median |shift| calib=0.017 sigma test=0.014 sigma; KS(calib,testnorm) median=0.000; corr delta=0.016
+2026-12-09T11:20:43 | INFO    | w17_c | [psm] loading canonical arrays
+2026-12-09T11:20:44 | INFO    | w17_c | [psm] marginal median |shift| calib=0.271 sigma test=0.263 sigma; KS(calib,testnorm) median=0.198; corr delta=0.144
+2026-12-09T11:20:44 | INFO    | w17_c | [swat] loading canonical arrays
+2026-12-09T11:20:47 | INFO    | w17_c | [swat] marginal median |shift| calib=0.017 sigma test=0.152 sigma; KS(calib,testnorm) median=0.016; corr delta=0.109
+2026-12-09T11:20:47 | INFO    | w17_c | [wadi] loading canonical arrays
+2026-12-09T11:20:47 | INFO    | w17_c | [wadi] dropping 4 degenerate (all-NaN) columns from drift statistics
+2026-12-09T11:20:59 | INFO    | w17_c | [wadi] marginal median |shift| calib=0.095 sigma test=0.057 sigma; KS(calib,testnorm) median=0.066; corr delta=0.045
+2026-12-09T11:20:59 | INFO    | w17_c | score-level drift over stored runs
+2026-12-09T11:21:13 | INFO    | w17_c | W1.7-C done
+{"msl": {"marginal_calib_shift": 0.016334443659504583, "marginal_test_shift": 0.010855115138852213, "ks_calib_test": 4.999999999999449e-05, "corr_delta": 0.0014593609975262292, "score_ks": 0.23804600017173033, "score_median_shift": -0.006262097069230069, "score_q99_ratio": 0.6631916913958444, "fpr_at_1pct": 0.009224868486879008}, "smap": {"marginal_calib_shift": 0.01699360115293089, "marginal_test_shift": 0.013851246602445383, "ks_calib_test": 0.00015819647876902376, "corr_delta": 0.016490838044675507, "score_ks": 0.3426961688413108, "score_median_shift": -0.2214796864446522, "score_q99_ratio": 1.106130590755845, "fpr_at_1pct": 0.01859106888590345}, "psm": {"marginal_calib_shift": 0.2709083357865501, "marginal_test_shift": 0.26272328591282224, "ks_calib_test": 0.19758176328502408, "corr_delta": 0.14353993040178437, "score_ks": 0.16295790617468342, "score_median_shift": 0.32796232657492363, "score_q99_ratio": 2.244434980745707, "fpr_at_1pct": 0.16073116924046643}, "swat": {"marginal_calib_shift": 0.017141093796771808, "marginal_test_shift": 0.1521330601377109, "ks_calib_test": 0.016249999999999987, "corr_delta": 0.10855509100315551, "score_ks": 0.6780671176562623, "score_median_shift": 41.61211272441935, "score_q99_ratio": 3.4133047604902567, "fpr_at_1pct": 0.5538290100126992}, "wadi": {"marginal_calib_shift": 0.0953994832069156, "marginal_test_shift": 0.05710746234370303, "ks_calib_test": 0.06564634731736596, "corr_delta": 0.04485894932925256, "score_ks": 0.5390800951122275, "score_median_shift": 15.852742300289737, "score_q99_ratio": 1.6048397572073803, "fpr_at_1pct": 0.0385165759768096}}
+
+--- stderr ---

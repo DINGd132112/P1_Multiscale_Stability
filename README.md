@@ -55,6 +55,10 @@ python scripts/w1_smoke_baselines.py          # interface check + GPU smoke on 3
 python scripts/w1_recompute_metrics.py        # independent metric recomputation
 python scripts/w1_report_tables.py            # markdown views of the result tables
 python scripts/w0_w1_verify_deliverables.py   # final deliverable/numeric cross-check
+
+# W1.7 — calibration-transfer diagnosis (read-only on the full-baseline project)
+python scripts/w17_run_all.py                 # runs W1.7-A .. W1.7-H in order
+python scripts/w17_verify.py                  # 24 artefacts + 23 numeric checks + read-only check
 ```
 
 Everything is written under `results/`; raw data is only ever read.
@@ -77,11 +81,13 @@ audits. Changes made after inspecting test results are prohibited.
 |---|---|---|
 | W0 | **PASS** | `results/audit/environment_report.md`, `git log` |
 | W1 | **PASS** | `docs/W0_W1_ACCEPTANCE.md` |
+| W1.7 | **PASS** — calibration-transfer diagnosis complete | `docs/W1.7_ACCEPTANCE.md`, `docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md` |
 | SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
 | GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
 | baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |
 | GPU smoke | 3/3 datasets | `results/tables/w1_smoke_results.csv` |
 | metrics | independently recomputed, max abs diff 1.1e-16 | `results/audit/w1_recompute.md` |
+| W2 / H1–H4 | **NOT STARTED** | gate pending in `docs/DECISION_GATES.md` |
 
 ## Known limitations (carried forward)
 

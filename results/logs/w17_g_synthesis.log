@@ -1,0 +1,35 @@
+2026-12-09T11:15:27 | INFO    | w17_g | W1.7-G starting
+2026-12-09T11:15:27 | INFO    | w17_g | merged 430 runs
+2026-12-09T11:15:27 | INFO    | w17_g | independent batch-means ESS cross-check
+2026-12-09T11:15:31 | INFO    | w17_g | [msl] IPS ESS/n 0.2988 vs batch-means ESS/n 0.0861
+2026-12-09T11:15:31 | INFO    | w17_g | [smap] IPS ESS/n 0.2284 vs batch-means ESS/n 0.0489
+2026-12-09T11:15:31 | INFO    | w17_g | [psm] IPS ESS/n 0.0071 vs batch-means ESS/n 0.0101
+2026-12-09T11:15:31 | INFO    | w17_g | [swat] IPS ESS/n 0.0133 vs batch-means ESS/n 0.0274
+2026-12-09T11:15:31 | INFO    | w17_g | [wadi] IPS ESS/n 0.0042 vs batch-means ESS/n 0.0044
+2026-12-09T11:15:39 | INFO    | w17_g | W1.7-G starting
+2026-12-09T11:15:39 | INFO    | w17_g | merged 430 runs
+2026-12-09T11:15:39 | INFO    | w17_g | independent batch-means ESS cross-check
+2026-12-09T11:15:43 | INFO    | w17_g | [msl] IPS ESS/n 0.2988 vs batch-means ESS/n 0.0861
+2026-12-09T11:15:43 | INFO    | w17_g | [smap] IPS ESS/n 0.2284 vs batch-means ESS/n 0.0489
+2026-12-09T11:15:43 | INFO    | w17_g | [psm] IPS ESS/n 0.0071 vs batch-means ESS/n 0.0101
+2026-12-09T11:15:43 | INFO    | w17_g | [swat] IPS ESS/n 0.0133 vs batch-means ESS/n 0.0274
+2026-12-09T11:15:43 | INFO    | w17_g | [wadi] IPS ESS/n 0.0042 vs batch-means ESS/n 0.0044
+2026-12-09T11:15:43 | INFO    | w17_g | W1.7-G done
+2026-12-09T11:18:54 | INFO    | w17_g | W1.7-G starting
+2026-12-09T11:18:54 | INFO    | w17_g | merged 430 runs
+2026-12-09T11:18:54 | INFO    | w17_g | independent batch-means ESS cross-check
+2026-12-09T11:18:58 | INFO    | w17_g | [msl] IPS ESS/n 0.2988 vs batch-means ESS/n 0.0861
+2026-12-09T11:18:58 | INFO    | w17_g | [smap] IPS ESS/n 0.2284 vs batch-means ESS/n 0.0489
+2026-12-09T11:18:58 | INFO    | w17_g | [psm] IPS ESS/n 0.0071 vs batch-means ESS/n 0.0101
+2026-12-09T11:18:58 | INFO    | w17_g | [swat] IPS ESS/n 0.0133 vs batch-means ESS/n 0.0274
+2026-12-09T11:18:58 | INFO    | w17_g | [wadi] IPS ESS/n 0.0042 vs batch-means ESS/n 0.0044
+2026-12-09T11:18:58 | INFO    | w17_g | W1.7-G done
+2026-12-09T11:25:10 | INFO    | w17_g | W1.7-G starting
+2026-12-09T11:25:10 | INFO    | w17_g | merged 430 runs
+2026-12-09T11:25:10 | INFO    | w17_g | independent batch-means ESS cross-check
+2026-12-09T11:25:13 | INFO    | w17_g | [msl] IPS ESS/n 0.2988 vs batch-means ESS/n 0.0861
+2026-12-09T11:25:13 | INFO    | w17_g | [smap] IPS ESS/n 0.2284 vs batch-means ESS/n 0.0489
+2026-12-09T11:25:13 | INFO    | w17_g | [psm] IPS ESS/n 0.0071 vs batch-means ESS/n 0.0101
+2026-12-09T11:25:13 | INFO    | w17_g | [swat] IPS ESS/n 0.0133 vs batch-means ESS/n 0.0274
+2026-12-09T11:25:13 | INFO    | w17_g | [wadi] IPS ESS/n 0.0042 vs batch-means ESS/n 0.0044
+2026-12-09T11:25:13 | INFO    | w17_g | W1.7-G done

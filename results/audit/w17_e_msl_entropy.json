@@ -1,0 +1,507 @@
+{
+  "module": "W1.7-E",
+  "data_source": "data/canonical (same arrays as the FB experiments)",
+  "window_lengths": [
+    1,
+    5,
+    20,
+    100,
+    500
+  ],
+  "method": "exact 64-bit rolling hash of the raw float32 bytes; unique_fraction = unique windows / total windows",
+  "per_dataset": {
+    "msl": {
+      "dataset": "msl",
+      "n_train": 58317,
+      "n_calibration": 5832,
+      "n_test_normal": 65963,
+      "n_features": 55,
+      "n_valid_columns": 55,
+      "n_constant_in_fit": 22,
+      "n_effective_dimensions": 33,
+      "duplicate_row_fraction": {
+        "fit": 0.6785938839668477,
+        "calibration": 0.9749657064471879,
+        "test_normal": 0.6672680138865728,
+        "test_all": 0.6544371956760568
+      },
+      "entropy": {
+        "calibration": {
+          "w1": {
+            "w": 1,
+            "n_windows": 5832,
+            "n_unique": 146,
+            "unique_fraction": 0.025034293552812073
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 5828,
+            "n_unique": 1187,
+            "unique_fraction": 0.203671928620453
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 5813,
+            "n_unique": 4796,
+            "unique_fraction": 0.8250473077584723
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 5733,
+            "n_unique": 5733,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 5333,
+            "n_unique": 5333,
+            "unique_fraction": 1.0
+          }
+        },
+        "test_normal": {
+          "w1": {
+            "w": 1,
+            "n_windows": 65963,
+            "n_unique": 21948,
+            "unique_fraction": 0.33273198611342725
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 65959,
+            "n_unique": 46128,
+            "unique_fraction": 0.6993435315878045
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 65944,
+            "n_unique": 58597,
+            "unique_fraction": 0.8885872861822152
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 65864,
+            "n_unique": 60143,
+            "unique_fraction": 0.9131391959188632
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 65464,
+            "n_unique": 60543,
+            "unique_fraction": 0.9248289136013687
+          }
+        }
+      },
+      "calibration_test_window_overlap": {
+        "w20_test_windows_seen_in_calibration": 0.01743903918476283,
+        "w100_test_windows_seen_in_calibration": 0.0
+      },
+      "rows_per_unique_calibration_row": 39.94520547945208
+    },
+    "smap": {
+      "dataset": "smap",
+      "n_train": 135183,
+      "n_calibration": 13518,
+      "n_test_normal": 372921,
+      "n_features": 25,
+      "n_valid_columns": 25,
+      "n_constant_in_fit": 1,
+      "n_effective_dimensions": 24,
+      "duplicate_row_fraction": {
+        "fit": 0.8284716228989438,
+        "calibration": 0.8270454209202545,
+        "test_normal": 0.853633879561623,
+        "test_all": 0.8577839515267167
+      },
+      "entropy": {
+        "calibration": {
+          "w1": {
+            "w": 1,
+            "n_windows": 13518,
+            "n_unique": 2338,
+            "unique_fraction": 0.1729545790797455
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 13514,
+            "n_unique": 8942,
+            "unique_fraction": 0.6616841793695427
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 13499,
+            "n_unique": 10634,
+            "unique_fraction": 0.7877620564486258
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 13419,
+            "n_unique": 11425,
+            "unique_fraction": 0.8514047246441613
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 13019,
+            "n_unique": 11425,
+            "unique_fraction": 0.8775635609493817
+          }
+        },
+        "test_normal": {
+          "w1": {
+            "w": 1,
+            "n_windows": 372921,
+            "n_unique": 54583,
+            "unique_fraction": 0.14636612043837702
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 372917,
+            "n_unique": 130611,
+            "unique_fraction": 0.35024147464449196
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 372902,
+            "n_unique": 219185,
+            "unique_fraction": 0.5877817764452858
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 372822,
+            "n_unique": 308614,
+            "unique_fraction": 0.8277784036349787
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 372422,
+            "n_unique": 328354,
+            "unique_fraction": 0.8816718668607118
+          }
+        }
+      },
+      "calibration_test_window_overlap": {
+        "w20_test_windows_seen_in_calibration": 0.0,
+        "w100_test_windows_seen_in_calibration": 0.0
+      },
+      "rows_per_unique_calibration_row": 5.78186484174508
+    },
+    "psm": {
+      "dataset": "psm",
+      "n_train": 132481,
+      "n_calibration": 13248,
+      "n_test_normal": 63460,
+      "n_features": 25,
+      "n_valid_columns": 25,
+      "n_constant_in_fit": 0,
+      "n_effective_dimensions": 25,
+      "duplicate_row_fraction": {
+        "fit": 0.0,
+        "calibration": 0.0,
+        "test_normal": 0.0,
+        "test_all": 0.0
+      },
+      "entropy": {
+        "calibration": {
+          "w1": {
+            "w": 1,
+            "n_windows": 13248,
+            "n_unique": 13248,
+            "unique_fraction": 1.0
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 13244,
+            "n_unique": 13244,
+            "unique_fraction": 1.0
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 13229,
+            "n_unique": 13229,
+            "unique_fraction": 1.0
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 13149,
+            "n_unique": 13149,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 12749,
+            "n_unique": 12749,
+            "unique_fraction": 1.0
+          }
+        },
+        "test_normal": {
+          "w1": {
+            "w": 1,
+            "n_windows": 63460,
+            "n_unique": 63460,
+            "unique_fraction": 1.0
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 63456,
+            "n_unique": 63456,
+            "unique_fraction": 1.0
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 63441,
+            "n_unique": 63441,
+            "unique_fraction": 1.0
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 63361,
+            "n_unique": 63361,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 62961,
+            "n_unique": 62961,
+            "unique_fraction": 1.0
+          }
+        }
+      },
+      "calibration_test_window_overlap": {
+        "w20_test_windows_seen_in_calibration": 0.0,
+        "w100_test_windows_seen_in_calibration": 0.0
+      },
+      "rows_per_unique_calibration_row": 1.0
+    },
+    "swat": {
+      "dataset": "swat",
+      "n_train": 473400,
+      "n_calibration": 47340,
+      "n_test_normal": 395298,
+      "n_features": 51,
+      "n_valid_columns": 51,
+      "n_constant_in_fit": 14,
+      "n_effective_dimensions": 37,
+      "duplicate_row_fraction": {
+        "fit": 0.019675632540017807,
+        "calibration": 0.01822982678495988,
+        "test_normal": 0.01808256049866175,
+        "test_all": 0.018054360896072374
+      },
+      "entropy": {
+        "calibration": {
+          "w1": {
+            "w": 1,
+            "n_windows": 47340,
+            "n_unique": 46477,
+            "unique_fraction": 0.9817701732150401
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 47336,
+            "n_unique": 47336,
+            "unique_fraction": 1.0
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 47321,
+            "n_unique": 47321,
+            "unique_fraction": 1.0
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 47241,
+            "n_unique": 47241,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 46841,
+            "n_unique": 46841,
+            "unique_fraction": 1.0
+          }
+        },
+        "test_normal": {
+          "w1": {
+            "w": 1,
+            "n_windows": 395298,
+            "n_unique": 388150,
+            "unique_fraction": 0.9819174395013383
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 395294,
+            "n_unique": 395294,
+            "unique_fraction": 1.0
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 395279,
+            "n_unique": 395279,
+            "unique_fraction": 1.0
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 395199,
+            "n_unique": 395199,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 394799,
+            "n_unique": 394799,
+            "unique_fraction": 1.0
+          }
+        }
+      },
+      "calibration_test_window_overlap": {
+        "w20_test_windows_seen_in_calibration": 0.0,
+        "w100_test_windows_seen_in_calibration": 0.0
+      },
+      "rows_per_unique_calibration_row": 1.0185683241173054
+    },
+    "wadi": {
+      "dataset": "wadi",
+      "n_train": 784571,
+      "n_calibration": 78457,
+      "n_test_normal": 162826,
+      "n_features": 127,
+      "n_valid_columns": 123,
+      "n_constant_in_fit": 30,
+      "n_effective_dimensions": 93,
+      "duplicate_row_fraction": {
+        "fit": 0.7398621185814189,
+        "calibration": 0.7398957390672598,
+        "test_normal": 0.7397774311227936,
+        "test_all": 0.736873781126485
+      },
+      "entropy": {
+        "calibration": {
+          "w1": {
+            "w": 1,
+            "n_windows": 78457,
+            "n_unique": 20407,
+            "unique_fraction": 0.26010426093274025
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 78453,
+            "n_unique": 74062,
+            "unique_fraction": 0.9440301836768511
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 78438,
+            "n_unique": 78438,
+            "unique_fraction": 1.0
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 78358,
+            "n_unique": 78358,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 77958,
+            "n_unique": 77958,
+            "unique_fraction": 1.0
+          }
+        },
+        "test_normal": {
+          "w1": {
+            "w": 1,
+            "n_windows": 162826,
+            "n_unique": 42371,
+            "unique_fraction": 0.26022256887720635
+          },
+          "w5": {
+            "w": 5,
+            "n_windows": 162822,
+            "n_unique": 153816,
+            "unique_fraction": 0.9446880642664996
+          },
+          "w20": {
+            "w": 20,
+            "n_windows": 162807,
+            "n_unique": 162761,
+            "unique_fraction": 0.9997174568661052
+          },
+          "w100": {
+            "w": 100,
+            "n_windows": 162727,
+            "n_unique": 162727,
+            "unique_fraction": 1.0
+          },
+          "w500": {
+            "w": 500,
+            "n_windows": 162327,
+            "n_unique": 162327,
+            "unique_fraction": 1.0
+          }
+        }
+      },
+      "calibration_test_window_overlap": {
+        "w20_test_windows_seen_in_calibration": 0.0,
+        "w100_test_windows_seen_in_calibration": 0.0
+      },
+      "rows_per_unique_calibration_row": 3.8446121428921454
+    }
+  },
+  "score_duplicate_probe": [
+    {
+      "dataset": "msl",
+      "detector": "B01a_global_zscore",
+      "n_duplicate_groups": 4399,
+      "median_within_group_score_std": 0.0,
+      "frac_groups_zero_variance": 1.0
+    },
+    {
+      "dataset": "swat",
+      "detector": "B01a_global_zscore",
+      "n_duplicate_groups": 7147,
+      "median_within_group_score_std": 0.0,
+      "frac_groups_zero_variance": 1.0
+    },
+    {
+      "dataset": "msl",
+      "detector": "B03a_PCA_SPE",
+      "n_duplicate_groups": 4399,
+      "median_within_group_score_std": 0.0,
+      "frac_groups_zero_variance": 1.0
+    },
+    {
+      "dataset": "swat",
+      "detector": "B03a_PCA_SPE",
+      "n_duplicate_groups": 7147,
+      "median_within_group_score_std": 0.0,
+      "frac_groups_zero_variance": 1.0
+    },
+    {
+      "dataset": "msl",
+      "detector": "M_GDN",
+      "n_duplicate_groups": 4399,
+      "median_within_group_score_std": 0.05436943471431732,
+      "frac_groups_zero_variance": 0.07251648101841328
+    },
+    {
+      "dataset": "swat",
+      "detector": "M_GDN",
+      "n_duplicate_groups": 7147,
+      "median_within_group_score_std": 0.02027451992034912,
+      "frac_groups_zero_variance": 0.0
+    },
+    {
+      "dataset": "msl",
+      "detector": "P_DLinear",
+      "n_duplicate_groups": 4399,
+      "median_within_group_score_std": 0.00034723112933758896,
+      "frac_groups_zero_variance": 0.07251648101841328
+    },
+    {
+      "dataset": "swat",
+      "detector": "P_DLinear",
+      "n_duplicate_groups": 7147,
+      "median_within_group_score_std": 0.00031538174352856163,
+      "frac_groups_zero_variance": 0.0
+    }
+  ]
+}

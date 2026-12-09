@@ -1,0 +1,43 @@
+2026-12-09T10:45:38 | INFO    | w17_c | W1.7-C starting
+2026-12-09T10:45:38 | INFO    | w17_c | [msl] loading canonical arrays
+2026-12-09T10:45:43 | INFO    | w17_c | W1.7-C starting
+2026-12-09T10:45:43 | INFO    | w17_c | [msl] loading canonical arrays
+2026-12-09T10:45:44 | INFO    | w17_c | [msl] marginal median |shift| calib=0.016 sigma test=0.011 sigma; KS(calib,testnorm) median=0.000; corr delta=0.001
+2026-12-09T10:45:44 | INFO    | w17_c | [smap] loading canonical arrays
+2026-12-09T10:45:45 | INFO    | w17_c | [smap] marginal median |shift| calib=0.017 sigma test=0.014 sigma; KS(calib,testnorm) median=0.000; corr delta=0.016
+2026-12-09T10:45:45 | INFO    | w17_c | [psm] loading canonical arrays
+2026-12-09T10:45:45 | INFO    | w17_c | [psm] marginal median |shift| calib=0.271 sigma test=0.263 sigma; KS(calib,testnorm) median=0.198; corr delta=0.144
+2026-12-09T10:45:45 | INFO    | w17_c | [swat] loading canonical arrays
+2026-12-09T10:45:48 | INFO    | w17_c | [swat] marginal median |shift| calib=0.017 sigma test=0.152 sigma; KS(calib,testnorm) median=0.016; corr delta=0.109
+2026-12-09T10:45:48 | INFO    | w17_c | [wadi] loading canonical arrays
+2026-12-09T10:46:00 | INFO    | w17_c | [wadi] marginal median |shift| calib=0.095 sigma test=0.057 sigma; KS(calib,testnorm) median=0.066; corr delta=0.042
+2026-12-09T10:46:00 | INFO    | w17_c | score-level drift over stored runs
+2026-12-09T10:46:13 | INFO    | w17_c | W1.7-C done
+2026-12-09T10:46:58 | INFO    | w17_c | W1.7-C starting
+2026-12-09T10:46:58 | INFO    | w17_c | [msl] loading canonical arrays
+2026-12-09T10:46:59 | INFO    | w17_c | [msl] marginal median |shift| calib=0.016 sigma test=0.011 sigma; KS(calib,testnorm) median=0.000; corr delta=0.001
+2026-12-09T10:46:59 | INFO    | w17_c | [smap] loading canonical arrays
+2026-12-09T10:47:00 | INFO    | w17_c | [smap] marginal median |shift| calib=0.017 sigma test=0.014 sigma; KS(calib,testnorm) median=0.000; corr delta=0.016
+2026-12-09T10:47:00 | INFO    | w17_c | [psm] loading canonical arrays
+2026-12-09T10:47:01 | INFO    | w17_c | [psm] marginal median |shift| calib=0.271 sigma test=0.263 sigma; KS(calib,testnorm) median=0.198; corr delta=0.144
+2026-12-09T10:47:01 | INFO    | w17_c | [swat] loading canonical arrays
+2026-12-09T10:47:04 | INFO    | w17_c | [swat] marginal median |shift| calib=0.017 sigma test=0.152 sigma; KS(calib,testnorm) median=0.016; corr delta=0.109
+2026-12-09T10:47:04 | INFO    | w17_c | [wadi] loading canonical arrays
+2026-12-09T10:47:04 | INFO    | w17_c | [wadi] dropping 4 degenerate (all-NaN) columns from drift statistics
+2026-12-09T10:47:15 | INFO    | w17_c | [wadi] marginal median |shift| calib=0.095 sigma test=0.057 sigma; KS(calib,testnorm) median=0.066; corr delta=0.045
+2026-12-09T10:47:15 | INFO    | w17_c | score-level drift over stored runs
+2026-12-09T10:47:29 | INFO    | w17_c | W1.7-C done
+2026-12-09T11:20:41 | INFO    | w17_c | W1.7-C starting
+2026-12-09T11:20:41 | INFO    | w17_c | [msl] loading canonical arrays
+2026-12-09T11:20:42 | INFO    | w17_c | [msl] marginal median |shift| calib=0.016 sigma test=0.011 sigma; KS(calib,testnorm) median=0.000; corr delta=0.001
+2026-12-09T11:20:42 | INFO    | w17_c | [smap] loading canonical arrays
+2026-12-09T11:20:43 | INFO    | w17_c | [smap] marginal median |shift| calib=0.017 sigma test=0.014 sigma; KS(calib,testnorm) median=0.000; corr delta=0.016
+2026-12-09T11:20:43 | INFO    | w17_c | [psm] loading canonical arrays
+2026-12-09T11:20:44 | INFO    | w17_c | [psm] marginal median |shift| calib=0.271 sigma test=0.263 sigma; KS(calib,testnorm) median=0.198; corr delta=0.144
+2026-12-09T11:20:44 | INFO    | w17_c | [swat] loading canonical arrays
+2026-12-09T11:20:47 | INFO    | w17_c | [swat] marginal median |shift| calib=0.017 sigma test=0.152 sigma; KS(calib,testnorm) median=0.016; corr delta=0.109
+2026-12-09T11:20:47 | INFO    | w17_c | [wadi] loading canonical arrays
+2026-12-09T11:20:47 | INFO    | w17_c | [wadi] dropping 4 degenerate (all-NaN) columns from drift statistics
+2026-12-09T11:20:59 | INFO    | w17_c | [wadi] marginal median |shift| calib=0.095 sigma test=0.057 sigma; KS(calib,testnorm) median=0.066; corr delta=0.045
+2026-12-09T11:20:59 | INFO    | w17_c | score-level drift over stored runs
+2026-12-09T11:21:13 | INFO    | w17_c | W1.7-C done

@@ -1,0 +1,10 @@
+2026-12-09T11:23:52 | INFO    | w17_e | W1.7-E starting
+2026-12-09T11:23:52 | INFO    | w17_e | [msl]
+2026-12-09T11:23:53 | INFO    | w17_e | [smap]
+2026-12-09T11:23:57 | INFO    | w17_e | [psm]
+2026-12-09T11:23:58 | INFO    | w17_e | [swat]
+2026-12-09T11:24:06 | INFO    | w17_e | [wadi]
+2026-12-09T11:24:21 | INFO    | w17_e | W1.7-E done
+{"msl": {"dup_calib": 0.9749657064471879, "uniq_w20_calib": 0.8250473077584723, "uniq_w100_calib": 1.0, "const": 22, "eff_dims": 33}, "smap": {"dup_calib": 0.8270454209202545, "uniq_w20_calib": 0.7877620564486258, "uniq_w100_calib": 0.8514047246441613, "const": 1, "eff_dims": 24}, "psm": {"dup_calib": 0.0, "uniq_w20_calib": 1.0, "uniq_w100_calib": 1.0, "const": 0, "eff_dims": 25}, "swat": {"dup_calib": 0.01822982678495988, "uniq_w20_calib": 1.0, "uniq_w100_calib": 1.0, "const": 14, "eff_dims": 37}, "wadi": {"dup_calib": 0.7398957390672598, "uniq_w20_calib": 1.0, "uniq_w100_calib": 1.0, "const": 30, "eff_dims": 93}}
+
+--- stderr ---

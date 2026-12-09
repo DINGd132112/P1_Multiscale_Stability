@@ -1,0 +1,5 @@
+2026-12-09T11:19:20 | INFO    | w17_a | W1.7-A starting
+2026-12-09T11:19:39 | INFO    | w17_a | W1.7-A done: 24 files hashed, headline agreement={'msl': True, 'smap': True, 'psm': True, 'swat': True, 'wadi': True}
+{"runs": 430, "detectors": 26, "fpr_agrees": {"msl": true, "smap": true, "psm": true, "swat": true, "wadi": true}, "seed42_fpr_agrees": {"msl": true, "smap": true, "psm": true, "swat": true, "wadi": true}, "ap_agrees": {"msl": true, "smap": true, "psm": true, "swat": true, "wadi": true}, "p1_runs": 9}
+
+--- stderr ---

@@ -1,0 +1,750 @@
+{
+  "module": "W1.7-A",
+  "protocols": {
+    "FB": {
+      "datasets": [
+        "msl",
+        "smap",
+        "psm",
+        "swat",
+        "wadi"
+      ],
+      "split": "Fit 90% / Calibration 10% of official train",
+      "source": "docs/PROTOCOL.md, configs/protocol/eval.yaml, src/datasets/loader.py",
+      "n_runs": 430,
+      "n_detectors": 26
+    },
+    "P1": {
+      "datasets": [
+        "swat",
+        "psm",
+        "msl"
+      ],
+      "split": "Fit 60% / Val 20% / Calibration 20%",
+      "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0)",
+      "n_runs": 9
+    },
+    "merge_policy": "never merged; reported side by side"
+  },
+  "file_inventory": [
+    {
+      "path": "D:\\第三篇论文\\docs\\PROTOCOL.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "docs/PROTOCOL.md",
+      "size_bytes": 7088,
+      "sha256": "a97d2aea4bf4326af8b3e50bec8c6237fe146c38143361d9104dad0a645630d0"
+    },
+    {
+      "path": "D:\\第三篇论文\\configs\\protocol\\eval.yaml",
+      "exists": true,
+      "project": "FB",
+      "rel": "configs/protocol/eval.yaml",
+      "size_bytes": 1298,
+      "sha256": "fc46b0b524fb9c109fa1776b7227a4fe8b0251f71a7489ef5131fc6a17f2f9a8"
+    },
+    {
+      "path": "D:\\第三篇论文\\manifests\\dataset_manifest.json",
+      "exists": true,
+      "project": "FB",
+      "rel": "manifests/dataset_manifest.json",
+      "size_bytes": 41767,
+      "sha256": "6f08d513c7160d06b6f016300ad3e2a4b9e0c3758a176a575b93bc59d00e9630"
+    },
+    {
+      "path": "D:\\第三篇论文\\manifests\\file_inventory.json",
+      "exists": true,
+      "project": "FB",
+      "rel": "manifests/file_inventory.json",
+      "size_bytes": 30684,
+      "sha256": "2ac365656c98a2ebbd2284fe024cfdfa83db7cdb655aec39bf04a12987811083"
+    },
+    {
+      "path": "D:\\第三篇论文\\manifests\\baseline_candidates.json",
+      "exists": true,
+      "project": "FB",
+      "rel": "manifests/baseline_candidates.json",
+      "size_bytes": 11802,
+      "sha256": "607b7646f229218c21e9bf920c30ff0f711448708eac7627184ea751922e0050"
+    },
+    {
+      "path": "D:\\第三篇论文\\docs\\DATA_STATISTICS.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "docs/DATA_STATISTICS.md",
+      "size_bytes": 9842,
+      "sha256": "0d27c93043deb60f3e0984c80a6a709024ec2fd845196088767657aab30e6f18"
+    },
+    {
+      "path": "D:\\第三篇论文\\docs\\DATA_QUALITY_AUDIT.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "docs/DATA_QUALITY_AUDIT.md",
+      "size_bytes": 12748,
+      "sha256": "aecedad706a1248d7e70652d89e5224469630e1945e903d79e631dabdba3331f"
+    },
+    {
+      "path": "D:\\第三篇论文\\docs\\BASELINE_REGISTRY.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "docs/BASELINE_REGISTRY.md",
+      "size_bytes": 11072,
+      "sha256": "275339e6d5db0745009a8f5bf742ed509052dc55893e9e2ced9f3843c5419d7b"
+    },
+    {
+      "path": "D:\\第三篇论文\\reports\\chinese\\REPORT_ZH.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "reports/chinese/REPORT_ZH.md",
+      "size_bytes": 24685,
+      "sha256": "91561de9857f44d52bb4919cda87da84e117f73f74bac87de5390e8013bc050a"
+    },
+    {
+      "path": "D:\\第三篇论文\\reports\\english\\REPORT_EN.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "reports/english/REPORT_EN.md",
+      "size_bytes": 25908,
+      "sha256": "83e0aa3f62f8ae7b7e0b3e5a9aa95d3d0040d45b311f5b3a8935ed9906a3719e"
+    },
+    {
+      "path": "D:\\第三篇论文\\src\\calibration\\thresholds.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "src/calibration/thresholds.py",
+      "size_bytes": 2676,
+      "sha256": "df015ae26ca6b2b99ae62e7e9c733e9d3c9f7616ec66bcd447c58dfcbbc2333f"
+    },
+    {
+      "path": "D:\\第三篇论文\\src\\datasets\\loader.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "src/datasets/loader.py",
+      "size_bytes": 4330,
+      "sha256": "791448c804f607096244f6d0c5673fbd96c36b1c9e268758a49fc051f3a33dbc"
+    },
+    {
+      "path": "D:\\第三篇论文\\src\\preprocessing\\scaler.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "src/preprocessing/scaler.py",
+      "size_bytes": 5843,
+      "sha256": "5ecd352ad6a9e94d38a8405fd9431a699aabbf8ae7a1124408a86a24fce6ad85"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\docs\\DATA_PROTOCOL.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/docs/DATA_PROTOCOL.md",
+      "size_bytes": 14932,
+      "sha256": "32d2588f95a8ade65e21ca30cc50258e611bfeb77c319ff0489452b2e107c13a"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\docs\\BASELINE_PROTOCOL.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/docs/BASELINE_PROTOCOL.md",
+      "size_bytes": 6799,
+      "sha256": "b9d106233e53dc7f9b79a75f17a709d80212098dd35e132ee6b1255fa0ebac37"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\docs\\PREREGISTRATION.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/docs/PREREGISTRATION.md",
+      "size_bytes": 9687,
+      "sha256": "b03d5d663e2822a1c1876039c7a8cd826ee48702dd368b799bdf873e176fe514"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\docs\\DATA_LEAKAGE_AUDIT.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/docs/DATA_LEAKAGE_AUDIT.md",
+      "size_bytes": 5678,
+      "sha256": "64bfefbb3a37ec27c685b06c0915ee32bf18654c0b296e3efe8bea0f022659c4"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\docs\\W0_W1_ACCEPTANCE.md",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/docs/W0_W1_ACCEPTANCE.md",
+      "size_bytes": 12173,
+      "sha256": "50c702183f0c1fa0159a40d523595bd00d0ed054d76b82cfe9ef55f8d1121cde"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\base.yaml",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/configs/base.yaml",
+      "size_bytes": 1090,
+      "sha256": "84edc59249f23d2025c275ea9b5ce904e478c6f0f7bc1339c6e49f76ca5f669e"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\smoke.yaml",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/configs/smoke.yaml",
+      "size_bytes": 558,
+      "sha256": "d543f9033386e785139d481cc0c9a57eeb04aea0487a0e7e02898c85e2fdad7e"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\src\\evaluation\\calibration.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/src/evaluation/calibration.py",
+      "size_bytes": 1841,
+      "sha256": "a8596231ce3576ac4ef72d5e55fdd8516669de65d65be7c4f3243963fa2aa63f"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\src\\data\\splits.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/src/data/splits.py",
+      "size_bytes": 3455,
+      "sha256": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\src\\data\\scaling.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/src/data/scaling.py",
+      "size_bytes": 6066,
+      "sha256": "520fe83221bc7959be84bc31cbff9e22933c212db32c58143c15f3ee8cf93711"
+    },
+    {
+      "path": "D:\\第三篇论文\\P1_Multiscale_Stability\\src\\baselines\\base.py",
+      "exists": true,
+      "project": "FB",
+      "rel": "P1_Multiscale_Stability/src/baselines/base.py",
+      "size_bytes": 5180,
+      "sha256": "fbf0962385ded336e33728efaff2c46145f0af499ae23e1a8f4d699a2563d616"
+    }
+  ],
+  "score_assets": {
+    "n_score_files": 430,
+    "n_metric_files": 430,
+    "total_bytes": 608834340,
+    "sample_hashes": [
+      {
+        "path": "results/raw_scores/B01a_global_zscore/msl/seed42.npz",
+        "sha256": "548e1e8491c0e9b0da37caf830cbcab2e7a9213a2f76e8d175e452d48ecff83b",
+        "size_bytes": 226880
+      },
+      {
+        "path": "results/raw_scores/B06_AR_Ridge/swat/seed42.npz",
+        "sha256": "e022aa385924c54caae9545c73262dbc3ee091e5c4913fcbcf06859af03a8941",
+        "size_bytes": 3768530
+      },
+      {
+        "path": "results/raw_scores/M_DCdetector/psm/seed43.npz",
+        "sha256": "1d81a6fa2e2706da9bb9cc777a2bfc730eabbea07097e433921b1e618db9d0fe",
+        "size_bytes": 391077
+      },
+      {
+        "path": "results/raw_scores/M_GDN/wadi/seed46.npz",
+        "sha256": "641543e2ad680865f97bf3b0c072a82289353ff6ab5b6fd1f975834fd6412d41",
+        "size_bytes": 983849
+      },
+      {
+        "path": "results/raw_scores/M_OmniAnomaly/swat/seed44.npz",
+        "sha256": "c86820e4cf4906611f7f7d3f630a8f24ff7b2a6bb1028534a70d989479eb9c65",
+        "size_bytes": 1675586
+      },
+      {
+        "path": "results/raw_scores/M_USAD/smap/seed42.npz",
+        "sha256": "80d7a3786fdc8260352365aa4f26b8ccbee8ff82b3d45171475131da6d9a209f",
+        "size_bytes": 1507211
+      },
+      {
+        "path": "results/raw_scores/P_ImputeFormer/msl/seed45.npz",
+        "sha256": "fc696d44b2dea207965d19351afa196e57844477a87883fb9ad0b4d3af9142ac",
+        "size_bytes": 601484
+      },
+      {
+        "path": "results/raw_scores/P_iTransformer/wadi/seed43.npz",
+        "sha256": "d7dfbd761da87787f8e512606839777da1e9e6e59ee226dadf3384c574aacce8",
+        "size_bytes": 1861257
+      },
+      {
+        "path": "results/raw_scores/P_SAITS/smap/seed46.npz",
+        "sha256": "71c6b495dee33b884b2db31cb5c3b3d7092f3367803d73ed9d9e6753f8d04598",
+        "size_bytes": 2802307
+      },
+      {
+        "path": "results/raw_scores/P_TimeMixer/psm/seed44.npz",
+        "sha256": "75a7ad68dbb2b9c08a9894e4529bb8979d746bd533632ddb90706612cb9f6e80",
+        "size_bytes": 761358
+      }
+    ]
+  },
+  "full_protocol_checks": {
+    "n_runs": 430,
+    "checks": [
+      {
+        "dataset": "msl",
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "train_rows_canonical": 58317,
+        "raw_rows_train_in_manifest": 58317,
+        "drop_first_train_in_manifest": 0,
+        "expected_calibration": 5832,
+        "observed_calibration_lengths": [
+          5832
+        ],
+        "match": true,
+        "test_rows_expected": 73729,
+        "label_length_matches": true,
+        "n_positive_expected": 7766,
+        "n_positive_observed": [
+          7766
+        ],
+        "n_positive_match": true,
+        "n_runs": 86,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "dataset": "smap",
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "train_rows_canonical": 135183,
+        "raw_rows_train_in_manifest": 135183,
+        "drop_first_train_in_manifest": 0,
+        "expected_calibration": 13518,
+        "observed_calibration_lengths": [
+          13518
+        ],
+        "match": true,
+        "test_rows_expected": 427617,
+        "label_length_matches": true,
+        "n_positive_expected": 54696,
+        "n_positive_observed": [
+          54696
+        ],
+        "n_positive_match": true,
+        "n_runs": 86,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "dataset": "psm",
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "train_rows_canonical": 132481,
+        "raw_rows_train_in_manifest": 132481,
+        "drop_first_train_in_manifest": 0,
+        "expected_calibration": 13248,
+        "observed_calibration_lengths": [
+          13248
+        ],
+        "match": true,
+        "test_rows_expected": 87841,
+        "label_length_matches": true,
+        "n_positive_expected": 24381,
+        "n_positive_observed": [
+          24381
+        ],
+        "n_positive_match": true,
+        "n_runs": 86,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "dataset": "swat",
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "train_rows_canonical": 473400,
+        "raw_rows_train_in_manifest": 516600,
+        "drop_first_train_in_manifest": 21600,
+        "expected_calibration": 47340,
+        "observed_calibration_lengths": [
+          47340
+        ],
+        "match": true,
+        "test_rows_expected": 449919,
+        "label_length_matches": true,
+        "n_positive_expected": 54621,
+        "n_positive_observed": [
+          54621
+        ],
+        "n_positive_match": true,
+        "n_runs": 86,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "dataset": "wadi",
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "train_rows_canonical": 784571,
+        "raw_rows_train_in_manifest": 784571,
+        "drop_first_train_in_manifest": 0,
+        "expected_calibration": 78457,
+        "observed_calibration_lengths": [
+          78457
+        ],
+        "match": true,
+        "test_rows_expected": 172803,
+        "label_length_matches": true,
+        "n_positive_expected": 9977,
+        "n_positive_observed": [
+          9977
+        ],
+        "n_positive_match": true,
+        "n_runs": 86,
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    ],
+    "detectors": [
+      "B01a_global_zscore",
+      "B01b_rolling_zscore",
+      "B02a_ewma",
+      "B02b_cusum",
+      "B03a_PCA_SPE",
+      "B03b_PCA_T2",
+      "B04_IsolationForest",
+      "B05_OneClassSVM",
+      "B06_AR_Ridge",
+      "B07_VAR_Ridge",
+      "B08_VAR_Lasso",
+      "M_AnomalyTransformer",
+      "M_DCdetector",
+      "M_GDN",
+      "M_MTADGAT",
+      "M_OmniAnomaly",
+      "M_TranAD",
+      "M_USAD",
+      "P_DLinear",
+      "P_ImputeFormer",
+      "P_PatchTST",
+      "P_SAITS",
+      "P_TEFN",
+      "P_TimeMixer",
+      "P_TimesNet",
+      "P_iTransformer"
+    ],
+    "datasets": [
+      "msl",
+      "psm",
+      "smap",
+      "swat",
+      "wadi"
+    ],
+    "per_dataset_runs": {
+      "msl": 86,
+      "psm": 86,
+      "smap": 86,
+      "swat": 86,
+      "wadi": 86
+    },
+    "per_dataset_seeds": {
+      "msl": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "psm": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "smap": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "swat": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "wadi": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  },
+  "p1_protocol_checks": {
+    "n_runs": 9,
+    "checks": [
+      {
+        "run_id": "w1_gpu_smoke__20261209T013004",
+        "dataset": "msl",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 11664,
+        "expected_calibration": 11664,
+        "match": true,
+        "test_rows": 73729,
+        "label_length_matches": true,
+        "fit_rows": 34990,
+        "val_rows": 11663
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013004",
+        "dataset": "psm",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 26496,
+        "expected_calibration": 26496,
+        "match": true,
+        "test_rows": 87841,
+        "label_length_matches": true,
+        "fit_rows": 79489,
+        "val_rows": 26496
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013004",
+        "dataset": "swat",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 94680,
+        "expected_calibration": 94680,
+        "match": true,
+        "test_rows": 449919,
+        "label_length_matches": true,
+        "fit_rows": 284040,
+        "val_rows": 94680
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+        "dataset": "msl",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 11664,
+        "expected_calibration": 11664,
+        "match": true,
+        "test_rows": 73729,
+        "label_length_matches": true,
+        "fit_rows": 34990,
+        "val_rows": 11663
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+        "dataset": "psm",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 26496,
+        "expected_calibration": 26496,
+        "match": true,
+        "test_rows": 87841,
+        "label_length_matches": true,
+        "fit_rows": 79489,
+        "val_rows": 26496
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+        "dataset": "swat",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 94680,
+        "expected_calibration": 94680,
+        "match": true,
+        "test_rows": 449919,
+        "label_length_matches": true,
+        "fit_rows": 284040,
+        "val_rows": 94680
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+        "dataset": "msl",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 11664,
+        "expected_calibration": 11664,
+        "match": true,
+        "test_rows": 73729,
+        "label_length_matches": true,
+        "fit_rows": 34990,
+        "val_rows": 11663
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+        "dataset": "psm",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 26496,
+        "expected_calibration": 26496,
+        "match": true,
+        "test_rows": 87841,
+        "label_length_matches": true,
+        "fit_rows": 79489,
+        "val_rows": 26496
+      },
+      {
+        "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+        "dataset": "swat",
+        "protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "calibration_length": 94680,
+        "expected_calibration": 94680,
+        "match": true,
+        "test_rows": 449919,
+        "label_length_matches": true,
+        "fit_rows": 284040,
+        "val_rows": 94680
+      }
+    ]
+  },
+  "headline_reproduction": {
+    "runs_median_fpr_at_1pct": {
+      "msl": 0.009224868486879008,
+      "smap": 0.01859106888590345,
+      "psm": 0.16073116924046643,
+      "swat": 0.5538290100126992,
+      "wadi": 0.0385165759768096
+    },
+    "seed42_median_fpr_at_1pct": {
+      "msl": 0.009384048633324742,
+      "smap": 0.018538778990724578,
+      "psm": 0.11772770248975734,
+      "swat": 0.5366331223532625,
+      "wadi": 0.036981194649503155
+    },
+    "best_ap_seed42": {
+      "msl": {
+        "detector": "P_ImputeFormer",
+        "ap": 0.1789799049378888
+      },
+      "smap": {
+        "detector": "P_ImputeFormer",
+        "ap": 0.18510968668165223
+      },
+      "psm": {
+        "detector": "M_OmniAnomaly",
+        "ap": 0.5996906290697501
+      },
+      "swat": {
+        "detector": "P_DLinear",
+        "ap": 0.7408211525100203
+      },
+      "wadi": {
+        "detector": "M_GDN",
+        "ap": 0.4078201802672699
+      }
+    },
+    "best_ap_seed_mean": {
+      "msl": {
+        "detector": "P_ImputeFormer",
+        "ap": 0.18137818048068405,
+        "n_seeds": 5
+      },
+      "smap": {
+        "detector": "P_ImputeFormer",
+        "ap": 0.17141220400634422,
+        "n_seeds": 5
+      },
+      "psm": {
+        "detector": "M_OmniAnomaly",
+        "ap": 0.580136182683865,
+        "n_seeds": 5
+      },
+      "swat": {
+        "detector": "P_DLinear",
+        "ap": 0.7376285200522069,
+        "n_seeds": 5
+      },
+      "wadi": {
+        "detector": "M_GDN",
+        "ap": 0.3957042312823967,
+        "n_seeds": 5
+      }
+    },
+    "documented": {
+      "runs_median_fpr": {
+        "msl": 0.009,
+        "psm": 0.161,
+        "smap": 0.019,
+        "swat": 0.554,
+        "wadi": 0.039
+      },
+      "seed42_median_fpr": {
+        "msl": 0.009,
+        "psm": 0.118,
+        "smap": 0.019,
+        "swat": 0.537,
+        "wadi": 0.037
+      },
+      "best_ap": {
+        "msl": 0.1814,
+        "psm": 0.5801,
+        "smap": 0.1714,
+        "swat": 0.7376,
+        "wadi": 0.3957
+      },
+      "best_ap_aggregation": "mean of per-seed AP per detector, then max over detectors"
+    },
+    "runs_median_fpr_at_1pct_agrees_with_report": {
+      "msl": true,
+      "smap": true,
+      "psm": true,
+      "swat": true,
+      "wadi": true
+    },
+    "seed42_median_fpr_at_1pct_agrees_with_report": {
+      "msl": true,
+      "smap": true,
+      "psm": true,
+      "swat": true,
+      "wadi": true
+    },
+    "best_ap_agrees_with_report": {
+      "msl": true,
+      "smap": true,
+      "psm": true,
+      "swat": true,
+      "wadi": true
+    }
+  },
+  "cross_protocol_separation": {
+    "fb_sources_referencing_p1": [],
+    "p1_sources_referencing_fb": [],
+    "note": "the full-baseline project never references P1; the only P1 sources touching the FB artefacts are the W1.7 read-only audit scripts"
+  },
+  "findings": [
+    {
+      "id": "A-1",
+      "severity": "documentation",
+      "finding": "configs/protocol/eval.yaml declares version \"1.0\" while encoding the v1.1 90/10 split; PROTOCOL.md's title also still says v1.0 but its body describes the v1.1 rationale",
+      "impact": "no effect on stored numbers; version string is ambiguous for a reviewer",
+      "status": "confirmed-by-reading-files"
+    },
+    {
+      "id": "A-2",
+      "severity": "none",
+      "finding": "the two protocols' code paths are independent; no cross-reads",
+      "impact": "the protocols can be compared but never merged",
+      "status": "verified"
+    },
+    {
+      "id": "A-3",
+      "severity": "none",
+      "finding": "results/raw_scores holds 430 completed runs while runs_index.jsonl holds 572 records",
+      "impact": "index includes failed/superseded attempts; the 430 score files are the authoritative completed set",
+      "status": "verified"
+    }
+  ]
+}

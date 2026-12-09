@@ -1,0 +1,367 @@
+{
+  "required_files": [
+    {
+      "path": "results/audit/w17_a_protocol_audit.json",
+      "exists": true,
+      "size": 21880
+    },
+    {
+      "path": "results/audit/w17_a_protocol_audit.md",
+      "exists": true,
+      "size": 3890
+    },
+    {
+      "path": "results/audit/w17_b_score_impl_audit.json",
+      "exists": true,
+      "size": 1285646
+    },
+    {
+      "path": "results/audit/w17_b_score_impl_audit.md",
+      "exists": true,
+      "size": 2590
+    },
+    {
+      "path": "results/audit/w17_c_distribution_drift.json",
+      "exists": true,
+      "size": 190262
+    },
+    {
+      "path": "results/audit/w17_c_distribution_drift.md",
+      "exists": true,
+      "size": 3132
+    },
+    {
+      "path": "results/audit/w17_d_tail_stability.json",
+      "exists": true,
+      "size": 864134
+    },
+    {
+      "path": "results/audit/w17_d_tail_stability.md",
+      "exists": true,
+      "size": 3574
+    },
+    {
+      "path": "results/audit/w17_e_msl_entropy.json",
+      "exists": true,
+      "size": 13665
+    },
+    {
+      "path": "results/audit/w17_e_msl_entropy.md",
+      "exists": true,
+      "size": 2191
+    },
+    {
+      "path": "results/audit/w17_f_online_audit.json",
+      "exists": true,
+      "size": 278630
+    },
+    {
+      "path": "results/audit/w17_f_online_audit.md",
+      "exists": true,
+      "size": 3018
+    },
+    {
+      "path": "results/audit/w17_g_synthesis.json",
+      "exists": true,
+      "size": 11182
+    },
+    {
+      "path": "results/audit/w17_g_synthesis.md",
+      "exists": true,
+      "size": 4763
+    },
+    {
+      "path": "results/audit/w17_h_protocol_option.json",
+      "exists": true,
+      "size": 335171
+    },
+    {
+      "path": "results/audit/w17_h_protocol_option.md",
+      "exists": true,
+      "size": 2786
+    },
+    {
+      "path": "results/tables/w17_a_file_inventory.csv",
+      "exists": true,
+      "size": 4152
+    },
+    {
+      "path": "results/tables/w17_b_run_level_audit.csv",
+      "exists": true,
+      "size": 68384
+    },
+    {
+      "path": "results/tables/w17_c_feature_drift.csv",
+      "exists": true,
+      "size": 26025
+    },
+    {
+      "path": "results/tables/w17_c_score_drift.csv",
+      "exists": true,
+      "size": 42024
+    },
+    {
+      "path": "results/tables/w17_d_tail_stability.csv",
+      "exists": true,
+      "size": 95035
+    },
+    {
+      "path": "docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md",
+      "exists": true,
+      "size": 19119
+    },
+    {
+      "path": "docs/W1.7_PROTOCOL_RECOMMENDATION.md",
+      "exists": true,
+      "size": 7351
+    },
+    {
+      "path": "docs/W1.7_ACCEPTANCE.md",
+      "exists": true,
+      "size": 9152
+    }
+  ],
+  "n_required": 24,
+  "n_missing": 0,
+  "missing": [],
+  "numeric_checks": [
+    {
+      "check": "A: 430 runs / 26 detectors / 5 datasets",
+      "ok": true,
+      "detail": {
+        "runs": 430
+      }
+    },
+    {
+      "check": "A: calibration lengths match 90/10 split",
+      "ok": true,
+      "detail": "5 datasets"
+    },
+    {
+      "check": "A: documented realised-FPR medians reproduce",
+      "ok": true,
+      "detail": {
+        "msl": 0.009224868486879008,
+        "smap": 0.01859106888590345,
+        "psm": 0.16073116924046643,
+        "swat": 0.5538290100126992,
+        "wadi": 0.0385165759768096
+      }
+    },
+    {
+      "check": "A: documented best-AP reproduces",
+      "ok": true,
+      "detail": {
+        "msl": true,
+        "smap": true,
+        "psm": true,
+        "swat": true,
+        "wadi": true
+      }
+    },
+    {
+      "check": "B: all stored thresholds reproduced",
+      "ok": true,
+      "detail": {
+        "all_match": true,
+        "n_match": 430,
+        "max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "B: FPR recomputation exact",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "all_match_1e-12": true
+      }
+    },
+    {
+      "check": "B: AUROC recomputation exact",
+      "ok": true,
+      "detail": {
+        "max_abs_diff": 0.0,
+        "all_match_1e-9": true
+      }
+    },
+    {
+      "check": "B: no label use and no substantive leakage failure",
+      "ok": true,
+      "detail": {
+        "n_runs_declaring_label_use": 0,
+        "n_runs_with_all_passed_false": 13,
+        "leakage_component_failures": {
+          "window_causality": 13
+        },
+        "n_substantive_leakage_failures": 0,
+        "all_standardisation_fit_only": true,
+        "all_threshold_from_calibration_only": true,
+        "interpretation": "all_passed is False on 13 runs solely because their prefix-consistency probe failed at 1e-6 magnitude (M_GDN 11 runs, M_MTADGAT 2 runs); the substantive leakage components (label use, standardisation fit-only, threshold from calibration only, train/test overlap) pass on all 430 runs"
+      }
+    },
+    {
+      "check": "B: the 13 all_passed=False runs are explained by the prefix-consistency component only",
+      "ok": true,
+      "detail": {
+        "window_causality": 13
+      }
+    },
+    {
+      "check": "B: alert-budget thresholds are test quantiles (transductive, documented)",
+      "ok": true,
+      "detail": "transductive by construction (documented); audited so it can never be mistaken for P-CAL"
+    },
+    {
+      "check": "C: five datasets analysed with score drift",
+      "ok": true,
+      "detail": [
+        "msl",
+        "psm",
+        "smap",
+        "swat",
+        "wadi"
+      ]
+    },
+    {
+      "check": "D: five datasets aggregated",
+      "ok": true,
+      "detail": [
+        "msl",
+        "psm",
+        "smap",
+        "swat",
+        "wadi"
+      ]
+    },
+    {
+      "check": "D: ESS/n below 5% on the three failing datasets",
+      "ok": true,
+      "detail": {
+        "psm": 0.007075768040087258,
+        "swat": 0.013270274417617748,
+        "wadi": 0.004210557266261163
+      }
+    },
+    {
+      "check": "D: threshold gap > 2 SE on the three failing datasets",
+      "ok": true,
+      "detail": {
+        "psm": 12.472116226522957,
+        "swat": 7.421545613601136,
+        "wadi": 11.114056605879586
+      }
+    },
+    {
+      "check": "D: independent batch-means ESS agrees in magnitude",
+      "ok": true,
+      "detail": {
+        "msl": [
+          0.29876341296132825,
+          0.08613793070420839
+        ],
+        "smap": [
+          0.2284318812609802,
+          0.04888768430238802
+        ],
+        "psm": [
+          0.007075768040087258,
+          0.01008939822634054
+        ],
+        "swat": [
+          0.013270274417617748,
+          0.02740325196718836
+        ],
+        "wadi": [
+          0.004210557266261163,
+          0.004401427292591697
+        ]
+      }
+    },
+    {
+      "check": "E: entropy fractions within [0,1] for five datasets",
+      "ok": true,
+      "detail": {
+        "msl": 0.025034293552812073,
+        "smap": 0.1729545790797455,
+        "psm": 1.0,
+        "swat": 0.9817701732150401,
+        "wadi": 0.26010426093274025
+      }
+    },
+    {
+      "check": "E: MSL calibration duplicate fraction > 0.9",
+      "ok": true,
+      "detail": 0.9749657064471879
+    },
+    {
+      "check": "F: zero future-perturbation failures",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "F: P1 interface probes reproduce stored evidence",
+      "ok": true,
+      "detail": [
+        "ae",
+        "graph_residual",
+        "lstm_pred",
+        "pypots",
+        "statistical",
+        "var"
+      ]
+    },
+    {
+      "check": "G: dose-response Spearman rho > 0.8",
+      "ok": true,
+      "detail": 0.907
+    },
+    {
+      "check": "G: attribution consistent with measured realised FPR",
+      "ok": true,
+      "detail": {
+        "msl": "TRANSFERS",
+        "smap": "TRANSFERS",
+        "psm": "FAILS",
+        "swat": "FAILS",
+        "wadi": "FAILS"
+      }
+    },
+    {
+      "check": "H: four candidate rules evaluated on five datasets",
+      "ok": true,
+      "detail": [
+        "P-BUDGET",
+        "P-CAL",
+        "P-CAL-CONS",
+        "ROLL-CAUSAL"
+      ]
+    },
+    {
+      "check": "H: P-CAL declared causal+label-free, P-BUDGET declared non-causal",
+      "ok": true,
+      "detail": {
+        "P-CAL": {
+          "causal": true,
+          "label_free": true
+        },
+        "P-CAL-CONS": {
+          "causal": true,
+          "label_free": true
+        },
+        "ROLL-CAUSAL": {
+          "causal": true,
+          "label_free": true
+        },
+        "P-BUDGET": {
+          "causal": false,
+          "label_free": true
+        }
+      }
+    }
+  ],
+  "n_numeric": 23,
+  "n_numeric_failed": 0,
+  "numeric_failed": [],
+  "read_only_violations": [],
+  "all_pass": true
+}

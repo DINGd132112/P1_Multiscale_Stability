@@ -121,6 +121,10 @@ copy of each dataset exists in the scanned roots.
   than fabricated; all three datasets CONFIRMED; no dataset BLOCKED).
 * **H1–H4: NOT STARTED, and must not be started automatically.** Entry requires the W2-entry
   and H-entry gates in `docs/DECISION_GATES.md`, including explicit user authorisation.
+* **Follow-up:** the calibration-transfer failure recorded in §4 item 5 was diagnosed under
+  W1.7 — see `docs/W1.7_ACCEPTANCE.md` and `docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md`. The
+  diagnosis did not change any frozen protocol; it proposes a reporting change in
+  `docs/W1.7_PROTOCOL_RECOMMENDATION.md`.
 * Proposed next step (recommendation only, not executed): see §7.
 
 ## 7. Recommendations for H1–H4 (not executed)

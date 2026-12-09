@@ -1,0 +1,21 @@
+2026-12-09T11:24:22 | INFO    | w17_f | W1.7-F starting
+2026-12-09T11:25:00 | INFO    | w17_f | re-executing P1 interface probes
+[MSL] loaded cached prepared arrays (msl_7c067433b93ef5b9.npz)
+[34m
+████████╗██╗███╗   ███╗███████╗    ███████╗███████╗██████╗ ██╗███████╗███████╗    █████╗ ██╗
+╚══██╔══╝██║████╗ ████║██╔════╝    ██╔════╝██╔════╝██╔══██╗██║██╔════╝██╔════╝   ██╔══██╗██║
+   ██║   ██║██╔████╔██║█████╗█████╗███████╗█████╗  ██████╔╝██║█████╗  ███████╗   ███████║██║
+   ██║   ██║██║╚██╔╝██║██╔══╝╚════╝╚════██║██╔══╝  ██╔══██╗██║██╔══╝  ╚════██║   ██╔══██║██║
+   ██║   ██║██║ ╚═╝ ██║███████╗    ███████║███████╗██║  ██║██║███████╗███████║██╗██║  ██║██║
+   ╚═╝   ╚═╝╚═╝     ╚═╝╚══════╝    ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═╝╚═╝  ╚═╝╚═╝
+ai4ts v0.0.3 - building AI for unified time-series analysis, https://time-series.ai [0m
+
+2026-12-09T11:25:08 | INFO    | w17_f | W1.7-F done
+{"runs": 430, "prefix_failures": 13, "future_failures": 0, "declared_online_but_failed": 13, "p1_reproduced": true, "boundary_spiky_runs": 21}
+
+--- stderr ---
+D:\Anaconda\lib\site-packages\numpy\lib\function_base.py:2897: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+D:\Anaconda\lib\site-packages\numpy\lib\function_base.py:2898: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+2026-12-09 11:25:08 [WARNING]: ‼️ saving_path not given. Model files and tensorboard file will not be saved.

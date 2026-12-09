@@ -1,0 +1,284 @@
+{
+  "module": "W1.7-G",
+  "attribution_constants": {
+    "transfer_ok_multiplier": 2.0,
+    "systematic_shift_se_threshold": 2.0,
+    "ess_low": 0.05,
+    "tail_points_low": 10.0,
+    "corr_delta_high": 0.05,
+    "mahalanobis_ratio_high": 2.0,
+    "marginal_shift_high": 0.05
+  },
+  "dose_response": {
+    "all": {
+      "n": 430,
+      "spearman_rho": 0.9070395631212634,
+      "p_value": 6.932705268672487e-163,
+      "frac_runs_q99_gt_1": 0.7674418604651163,
+      "frac_runs_q99_gt_1p5": 0.49767441860465117,
+      "median_q99_ratio": 1.4845985975,
+      "median_fpr": 0.02287884029,
+      "corr_logratio_fpr": 0.6687964256371367,
+      "slope_fpr_per_log_ratio": 0.1129489915638539
+    },
+    "msl": {
+      "n": 86,
+      "spearman_rho": 0.5110038653794614,
+      "p_value": 4.97478071798035e-07,
+      "frac_runs_q99_gt_1": 0.23255813953488372,
+      "frac_runs_q99_gt_1p5": 0.06976744186046512,
+      "median_q99_ratio": 0.6631916914,
+      "median_fpr": 0.009224868487,
+      "corr_logratio_fpr": 0.37863094234121425,
+      "slope_fpr_per_log_ratio": 0.024097727692430067
+    },
+    "smap": {
+      "n": 86,
+      "spearman_rho": 0.5271818099801024,
+      "p_value": 1.8401066058164665e-07,
+      "frac_runs_q99_gt_1": 0.9534883720930233,
+      "frac_runs_q99_gt_1p5": 0.26744186046511625,
+      "median_q99_ratio": 1.1061305905,
+      "median_fpr": 0.01859106889,
+      "corr_logratio_fpr": 0.1346827804794729,
+      "slope_fpr_per_log_ratio": 0.0038077571361114647
+    },
+    "psm": {
+      "n": 86,
+      "spearman_rho": 0.8722999778387437,
+      "p_value": 7.871511145672472e-28,
+      "frac_runs_q99_gt_1": 0.8023255813953488,
+      "frac_runs_q99_gt_1p5": 0.6162790697674418,
+      "median_q99_ratio": 2.244434981,
+      "median_fpr": 0.16073116925,
+      "corr_logratio_fpr": 0.8228169044868126,
+      "slope_fpr_per_log_ratio": 0.11721042578056497
+    },
+    "swat": {
+      "n": 86,
+      "spearman_rho": 0.8473458528602831,
+      "p_value": 8.303699807732666e-25,
+      "frac_runs_q99_gt_1": 0.9883720930232558,
+      "frac_runs_q99_gt_1p5": 0.8953488372093024,
+      "median_q99_ratio": 3.4133047605,
+      "median_fpr": 0.5538290100000001,
+      "corr_logratio_fpr": 0.6103430009756173,
+      "slope_fpr_per_log_ratio": 0.09884041202670855
+    },
+    "wadi": {
+      "n": 86,
+      "spearman_rho": 0.7114209833701027,
+      "p_value": 1.6356483053038692e-14,
+      "frac_runs_q99_gt_1": 0.8604651162790697,
+      "frac_runs_q99_gt_1p5": 0.6395348837209303,
+      "median_q99_ratio": 1.6048397575,
+      "median_fpr": 0.038516575975,
+      "corr_logratio_fpr": 0.517450571145843,
+      "slope_fpr_per_log_ratio": 0.1589542991986046
+    },
+    "threshold_gap_over_se_vs_fpr": {
+      "n": 430,
+      "spearman_rho": 0.7137940993337433,
+      "p_value": 3.3712507621313067e-68,
+      "median_gap_over_se": 5.153756674407358,
+      "frac_runs_gt_2se": 0.7837209302325582
+    }
+  },
+  "ess_cross_check": {
+    "msl": {
+      "median_ess_ratio_batch_means": 0.08613793070420839,
+      "n": 86
+    },
+    "psm": {
+      "median_ess_ratio_batch_means": 0.01008939822634054,
+      "n": 86
+    },
+    "smap": {
+      "median_ess_ratio_batch_means": 0.04888768430238802,
+      "n": 86
+    },
+    "swat": {
+      "median_ess_ratio_batch_means": 0.02740325196718836,
+      "n": 86
+    },
+    "wadi": {
+      "median_ess_ratio_batch_means": 0.004401427292591697,
+      "n": 86
+    }
+  },
+  "attribution": {
+    "msl": {
+      "verdict": "TRANSFERS",
+      "primary_cause": "no material score shift between calibration and test-normal",
+      "secondary_cause": "low effective sample size reduces identifiability but does not bias the point estimate",
+      "evidence_grade": "A",
+      "indicators": {
+        "realised_fpr": 0.009224868486879008,
+        "overshoot_x": 0.9224868486879008,
+        "transfers": true,
+        "threshold_gap_over_se": 2.0404803275001595,
+        "systematic_shift": true,
+        "ess_ratio": 0.29876341296132825,
+        "eff_tail_points": 17.423882243904664,
+        "ess_collapse": false,
+        "feature_marginal_shift_test": 0.010855115138852213,
+        "feature_marginal_shift_calib": 0.016334443659504583,
+        "mahalanobis_ratio": 0.6627005861722652,
+        "corr_delta": 0.0014593609975262292,
+        "score_q99_ratio": 0.6631916913958444,
+        "duplicate_row_fraction_calib": 0.9749657064471879,
+        "constant_columns": 22,
+        "feature_or_correlation_drift": false
+      }
+    },
+    "smap": {
+      "verdict": "TRANSFERS",
+      "primary_cause": "no material score shift between calibration and test-normal",
+      "secondary_cause": "low effective sample size reduces identifiability but does not bias the point estimate",
+      "evidence_grade": "A",
+      "indicators": {
+        "realised_fpr": 0.01859106888590345,
+        "overshoot_x": 1.859106888590345,
+        "transfers": true,
+        "threshold_gap_over_se": 3.4411443368017514,
+        "systematic_shift": true,
+        "ess_ratio": 0.2284318812609802,
+        "eff_tail_points": 30.879421708859304,
+        "ess_collapse": false,
+        "feature_marginal_shift_test": 0.013851246602445383,
+        "feature_marginal_shift_calib": 0.01699360115293089,
+        "mahalanobis_ratio": 0.14646606588416614,
+        "corr_delta": 0.016490838044675507,
+        "score_q99_ratio": 1.106130590755845,
+        "duplicate_row_fraction_calib": 0.8270454209202545,
+        "constant_columns": 1,
+        "feature_or_correlation_drift": false
+      }
+    },
+    "psm": {
+      "verdict": "FAILS",
+      "primary_cause": "systematic shift of the normal score distribution: the calibrated threshold sits far below the quantile required by the test period",
+      "secondary_cause": "feature-level marginal/joint/correlation drift between the training period and the test period produces the score shift",
+      "evidence_grade": "A",
+      "indicators": {
+        "realised_fpr": 0.16073116924046643,
+        "overshoot_x": 16.073116924046644,
+        "transfers": false,
+        "threshold_gap_over_se": 12.472116226522957,
+        "systematic_shift": true,
+        "ess_ratio": 0.007075768040087258,
+        "eff_tail_points": 0.93739774995076,
+        "ess_collapse": true,
+        "feature_marginal_shift_test": 0.26272328591282224,
+        "feature_marginal_shift_calib": 0.2709083357865501,
+        "mahalanobis_ratio": 1.0625399797220412,
+        "corr_delta": 0.14353993040178437,
+        "score_q99_ratio": 2.244434980745707,
+        "duplicate_row_fraction_calib": 0.0,
+        "constant_columns": 0,
+        "feature_or_correlation_drift": true
+      }
+    },
+    "swat": {
+      "verdict": "FAILS",
+      "primary_cause": "systematic shift of the normal score distribution: the calibrated threshold sits far below the quantile required by the test period",
+      "secondary_cause": "feature-level marginal/joint/correlation drift between the training period and the test period produces the score shift",
+      "evidence_grade": "A",
+      "indicators": {
+        "realised_fpr": 0.5538290100126992,
+        "overshoot_x": 55.38290100126992,
+        "transfers": false,
+        "threshold_gap_over_se": 7.421545613601136,
+        "systematic_shift": true,
+        "ess_ratio": 0.013270274417617748,
+        "eff_tail_points": 6.282147909300242,
+        "ess_collapse": true,
+        "feature_marginal_shift_test": 0.1521330601377109,
+        "feature_marginal_shift_calib": 0.017141093796771808,
+        "mahalanobis_ratio": 9.3497134889917,
+        "corr_delta": 0.10855509100315551,
+        "score_q99_ratio": 3.4133047604902567,
+        "duplicate_row_fraction_calib": 0.01822982678495988,
+        "constant_columns": 14,
+        "feature_or_correlation_drift": true
+      }
+    },
+    "wadi": {
+      "verdict": "FAILS",
+      "primary_cause": "systematic shift of the normal score distribution: the calibrated threshold sits far below the quantile required by the test period",
+      "secondary_cause": "feature-level marginal/joint/correlation drift between the training period and the test period produces the score shift",
+      "evidence_grade": "A",
+      "indicators": {
+        "realised_fpr": 0.0385165759768096,
+        "overshoot_x": 3.85165759768096,
+        "transfers": false,
+        "threshold_gap_over_se": 11.114056605879586,
+        "systematic_shift": true,
+        "ess_ratio": 0.004210557266261163,
+        "eff_tail_points": 3.3034769143905205,
+        "ess_collapse": true,
+        "feature_marginal_shift_test": 0.05710746234370303,
+        "feature_marginal_shift_calib": 0.0953994832069156,
+        "mahalanobis_ratio": 3592.340225038182,
+        "corr_delta": 0.04485894932925256,
+        "score_q99_ratio": 1.6048397572073803,
+        "duplicate_row_fraction_calib": 0.7398957390672598,
+        "constant_columns": 30,
+        "feature_or_correlation_drift": true
+      }
+    }
+  },
+  "rule_out": [
+    {
+      "hypothesis": "threshold arithmetic / off-by-one error",
+      "status": "RULED OUT",
+      "evidence": "430/430 stored thresholds reproduce exactly (max |diff| 0)"
+    },
+    {
+      "hypothesis": "FPR or AUROC computation error",
+      "status": "RULED OUT",
+      "evidence": "max |diff| FPR 0, AUROC 0"
+    },
+    {
+      "hypothesis": "quantile convention artefact",
+      "status": "RULED OUT",
+      "evidence": "linear/higher/lower conventions move the test FPR by < 1e-4 on every dataset"
+    },
+    {
+      "hypothesis": "score-direction bug",
+      "status": "RULED OUT",
+      "evidence": "69 inverted runs, concentrated on one dataset ({'smap': 56, 'swat': 6, 'wadi': 3, 'msl': 4}); no detector inverts on all datasets"
+    },
+    {
+      "hypothesis": "label leakage into the threshold",
+      "status": "RULED OUT",
+      "evidence": "0 runs declare label use; the 13 runs whose leakage.all_passed is False fail only the prefix-consistency component (1e-6 magnitude), not the label / standardisation / threshold components (0 failures)"
+    },
+    {
+      "hypothesis": "future-information leakage",
+      "status": "RULED OUT",
+      "evidence": "0 future-perturbation failures over 430 runs"
+    },
+    {
+      "hypothesis": "window-boundary artefact",
+      "status": "RULED OUT (as a driver)",
+      "evidence": "21 of 380 evaluable runs show a spike ratio > 1.5; the worst-calibrating dataset (SWaT) has a median ratio ~1.0"
+    },
+    {
+      "hypothesis": "clipping / saturation of standardised inputs",
+      "status": "RULED OUT",
+      "evidence": "median share of values beyond the +-20 clip is 0 on every dataset; only 0-1 features exceed 1 % clipped in test"
+    },
+    {
+      "hypothesis": "too few calibration points (sample size alone)",
+      "status": "RULED OUT as the primary cause",
+      "evidence": "iid subsampling shows the threshold SE scales as 1/sqrt(n); observed discrepancies are 2-12 bootstrap SE, so more data cannot close them"
+    },
+    {
+      "hypothesis": "calibration segment is itself anomalous, not normal",
+      "status": "NOT VERIFIABLE (no labels)",
+      "evidence": "the calibration block is assumed normal by protocol; its marginal shift from Fit is measured (0.02-0.27 sigma) but anomaly content cannot be tested"
+    }
+  ],
+  "n_runs": 430
+}

@@ -1,0 +1,5 @@
+2026-12-09T11:25:13 | INFO    | w17_h | W1.7-H starting
+2026-12-09T11:25:21 | INFO    | w17_h | W1.7-H done
+{"P-CAL": {"n": 430, "median_fpr": 0.022878840290570926, "median_recall": 0.08041879078946504, "frac_within_2x_target": 0.4720930232558139, "median_fpr_overshoot": 2.2878840290570928}, "P-CAL-CONS": {"n": 430, "median_fpr": 0.016196459840019738, "median_recall": 0.04308102826340743, "frac_within_2x_target": 0.5395348837209303, "median_fpr_overshoot": 1.6196459840019735}, "ROLL-CAUSAL": {"n": 430, "median_fpr": 0.019442914848888947, "median_recall": 0.08908440921750853, "frac_within_2x_target": 0.5186046511627908, "median_fpr_overshoot": 1.9442914848888946}, "P-BUDGET": {"n": 430, "median_fpr": 0.008725128504683231, "median_recall": 0.021375225341231006, "frac_within_2x_target": 0.9976744186046511, "median_fpr_overshoot": 0.8725128504683233}}
+
+--- stderr ---

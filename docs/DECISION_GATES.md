@@ -39,15 +39,36 @@ report). A gate is never passed by assuming a result that was not measured.
 
 ---
 
+## Gate W1.7 — calibration-transfer diagnosis and independent protocol audit
+
+| # | criterion | evidence required | status |
+|---|---|---|---|
+| W1.7-1 | both projects' files and protocols audited, protocols kept separate | `results/audit/w17_a_protocol_audit.{json,md}` | PASS |
+| W1.7-2 | threshold / FPR / AUROC / direction / model-state implementation audited from stored scores | `results/audit/w17_b_score_impl_audit.{json,md}` — 430/430 thresholds exact | PASS |
+| W1.7-3 | distribution, joint, correlation and regime drift measured | `results/audit/w17_c_distribution_drift.{json,md}` | PASS |
+| W1.7-4 | serial dependence, effective sample size, block bootstrap and tail stability measured | `results/audit/w17_d_tail_stability.{json,md}` | PASS |
+| W1.7-5 | MSL duplicate row / window / constant-variable audit | `results/audit/w17_e_msl_entropy.{json,md}` | PASS |
+| W1.7-6 | prefix invariance, future perturbation, window boundary and online-ness audited | `results/audit/w17_f_online_audit.{json,md}` | PASS |
+| W1.7-7 | cause synthesis with evidence grades and explicit rule-outs | `results/audit/w17_g_synthesis.{json,md}` | PASS |
+| W1.7-8 | protocol-change question answered explicitly, without FPR-driven protocol switching | `docs/W1.7_PROTOCOL_RECOMMENDATION.md`, `results/audit/w17_h_protocol_option.{json,md}` | PASS |
+| W1.7-9 | every diagnostic independently recomputable | `scripts/w17_run_all.py`, `scripts/w17_verify.py` (23 numeric checks, 0 violations) | PASS |
+| W1.7-10 | acceptance report written; no retraining, no protocol modification, no W2/H start | `docs/W1.7_ACCEPTANCE.md` | PASS |
+
+**Exit condition:** W1.7 PASS → the WG can review the protocol recommendation. It does **not**
+authorise W2 or the H phase.
+
+---
+
 ## Gate W2-entry — before any full multi-seed baseline run
 
 | # | criterion | status |
 |---|---|---|
-| W2-1 | Gate W0 and Gate W1 both PASS | met |
+| W2-1 | Gate W0, Gate W1 and Gate W1.7 all PASS | met |
 | W2-2 | pre-registration `p1-pre-v1.0` registered before the runs | met |
 | W2-3 | training budgets fixed per dataset and recorded in configs | pending |
 | W2-4 | failure-log path initialised (`results/logs/failure_log.csv`) | pending |
-| W2-5 | calibration-transfer diagnostic agreed and reported alongside every result | pending |
+| W2-5 | **calibration-transfer diagnostics agreed and mandatory in every result table** (realised test FPR, ESS, effective tail points, threshold-gap/SE, score q99 ratio, identifiability flag) — see `docs/W1.7_PROTOCOL_RECOMMENDATION.md` §2 | pending reviewer approval |
+| W2-6 | protocol tier labels fixed (P-CAL primary, P-BUDGET diagnostic-only, adaptive rule only if pre-registered) | pending reviewer approval |
 
 ---
 
@@ -59,7 +80,8 @@ report). A gate is never passed by assuming a result that was not measured.
 | H-2 | strongest-baseline reference frozen using Fit/Val only | pending |
 | H-3 | statistical machinery (block bootstrap, Holm, effect size) implemented and unit-tested | pending |
 | H-4 | resource budget confirmed against `results/audit/environment.json` (GPU, RAM, disk) | pending |
-| H-5 | user authorisation to start the H phase | pending |
+| H-5 | W1.7 protocol recommendation reviewed and accepted (or rejected with reasons) | pending |
+| H-6 | user authorisation to start the H phase | pending |
 
 ---
 
