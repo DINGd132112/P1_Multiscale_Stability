@@ -1,0 +1,304 @@
+{
+  "phase": "P1-NRS-PREREG-07-FINAL-AUDIT",
+  "generated_utc": "2026-12-09T15:55:20.586241+00:00",
+  "branch": "p1-nrs-prereg-07-final-audit",
+  "head": "90cc523eeba8dab7b4c316a4164afae57debcc25",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "protocol_hash_verified": true,
+  "test_accessed": false,
+  "read_only_audit": true,
+  "original_gates": {
+    "source": "results/prereg07/acceptance.json",
+    "note": "G71-G88 are preserved exactly as recorded in PREREG-07; they are NOT rewritten and they did NOT check split consistency (that is exactly why G89 exists).",
+    "gates": [
+      {
+        "gate": "G71",
+        "status": "PASS"
+      },
+      {
+        "gate": "G72",
+        "status": "PASS"
+      },
+      {
+        "gate": "G73",
+        "status": "PASS"
+      },
+      {
+        "gate": "G74",
+        "status": "PASS"
+      },
+      {
+        "gate": "G75",
+        "status": "PASS"
+      },
+      {
+        "gate": "G76",
+        "status": "PASS"
+      },
+      {
+        "gate": "G77",
+        "status": "PASS"
+      },
+      {
+        "gate": "G78",
+        "status": "PASS"
+      },
+      {
+        "gate": "G79",
+        "status": "PASS"
+      },
+      {
+        "gate": "G80",
+        "status": "PASS"
+      },
+      {
+        "gate": "G81",
+        "status": "PASS"
+      },
+      {
+        "gate": "G82",
+        "status": "PASS"
+      },
+      {
+        "gate": "G83",
+        "status": "PASS"
+      },
+      {
+        "gate": "G84",
+        "status": "PASS"
+      },
+      {
+        "gate": "G85",
+        "status": "PASS"
+      },
+      {
+        "gate": "G86",
+        "status": "PASS"
+      },
+      {
+        "gate": "G87",
+        "status": "PASS"
+      },
+      {
+        "gate": "G88",
+        "status": "PASS"
+      }
+    ],
+    "n_failed": 0,
+    "n_blocked": 0,
+    "final_status_as_recorded": "TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION"
+  },
+  "gates": [
+    {
+      "gate": "G89",
+      "name": "Protocol split consistency",
+      "status": "FAIL",
+      "evidence": {
+        "status_as_recorded": "FAIL",
+        "n_failed": 3,
+        "n_blocked": 2,
+        "failed_checks": [
+          "C2",
+          "C4",
+          "C8"
+        ],
+        "blocked_checks": [
+          "C5",
+          "C6"
+        ],
+        "owner_decision": "PENDING",
+        "split_provenance_audit": "results/prereg07/split_provenance_audit.json",
+        "record": "results/prereg07/g89_split_consistency.json",
+        "stale_problems": []
+      },
+      "pass_condition": "owner-confirmed split definition == protocol YAML == implementation defaults == processed caches == run records == H1 Fit rows; cache keys separate splits; the historical baseline protocol boundary is explicit; run protocol_hash matches",
+      "fail_condition": "any concrete protocol/implementation/run conflict, a split_id mismatch, or two data protocols mixed into one result set",
+      "blocked_condition": "missing evidence, or the owner has not confirmed the formal split definition",
+      "output": "results/prereg07/g89_split_consistency.json"
+    },
+    {
+      "gate": "G90",
+      "name": "WADI H1 execution record consistency",
+      "status": "PASS",
+      "evidence": {
+        "checks": {
+          "thread_pool": true,
+          "workers_ge_2": true,
+          "shift_table_matches_serial": true,
+          "permutations_effective_5000": true,
+          "permutations_failed_0": true,
+          "seed_2027": true,
+          "denominator_5001": true,
+          "ten_blocks": true,
+          "blocks_cover_fit": true,
+          "test_accessed_false": true,
+          "status_ok": true,
+          "training_report_consistent": true,
+          "execution_audit_doc_present": true
+        },
+        "h1_record": "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json",
+        "h1_sha256": "51cbaf9720cecf9dfb3e80a3b7906207de9cec8df24f23691c063f3850ee8293",
+        "training_report_sha256": "d24e6228dcf1d4c4acf7fec848dc18087db5a47e1f6d1fab4e5a0c1be2e43162",
+        "execution_audit_doc": "docs/PREREG_07_WADI_H1_EXECUTION_AUDIT.md"
+      },
+      "pass_condition": "all WADI H1 execution fields match the frozen statistic and the documentation no longer contradicts the record",
+      "fail_condition": "a field disagrees with h1.json or the documentation contradicts the record",
+      "blocked_condition": "the WADI H1 record is missing",
+      "output": null
+    },
+    {
+      "gate": "G91",
+      "name": "Git evidence-chain completeness",
+      "status": "PASS",
+      "evidence": {
+        "branch": "p1-nrs-prereg-07-final-audit",
+        "head": "90cc523eeba8dab7b4c316a4164afae57debcc25",
+        "pre_audit_head": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+        "master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+        "master_expected": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+        "original_commits": {
+          "f92f1e3": {
+            "exists": true,
+            "full": "f92f1e37ce603ee280a0ae38b70d5af66c84a547",
+            "subject": "PREREG-07: restore and validate SMAP WADI data",
+            "role": "SMAP/WADI data recovery"
+          },
+          "4823c53": {
+            "exists": true,
+            "full": "4823c534919ba6d3b1311e33925bc5db1d47e749",
+            "subject": "PREREG-07: complete five-dataset training coverage",
+            "role": "five-dataset training-stage runs"
+          },
+          "89702c6": {
+            "exists": true,
+            "full": "89702c6ed666c78c998be402713ff7ea8245e7a0",
+            "subject": "PREREG-07: provenance risk audit and acceptance report",
+            "role": "provenance / risk / acceptance evidence"
+          },
+          "71b3359": {
+            "exists": true,
+            "full": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+            "subject": "docs: record PREREG-07 acceptance status after branch push",
+            "role": "acceptance status after branch push"
+          }
+        },
+        "remote_audit_branch": "origin/p1-nrs-prereg-07-final-audit",
+        "remote_audit_head": "90cc523eeba8dab7b4c316a4164afae57debcc25",
+        "remote_contains_pre_audit_head": true,
+        "baseline_json": "results/prereg07/final_audit_baseline.json",
+        "provenance_doc": "docs/PREREG_07_GIT_PROVENANCE_AUDIT.md",
+        "problems": []
+      },
+      "pass_condition": "the four original commits exist unchanged, master is untouched, the audit branch descends from the pre-audit head, baseline + provenance documents exist, and the audit branch is pushed",
+      "fail_condition": "a commit was rewritten/missing, master moved, or the branch does not descend from the pre-audit head",
+      "blocked_condition": "the audit branch has not been pushed yet",
+      "output": null
+    },
+    {
+      "gate": "G92",
+      "name": "FPR owner-decision material completeness",
+      "status": "PASS",
+      "evidence": {
+        "tokens": {
+          "four_metrics": true,
+          "abs": true,
+          "rel": true,
+          "burden": true,
+          "block_max_token": true,
+          "absolute_definition": true,
+          "relative_definition": true,
+          "burden_unit": true,
+          "block_max_definition": true,
+          "bootstrap_5000": true,
+          "blocks_10": true,
+          "min_valid_reps_200": true,
+          "one_sided": true,
+          "joint_rule": true,
+          "unit_consistency": true,
+          "nonsignificance_forbidden": true,
+          "owner_pending": true,
+          "margin_null": true,
+          "g18_blocked": true,
+          "blank_decision_block": true
+        },
+        "margin": null,
+        "g18_status": "BLOCKED_PENDING_OWNER_DECISION",
+        "problems": [],
+        "doc": "docs/PREREG_07_FPR_OWNER_DECISION.md",
+        "doc_sha256": "667d95cfd721e47d8e2cdd55333a6250b5969adf796ca35c1a9d22393e822c20"
+      },
+      "pass_condition": "the owner-decision material covers the four metrics, the frozen statistical method and a blank decision block, while margin stays null and G18 stays BLOCKED_PENDING_OWNER_DECISION",
+      "fail_condition": "the material is incomplete or the margin / governance state was changed without an owner decision",
+      "blocked_condition": "never; missing material is a FAIL for this gate",
+      "note": "G92 PASS means the material is complete. It does NOT mean G18 passed and it does NOT freeze any margin.",
+      "output": null
+    },
+    {
+      "gate": "G93",
+      "name": "Formal Test authorisation request completeness",
+      "status": "PASS",
+      "evidence": {
+        "tokens": {
+          "not_an_authorisation": true,
+          "ready_section": true,
+          "not_ready_section": true,
+          "g89_fail_recorded": true,
+          "margin_not_frozen": true,
+          "authoriser_field": true,
+          "authorisation_time_field": true,
+          "protocol_version_field": true,
+          "protocol_hash_field": true,
+          "allowed_datasets_field": true,
+          "comparison_families_field": true,
+          "statistical_tests_field": true,
+          "do_not_change_field": true,
+          "h2_not_run": true,
+          "h3_h4_not_run": true,
+          "test_not_authorised": true
+        },
+        "problems": [],
+        "doc": "docs/PREREG_07_FINAL_TEST_AUTHORIZATION_REQUEST.md",
+        "doc_sha256": "52abc45104afb66bec9b6c32e9e0b3bf7540ddecff2ba3ab9121fee35560557f",
+        "governance": {
+          "experiment_authorisation": "NOT_GRANTED",
+          "seal_status": "DEFERRED_PENDING_REVIEW",
+          "g18": "BLOCKED_PENDING_OWNER_DECISION"
+        }
+      },
+      "pass_condition": "the application lists the ready items, the not-ready items (including G89 FAIL), the exact authorisation boundary and the fields the eventual authorisation must record",
+      "fail_condition": "the application is incomplete or the governance state changed without a separate authorisation",
+      "blocked_condition": "never; missing material is a FAIL for this gate",
+      "note": "G93 PASS means the application is complete. It does NOT authorise Test, H2-H4 or any formal metric.",
+      "output": null
+    }
+  ],
+  "n_gates": 5,
+  "n_failed": 1,
+  "n_blocked": 0,
+  "final_status": "TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED",
+  "owner_decision": "PENDING",
+  "governance": {
+    "experiment_authorisation": "NOT_GRANTED",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "g18_fpr_non_inferiority": "BLOCKED_PENDING_OWNER_DECISION",
+    "fpr_margin": null
+  },
+  "test_isolation": {
+    "n_training_run_records": 5,
+    "n_h1_records": 5,
+    "all_test_accessed_false": true
+  },
+  "blocked": [
+    "formal Test access remains NOT_GRANTED",
+    "H2-A/D/E/CAP and H3/H4 remain NOT_RUN",
+    "G18 FPR non-inferiority margin remains BLOCKED_PENDING_OWNER_DECISION",
+    "the protocol split conflict (G89 FAIL) must be reconciled by the project owner before any Test authorisation"
+  ],
+  "outputs": [
+    "results/prereg07/final_audit_acceptance.json",
+    "results/prereg07/g89_split_consistency.json",
+    "results/prereg07/split_provenance_audit.csv",
+    "results/prereg07/split_provenance_audit.json"
+  ]
+}
