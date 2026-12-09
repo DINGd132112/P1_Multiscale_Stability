@@ -19,7 +19,7 @@ Checks
 Usage
 -----
     python scripts/validate_protocol.py            # verify only
-    python scripts/validate_protocol.py --seal     # record the revision hash (or final seal)
+    python scripts/validate_protocol.py --record-hash  # record the unsealed revision hash
 
 Writes `results/preregistration/protocol_validation_v1_1.json`.
 """
@@ -259,8 +259,10 @@ def run_checks(doc: dict) -> list:
                         "NOT_IDENTIFIABLE" in str(cs.get("reject_rule", "")), cs.get("reject_rule")))
     checks.append(check("v1.3 H1: run record fields include shift bounds and counts",
                         all(k in (cs.get("run_record_fields") or []) for k in
-                            ("n_permutations_requested", "n_permutations_effective", "seed",
-                             "block_len", "shift_min", "shift_max")), cs.get("run_record_fields")))
+                            ("n_permutations_requested", "n_permutations_effective",
+                             "n_permutations_failed", "seed", "block_len", "shift_min",
+                             "shift_max", "shift_distribution", "permutation_failures")),
+                        cs.get("run_record_fields")))
     checks.append(check("v1.3 H1: implementation path declared",
                         "src/relationships/stability.py" in str(cs.get("implementation", "")), ""))
     try:
@@ -494,8 +496,9 @@ def main() -> int:
                     help="FINAL seal only (forbidden in the acceptance patch phase)")
     ap.add_argument("--record-hash", action="store_true",
                     help="record the revision hash only; seal_status remains deferred")
+    ap.add_argument("--output", type=Path, default=OUT, help="validation report path")
     args = ap.parse_args()
-    ensure_dir(OUT.parent)
+    ensure_dir(args.output.parent)
     path = Path(args.protocol)
     doc = load_yaml(path)
     checks = run_checks(doc)
@@ -526,7 +529,7 @@ def main() -> int:
         "n_failed": sum(1 for c in checks if not c["ok"]),
         "all_pass": all(c["ok"] for c in checks),
     }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"protocol_version": payload["protocol_version"],
                       "protocol_hash": computed, "n_checks": payload["n_checks"],
                       "n_failed": payload["n_failed"], "all_pass": payload["all_pass"]},

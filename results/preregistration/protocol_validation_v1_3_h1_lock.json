@@ -1,0 +1,726 @@
+{
+  "protocol_file": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.yaml",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_status": "REVISION_PENDING_CHATGPT_REVIEW",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "hash_record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+  "recording": {
+    "record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+    "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "hash_stable_after_write": true,
+    "mode": "revision_hash_only"
+  },
+  "checks": [
+    {
+      "check": "required fields present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "three anomaly layers defined",
+      "ok": true,
+      "detail": [
+        "marginal",
+        "conditional_response",
+        "relational"
+      ]
+    },
+    {
+      "check": "conditional-response explicitly not relational",
+      "ok": true,
+      "detail": "CONDITIONAL RESPONSE IS NOT RELATIONAL ANOMALY; A LEVEL SHIFT WITH AN UNCHANGED SLOPE IS CONDITIONAL BUT NOT RELATIONAL"
+    },
+    {
+      "check": "relational layer forbids using marginal/conditional scores",
+      "ok": true,
+      "detail": "relationship structure only; must not use marginal or conditional scores"
+    },
+    {
+      "check": "group set complete",
+      "ok": true,
+      "detail": [
+        "A1",
+        "A2",
+        "A_cap",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "A2 is the primary univariate comparator",
+      "ok": true,
+      "detail": "PRIMARY univariate comparator"
+    },
+    {
+      "check": "B2 compared against A2, A_cap, D and E",
+      "ok": true,
+      "detail": "A2, A_cap, D, E"
+    },
+    {
+      "check": "B2 is the relational layer",
+      "ok": true,
+      "detail": "relational"
+    },
+    {
+      "check": "B1 is the conditional layer",
+      "ok": true,
+      "detail": "conditional"
+    },
+    {
+      "check": "four H2 primary comparisons",
+      "ok": true,
+      "detail": [
+        "CMP-H2A",
+        "CMP-H2D",
+        "CMP-H2E",
+        "CMP-H2CAP"
+      ]
+    },
+    {
+      "check": "all H2 comparisons use B2 as the left side and {A2,D,E,A_cap} as right",
+      "ok": true,
+      "detail": [
+        "A2",
+        "A_cap",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "H2 families are unique",
+      "ok": true,
+      "detail": [
+        "F-H2A",
+        "F-H2D",
+        "F-H2E",
+        "F-H2CAP"
+      ]
+    },
+    {
+      "check": "H2 necessary conditions = H2-A/D/E/CAP",
+      "ok": true,
+      "detail": [
+        "H2-A",
+        "H2-D",
+        "H2-E",
+        "H2-CAP"
+      ]
+    },
+    {
+      "check": "bootstrap reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "paired bootstrap enabled",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Holm within comparison families",
+      "ok": true,
+      "detail": "Holm within each comparison family over the five datasets"
+    },
+    {
+      "check": "unadjusted CI labelling required",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Cliffs delta effect size",
+      "ok": true,
+      "detail": "paired delta AP + paired block-bootstrap CI; Cliffs delta NOT_ESTIMABLE at dataset level"
+    },
+    {
+      "check": "win/tie/loss reported",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "block lengths defined for all five datasets",
+      "ok": true,
+      "detail": {
+        "msl": 10,
+        "smap": 10,
+        "psm": 10,
+        "swat": 32,
+        "wadi": 28
+      }
+    },
+    {
+      "check": "block lengths within [10, 2000] clamp",
+      "ok": true,
+      "detail": {
+        "msl": 10,
+        "smap": 10,
+        "psm": 10,
+        "swat": 32,
+        "wadi": 28
+      }
+    },
+    {
+      "check": "H1 permutation reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "H1 permutation seed recorded",
+      "ok": true,
+      "detail": 2027
+    },
+    {
+      "check": "H1 null is circular shift, not iid shuffle",
+      "ok": true,
+      "detail": "each variable independently circularly shifted; cross-variable time alignment broken"
+    },
+    {
+      "check": "H1 block partition uses integer boundaries over all Fit rows",
+      "ok": true,
+      "detail": "edges_i = floor(i * n_fit / 10), i = 0..10; block_i = [edges_i, edges_{i+1})"
+    },
+    {
+      "check": "mean H1 block length inside the frozen [min,max] range",
+      "ok": true,
+      "detail": {
+        "mean_block_len": {
+          "msl": 5248.5,
+          "smap": 12166.4,
+          "psm": 11923.2,
+          "swat": 42606.0,
+          "wadi": 70611.3
+        },
+        "range": [
+          500,
+          80000
+        ]
+      }
+    },
+    {
+      "check": "RQ2 window fixed at 128",
+      "ok": true,
+      "detail": 128
+    },
+    {
+      "check": "span grid = [32, 128, 512] and 128 is its middle",
+      "ok": true,
+      "detail": [
+        32,
+        128,
+        512
+      ]
+    },
+    {
+      "check": "RQ3 short/long = 32/512",
+      "ok": true,
+      "detail": [
+        32,
+        512
+      ]
+    },
+    {
+      "check": "event evaluation enabled",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "point adjustment disabled",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "check": "minimum events = 5",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "check": "event merge/dedup/delay rules present",
+      "ok": true,
+      "detail": [
+        "alarm_before_event_start",
+        "alarm_merging",
+        "delay_reporting",
+        "detection_delay",
+        "duplicate_rule",
+        "enabled",
+        "event_bootstrap",
+        "event_precision",
+        "event_recall",
+        "extraction",
+        "hit_definition",
+        "hit_window",
+        "late_alarms_policy",
+        "matching_algorithm",
+        "matching_algorithm_implementation",
+        "merge_gap_steps",
+        "minimum_events",
+        "minimum_events_rule",
+        "point_adjust",
+        "required_counts",
+        "required_details"
+      ]
+    },
+    {
+      "check": "event bootstrap reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "quantile method is linear",
+      "ok": true,
+      "detail": "np.quantile(calib_scores, 1 - alpha, method='linear')"
+    },
+    {
+      "check": "historical 430-run quantile audit supports linear",
+      "ok": true,
+      "detail": {
+        "linear_exact": 430,
+        "higher_exact": 20
+      }
+    },
+    {
+      "check": "protocol forbids mixing 'higher'",
+      "ok": true,
+      "detail": "Paper 1 uses linear only; the legacy P1 'higher' module is never mixed in"
+    },
+    {
+      "check": "support rules for H1/H2-A/H2-D/H2-E/H2-CAP/H3/H4 present",
+      "ok": true,
+      "detail": [
+        "H1",
+        "H2-A",
+        "H2-CAP",
+        "H2-D",
+        "H2-E",
+        "H2_overall",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "check": "H2 overall rule requires all four conditions",
+      "ok": true,
+      "detail": "all four necessary conditions pass, FPR non-inferiority status is PASS under the owner-frozen margin using the one-sided paired block-bootstrap upper bound, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible under the seed policy\n"
+    },
+    {
+      "check": "non-support rules present (B1-only / capacity / random)",
+      "ok": true,
+      "detail": "if B2 vs random relationship (E) shows no difference -> relationship content does not matter; if B2 vs A_cap shows no difference -> capacity confounding (cannot adjudicate); if only B1 beats baselines -> conditional information only, H2 NOT supported; if FPR non-inferiority is BLOCKED -> H2 cannot be finally adjudicated"
+    },
+    {
+      "check": "relationship estimators include robust option",
+      "ok": true,
+      "detail": [
+        "R-P",
+        "R-S",
+        "R-PC",
+        "R-RIDGE",
+        "R-WINS"
+      ]
+    },
+    {
+      "check": "five marginal-contamination diagnostics present",
+      "ok": true,
+      "detail": [
+        "D1_standardised_vs_raw",
+        "D2_robust_estimator",
+        "D3_control_marginal",
+        "D4_fixed_margin_break",
+        "D5_conditional_relation"
+      ]
+    },
+    {
+      "check": "protocol version is v1.3.x",
+      "ok": true,
+      "detail": "p1-nrs-prereg-v1.3.0"
+    },
+    {
+      "check": "R1: edges formula frozen",
+      "ok": true,
+      "detail": "edges_i = floor(i * n_fit / 10), i = 0..10; block_i = [edges_i, edges_{i+1})"
+    },
+    {
+      "check": "R1: remainder distributed by formula (no last-block claim)",
+      "ok": true,
+      "detail": "distributed by the floor formula, never all assigned to the last block"
+    },
+    {
+      "check": "R1: 103-row example matches the formula",
+      "ok": true,
+      "detail": [
+        10,
+        10,
+        10,
+        11,
+        10,
+        10,
+        11,
+        10,
+        10,
+        11
+      ]
+    },
+    {
+      "check": "R1: implementation matches the frozen partition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 H1: shift sampling is inclusive uniform integer",
+      "ok": true,
+      "detail": "u_j ~ UniformInteger(block_len, n_fit - block_len) independently per variable"
+    },
+    {
+      "check": "v1.3 H1: reject rule for n_fit <= 2*block_len",
+      "ok": true,
+      "detail": "n_fit <= 2*block_len -> NOT_IDENTIFIABLE; no alternative shift range is allowed"
+    },
+    {
+      "check": "v1.3 H1: run record fields include shift bounds and counts",
+      "ok": true,
+      "detail": [
+        "n_permutations_requested",
+        "n_permutations_effective",
+        "n_permutations_failed",
+        "seed",
+        "block_len",
+        "shift_min",
+        "shift_max",
+        "shift_distribution",
+        "permutation_failures"
+      ]
+    },
+    {
+      "check": "v1.3 H1: implementation path declared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 H1: code constants and shift range match YAML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 FPR: one-sided paired block bootstrap declared",
+      "ok": true,
+      "detail": "one-sided paired non-overlapping block bootstrap"
+    },
+    {
+      "check": "v1.3 FPR: alpha one-sided frozen at 0.05",
+      "ok": true,
+      "detail": 0.05
+    },
+    {
+      "check": "v1.3 FPR: decision uses upper confidence bound",
+      "ok": true,
+      "detail": "non-inferior iff U_{0.95}(metric) <= frozen margin for EVERY configured metric"
+    },
+    {
+      "check": "v1.3 FPR: block-max recomputed per replicate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 FPR: point-estimate and unpaired bootstrap forbidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 FPR: code alpha/metric keys match YAML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 seed aggregation order frozen",
+      "ok": true,
+      "detail": "per_seed_delta_then_mean"
+    },
+    {
+      "check": "v1.3 D/E bootstrap applies identical indices to all seeds",
+      "ok": true,
+      "detail": "one paired block index set applied to labels, reference scores and ALL five seed score series; per-seed AP deltas recomputed per replicate, then averaged"
+    },
+    {
+      "check": "v1.3 effect size: Cliff's delta NOT_ESTIMABLE",
+      "ok": true,
+      "detail": "NOT_ESTIMABLE for the deterministic H2 comparison (one paired difference per dataset)"
+    },
+    {
+      "check": "v1.3 effect size: bootstrap replicates/seeds are not samples",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 effect size/seed code matches YAML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R2: primary unit is the dataset",
+      "ok": true,
+      "detail": "dataset"
+    },
+    {
+      "check": "R2: uncertainty unit is paired time-block bootstrap",
+      "ok": true,
+      "detail": "paired_time_block_bootstrap"
+    },
+    {
+      "check": "R2: deterministic groups exclude D/E",
+      "ok": true,
+      "detail": [
+        "A1",
+        "A2",
+        "A_cap",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "check": "R2: stochastic groups are D and E",
+      "ok": true,
+      "detail": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "R2: seeds are never independent replicates",
+      "ok": true,
+      "detail": "training/control randomness only; NEVER an independent statistical replicate"
+    },
+    {
+      "check": "R2: pseudo-replication forbidden",
+      "ok": true,
+      "detail": "copying a deterministic result to fill five seeds is forbidden"
+    },
+    {
+      "check": "R3: hit window is [event_start, event_start+tol]",
+      "ok": true,
+      "detail": "an alarm segment is a hit iff event_start <= alarm_start <= event_start + delay_tolerance_steps"
+    },
+    {
+      "check": "R3: late alarms never counted as hits",
+      "ok": true,
+      "detail": "Alarms starting after the hit window (including after the event end) are not counts as successful detections; they are reported separately as unmatched/late alarms and never counted in event recall.\n"
+    },
+    {
+      "check": "R3: maximum-cardinality matching with min-delay tie-break",
+      "ok": true,
+      "detail": "maximum-cardinality bipartite matching, ties broken by minimum total delay"
+    },
+    {
+      "check": "R3: event bootstrap scope is recall only",
+      "ok": true,
+      "detail": "recall_only"
+    },
+    {
+      "check": "N2: required event counts and details present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4: non-inferiority marked BLOCKED_PENDING_OWNER_DECISION",
+      "ok": true,
+      "detail": "BLOCKED_PENDING_OWNER_DECISION"
+    },
+    {
+      "check": "R4: margin is null until owner decides",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "R4: margin must be frozen before test inspection",
+      "ok": true,
+      "detail": "The non-inferiority margin must be frozen before any test result is inspected. It may be justified only by application tolerance, pre-existing normal-calibration evidence, or an explicit false-alarm cost definition. It must never be chosen from this phase's test FPR, from how easy it is to pass, or from dataset attractiveness.\n"
+    },
+    {
+      "check": "R4: non-significance cannot be used as evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4: decision matrix A-E present",
+      "ok": true,
+      "detail": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "R4: four candidate margin schemes present",
+      "ok": true,
+      "detail": [
+        "absolute_delta",
+        "relative_ratio",
+        "burden_per_10k",
+        "block_max"
+      ]
+    },
+    {
+      "check": "R5: four capacity dimensions separated",
+      "ok": true,
+      "detail": [
+        "parameter_count",
+        "effective_dof",
+        "compute_budget",
+        "input_information"
+      ]
+    },
+    {
+      "check": "R5: A_cap not-identifiable rule present",
+      "ok": true,
+      "detail": "if no defensible matching exists for a B2 estimator, H2-CAP = NOT_IDENTIFIABLE"
+    },
+    {
+      "check": "R5: fabrication of parameters forbidden",
+      "ok": true,
+      "detail": "do not fabricate model parameters to force a parameter-count match"
+    },
+    {
+      "check": "N1: bootstrap type named exactly",
+      "ok": true,
+      "detail": "paired_non_overlapping_block_bootstrap"
+    },
+    {
+      "check": "N1: contract states pairing / invalid / reps semantics",
+      "ok": true,
+      "detail": [
+        "block_construction",
+        "ci",
+        "invalid_sample_policy",
+        "n_reps_semantics",
+        "not_supported",
+        "pairing",
+        "resampling"
+      ]
+    },
+    {
+      "check": "N1: code contract matches YAML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 patch: H1 p-value denominator fixed at 5001",
+      "ok": true,
+      "detail": 5001
+    },
+    {
+      "check": "v1.3 patch: all 5000 permutations required",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 patch: failure rule -> NOT_IDENTIFIABLE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 patch: FPR required metrics are all four",
+      "ok": true,
+      "detail": [
+        "abs",
+        "rel",
+        "burden",
+        "block_max"
+      ]
+    },
+    {
+      "check": "v1.3 patch: empty/incomplete margin -> INVALID_CONFIGURATION",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 patch: abs/burden unit consistency rule",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "v1.3 patch: D/E required seeds 42-46",
+      "ok": true,
+      "detail": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    {
+      "check": "v1.3 patch: code constants and formal-entry lock match YAML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "split is FB_v1.1_90_10",
+      "ok": true,
+      "detail": "FB_v1.1_90_10"
+    },
+    {
+      "check": "executing loader uses fit_ratio=0.9",
+      "ok": true,
+      "detail": {
+        "msl": 0.9,
+        "smap": 0.9,
+        "psm": 0.9,
+        "swat": 0.9,
+        "wadi": 0.9
+      }
+    },
+    {
+      "check": "formal experiments not authorised",
+      "ok": true,
+      "detail": "NOT_GRANTED"
+    },
+    {
+      "check": "governance guard refuses formal experiments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "revision status recorded",
+      "ok": true,
+      "detail": "REVISION_PENDING_CHATGPT_REVIEW"
+    },
+    {
+      "check": "final seal deferred",
+      "ok": true,
+      "detail": "DEFERRED_PENDING_REVIEW"
+    },
+    {
+      "check": "hash recorded and stable after writing the YAML",
+      "ok": true,
+      "detail": {
+        "record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "hash_stable_after_write": true,
+        "mode": "revision_hash_only"
+      }
+    },
+    {
+      "check": "declared protocol_hash matches computed hash",
+      "ok": true,
+      "detail": {
+        "declared": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "computed": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"
+      }
+    },
+    {
+      "check": "revision hash file matches computed hash",
+      "ok": true,
+      "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256"
+    }
+  ],
+  "n_checks": 103,
+  "n_failed": 0,
+  "all_pass": true
+}

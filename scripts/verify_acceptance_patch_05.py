@@ -8,6 +8,7 @@ A BLOCKED gate (G18) is never reported as PASS.
 """
 from __future__ import annotations
 
+import argparse
 import inspect
 import json
 import re
@@ -150,6 +151,7 @@ def run_semantic_audit(doc) -> list:
     rows.append(check("S18", "YAML version metadata",
                       get(doc, "protocol.protocol_version") == "p1-nrs-prereg-v1.3.0"
                       and get(doc, "protocol.acceptance_patch") == "PREREG-05"
+                      and get(doc, "project.research_phase", "").startswith("P1-NRS-PREREG-05")
                       and "v1.3.0" in "\n".join(
                           text("configs/protocol/paper1_prereg_v1.yaml").splitlines()[:4])
                       and "PREREG-05" in "\n".join(
@@ -170,6 +172,7 @@ def run_semantic_audit(doc) -> list:
     # S24 H1 p-value denominator consistency (behavioural)
     fake_null = {"n_permutations_requested": 5000, "n_permutations_effective": 5000,
                  "n_permutations_failed": 0, "seed": 2027, "block_len": 600,
+                 "permutation_failures": [], "shift_distribution": "uniform_integer_inclusive",
                  "shift_min": 600, "shift_max": 5400, "values": [0.0] * 5000,
                  "shifts_first_rep": [600, 600, 600], "mean": 0.0, "q95": 0.0}
     X = _synthetic_labels()
@@ -185,7 +188,9 @@ def run_semantic_audit(doc) -> list:
 
     # S25 failed permutation -> NOT_IDENTIFIABLE (behavioural)
     f4999 = dict(fake_null)
-    f4999.update({"n_permutations_effective": 4999, "n_permutations_failed": 1})
+    failure = {"permutation": 1, "reason": "LinAlgError", "message": "injected estimator failure"}
+    f4999.update({"n_permutations_effective": 4999, "n_permutations_failed": 1,
+                  "permutation_failures": [failure]})
     with mock.patch.object(stab, "circular_shift_null", lambda *a, **k: dict(f4999)):
         bad_eval = stab.evaluate_stability(X, __import__(
             "src.relationships", fromlist=["PearsonCorrelation"]).PearsonCorrelation())
@@ -193,6 +198,7 @@ def run_semantic_audit(doc) -> list:
                       bad_eval["status"] == "NOT_IDENTIFIABLE"
                       and bad_eval["empirical_p"] is None
                       and bad_eval["cliffs_delta_descriptive"] is None
+                      and bad_eval["permutation_failures"] == [failure]
                       and "NOT_IDENTIFIABLE" in str(cs.get("failure_rule", ""))))
 
     # S26 FPR required metric completeness (behavioural)
@@ -264,6 +270,9 @@ def run_tests() -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=OUT, help="acceptance report path")
+    args = parser.parse_args()
     ensure_dir(PREREG)
     doc = load_protocol(verify=True)
     semantic = run_semantic_audit(doc)
@@ -394,6 +403,7 @@ def main() -> int:
     from src.relationships import PearsonCorrelation
     fake_null = {"n_permutations_requested": 5000, "n_permutations_effective": 5000,
                  "n_permutations_failed": 0, "seed": 2027, "block_len": 600,
+                 "permutation_failures": [], "shift_distribution": "uniform_integer_inclusive",
                  "shift_min": 600, "shift_max": 5400, "values": [0.0] * 5000,
                  "shifts_first_rep": [600] * 3, "mean": 0.0, "q95": 0.0}
     seen = {}
@@ -407,7 +417,8 @@ def main() -> int:
     sig = inspect.signature(stab.evaluate_stability)
     g41 = (out["p_value_denominator"] == 5001 and seen.get("n_permutations") == 5000
            and seen.get("seed") == 2027
-           and "n_permutations" not in sig.parameters and "seed" not in sig.parameters)
+           and seen["k_blocks"] == 10 and seen["block_len"] is None
+           and list(sig.parameters) == ["X_fit", "estimator"])
     gates.append({"gate": "G41", "name": "H1 formal-entry protection",
                   "status": "PASS" if g41 else "FAIL", "evidence": seen})
 
@@ -440,7 +451,8 @@ def main() -> int:
         "known_blocked": ["G18 FPR non-inferiority margin (owner decision)",
                           "final_freeze.json OPEN_EXTERNAL"],
     }
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    ensure_dir(args.output.parent)
+    args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"protocol_version": payload["protocol_version"],
                       "protocol_hash": payload["protocol_hash"],
                       "n_semantic": len(semantic),

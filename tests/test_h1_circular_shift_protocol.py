@@ -172,6 +172,7 @@ def _fake_null(requested, effective, failed, n_vars=3, p=0.5):
         "n_permutations_requested": int(requested),
         "n_permutations_effective": int(effective),
         "n_permutations_failed": int(failed),
+        "permutation_failures": [],
         "seed": 2027,
         "block_len": 600,
         "shift_min": 600,
@@ -253,15 +254,78 @@ def test_formal_entry_rejects_override_and_reads_protocol(monkeypatch):
     out = stab.evaluate_stability(X, PearsonCorrelation())
     assert seen["n_permutations"] == 5000
     assert seen["seed"] == 2027
+    assert seen["k_blocks"] == 10
+    assert seen["block_len"] is None
     assert out["p_value_denominator"] == 5001
 
 
-def test_formal_entry_has_no_permutation_override_parameters():
+def test_formal_entry_exposes_only_fit_data_and_estimator():
     sig = inspect.signature(evaluate_stability)
-    assert "n_permutations" not in sig.parameters
-    assert "seed" not in sig.parameters
+    assert list(sig.parameters) == ["X_fit", "estimator"]
     sig_t = inspect.signature(evaluate_stability_testonly)
     assert "n_permutations" in sig_t.parameters
+
+
+def test_formal_entry_rejects_changed_yaml_partition(monkeypatch):
+    import src.protocol as protocol
+
+    doc = protocol.load_protocol(verify=True)
+    doc["data"]["window_definition"]["rq1_block_partition"]["n_blocks"] = 8
+    monkeypatch.setattr(protocol, "load_protocol", lambda **kwargs: doc)
+    with pytest.raises(RuntimeError, match="protocol/YAML mismatch"):
+        evaluate_stability(_data(n=6000, p=3), PearsonCorrelation())
+
+
+def test_formal_entry_records_exceptions_and_nonfinite_permutations(monkeypatch):
+    import src.relationships.stability as stab
+
+    calls = 0
+    estimate = stab._estimate_blocks
+
+    def estimate_blocks(X, estimator, slices):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return estimate(X, estimator, slices)
+        if calls == 2:
+            raise np.linalg.LinAlgError("injected estimator failure")
+        if calls == 3:
+            return [np.zeros((3, 3))] * 2
+        return []
+
+    mean_stability = stab._mean_pairwise_stability
+
+    def summarize(mats, kind, k_top):
+        if mats:
+            return mean_stability(mats, kind, k_top)
+        return {"mean_spearman": 0.0}
+
+    monkeypatch.setattr(stab, "_estimate_blocks", estimate_blocks)
+    monkeypatch.setattr(stab, "_mean_pairwise_stability", summarize)
+    out = stab.evaluate_stability(_data(n=6000, p=3), PearsonCorrelation())
+
+    assert calls == 5001  # One observed fit and all 5000 permutations.
+    assert out["status"] == "NOT_IDENTIFIABLE"
+    assert out["empirical_p"] is None
+    assert out["cliffs_delta_descriptive"] is None
+    assert (out["n_permutations_requested"], out["n_permutations_effective"],
+            out["n_permutations_failed"]) == (5000, 4998, 2)
+    assert out["permutation_failures"] == [
+        {"permutation": 1, "reason": "LinAlgError", "message": "injected estimator failure"},
+        {"permutation": 2, "reason": "NON_FINITE_STATISTIC", "message": "mean_spearman is not finite"},
+    ]
+    assert (out["seed"], out["block_len"], out["shift_min"], out["shift_max"]) == (2027, 600, 600, 5400)
+
+
+def test_formal_entry_does_not_test_an_undefined_observed_statistic(monkeypatch):
+    import src.relationships.stability as stab
+
+    monkeypatch.setattr(stab, "_mean_pairwise_stability",
+                        lambda *args: {"mean_spearman": np.nan})
+    out = evaluate_stability(_data(n=6000, p=3), PearsonCorrelation())
+    assert out["status"] == "NOT_IDENTIFIABLE"
+    assert out["empirical_p"] is None
+    assert out["null"] is None
 
 
 def test_testonly_path_uses_effective_denominator_not_formal():

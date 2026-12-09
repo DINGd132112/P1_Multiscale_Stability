@@ -21,6 +21,7 @@ def test_yaml_version_and_acceptance_patch(doc=None):
     doc = load_protocol(verify=True)
     assert get(doc, "protocol.protocol_version") == "p1-nrs-prereg-v1.3.0"
     assert get(doc, "protocol.acceptance_patch") == "PREREG-05"
+    assert get(doc, "project.research_phase").startswith("P1-NRS-PREREG-05")
     assert get(doc, "protocol.revision_of_hash") == BASE_HASH
     assert get(doc, "protocol.seal_status") == "DEFERRED_PENDING_REVIEW"
     assert get(doc, "governance.experiment_authorisation") == "NOT_GRANTED"
@@ -34,6 +35,7 @@ def test_yaml_h1_and_fpr_and_seed_patch_fields():
     assert int(cs.get("p_value_denominator", 0)) == 5001
     assert cs.get("all_permutations_required") is True
     assert "NOT_IDENTIFIABLE" in str(cs.get("failure_rule"))
+    assert "permutation_failures" in cs["run_record_fields"]
     st = get(doc, "evaluation.fpr_non_inferiority.statistical_test", {}) or {}
     assert set(st.get("required_metrics") or []) == {"abs", "rel", "burden", "block_max"}
     assert "INVALID_CONFIGURATION" in str(st.get("margin_validation"))
@@ -75,6 +77,7 @@ def test_document_headers_carry_v13_metadata():
 def test_code_module_headers_carry_v13_metadata():
     assert "PREREG-05" in text("src/protocol.py")
     assert "PREREG-05" in text("scripts/validate_protocol.py")
+    assert "v1.3.0, PREREG-05" in text("src/relationships/stability.py").splitlines()[0]
 
 
 def test_yaml_header_comment_state():

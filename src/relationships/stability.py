@@ -1,6 +1,6 @@
-"""Block-stability analysis for RQ1 (normal relationship estimation stability).
+"""RQ1 relationship stability (v1.3.0, PREREG-05 Acceptance Patch).
 
-* blocks are contiguous, non-overlapping and label-free (`block_len = clip(round(n/k), min, max)`);
+* formal H1 uses ten contiguous, non-overlapping Fit blocks with floor boundaries;
 * the stability statistic is the mean pairwise rank agreement of the relationship matrices over the
   upper triangle (undirected) or all off-diagonal entries (directed);
 * the null preserves each variable's autocorrelation/marginal distribution but destroys
@@ -258,24 +258,35 @@ def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator,
     slices = block_slices(n, k_blocks)
     kind = kind or estimator.kind
     null = []
-    shifts_per_rep = []
-    for _ in range(int(n_permutations)):
+    failures = []
+    shifts_first_rep = None
+    for permutation in range(1, int(n_permutations) + 1):
         Xs = np.empty_like(X)
         shifts = []
         for j in range(p):
             shift = int(generator.integers(shift_min, shift_max + 1))
             shifts.append(shift)
             Xs[:, j] = np.roll(X[:, j], shift)
-        shifts_per_rep.append(shifts)
-        mats = _estimate_blocks(Xs, estimator, slices)
-        rep = _mean_pairwise_stability(mats, kind, k_top)
-        if np.isfinite(rep["mean_spearman"]):
-            null.append(rep["mean_spearman"])
+        if permutation == 1:
+            shifts_first_rep = shifts
+        try:
+            mats = _estimate_blocks(Xs, estimator, slices)
+            statistic = _mean_pairwise_stability(mats, kind, k_top)["mean_spearman"]
+        except Exception as exc:
+            failures.append({"permutation": permutation, "reason": type(exc).__name__,
+                             "message": str(exc)})
+            continue
+        if np.isfinite(statistic):
+            null.append(statistic)
+        else:
+            failures.append({"permutation": permutation, "reason": "NON_FINITE_STATISTIC",
+                             "message": "mean_spearman is not finite"})
     null_arr = np.asarray(null, dtype=np.float64)
     return {
         "n_permutations_requested": int(n_permutations),
         "n_permutations_effective": int(null_arr.size),
-        "n_permutations_failed": int(n_permutations) - int(null_arr.size),
+        "n_permutations_failed": len(failures),
+        "permutation_failures": failures,
         "seed": int(seed),
         "block_len": int(block_len),
         "shift_min": int(shift_min),
@@ -285,27 +296,26 @@ def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator,
         "q95": float(np.quantile(null_arr, 0.95)) if null_arr.size else float("nan"),
         "observed_quantile": None,
         "values": null_arr.tolist(),
-        "shifts_first_rep": shifts_per_rep[0] if shifts_per_rep else None,
+        "shifts_first_rep": shifts_first_rep,
     }
 
 
-def _load_protocol_h1_values() -> Tuple[int, int]:
-    """Read the frozen H1 permutation count and seed from the protocol truth source."""
+def _assert_formal_h1_protocol() -> Tuple[int, int, int, int, int]:
+    """Read and validate the frozen H1 partition and permutation settings."""
     from src.protocol import get, load_protocol  # local import avoids a circular dependency
 
     doc = load_protocol(verify=True)
-    n_perm = int(get(doc, "data.window_definition.rq1_circular_shift.n_permutations"))
-    seed = int(get(doc, "data.window_definition.rq1_circular_shift.random_seed"))
-    return n_perm, seed
-
-
-def _assert_formal_h1_protocol() -> Tuple[int, int]:
-    n_perm, seed = _load_protocol_h1_values()
-    if n_perm != PROTOCOL_H1_N_PERMUTATIONS or seed != PROTOCOL_H1_SEED:
-        raise RuntimeError(
-            f"protocol/YAML mismatch for H1: YAML says n_permutations={n_perm}, seed={seed}; "
-            f"code constants are {PROTOCOL_H1_N_PERMUTATIONS}/{PROTOCOL_H1_SEED}")
-    return n_perm, seed
+    partition = get(doc, "data.window_definition.rq1_block_partition")
+    shift = get(doc, "data.window_definition.rq1_circular_shift")
+    settings = (partition["n_blocks"], partition["mean_block_len_min"],
+                partition["mean_block_len_max"], shift["n_permutations"], shift["random_seed"])
+    expected = (10, 500, 80000, PROTOCOL_H1_N_PERMUTATIONS, PROTOCOL_H1_SEED)
+    if (any(type(value) is not int for value in settings) or settings != expected
+            or partition["min_block_rows"] != 3
+            or shift["p_value_denominator"] != PROTOCOL_H1_N_PERMUTATIONS + 1
+            or shift["all_permutations_required"] is not True):
+        raise RuntimeError("protocol/YAML mismatch for the frozen H1 settings")
+    return settings
 
 
 def _evaluate_stability_impl(X_fit: np.ndarray, estimator: RelationshipEstimator,
@@ -320,14 +330,21 @@ def _evaluate_stability_impl(X_fit: np.ndarray, estimator: RelationshipEstimator
         return {**protocol_meta, "status": "NOT_IDENTIFIABLE", "identifiable": False,
                 "reasons": rep["identifiability"]["reasons"], "observed": None, "null": None,
                 "empirical_p": None, "cliffs_delta_descriptive": None}
+    obs = float(rep["observed"]["mean_spearman"])
+    if strict_denominator and not np.isfinite(obs):
+        return {**protocol_meta, "status": "NOT_IDENTIFIABLE", "identifiable": False,
+                "reasons": ["observed mean_spearman is not finite"], "observed": rep["observed"],
+                "null": None, "empirical_p": None, "cliffs_delta_descriptive": None}
     null = circular_shift_null(X, estimator, block_len=block_len,
                                n_permutations=n_permutations, seed=seed, k_blocks=k_blocks,
                                k_top=k_top)
     protocol_meta.update({
         "n_permutations_effective": null["n_permutations_effective"],
         "n_permutations_failed": null["n_permutations_failed"],
+        "permutation_failures": null["permutation_failures"],
         "block_len": null["block_len"], "shift_min": null["shift_min"],
         "shift_max": null["shift_max"],
+        "shift_distribution": null["shift_distribution"],
     })
     n_failed = int(null["n_permutations_failed"])
     n_requested = int(null["n_permutations_requested"])
@@ -350,7 +367,6 @@ def _evaluate_stability_impl(X_fit: np.ndarray, estimator: RelationshipEstimator
     else:
         denominator = n_effective + 1
 
-    obs = float(rep["observed"]["mean_spearman"])
     vals = np.asarray(null["values"], dtype=np.float64)
     p_value = float((1 + np.sum(vals >= obs)) / denominator) if vals.size else None
     greater = float(np.mean(vals < obs)) if vals.size else float("nan")
@@ -371,19 +387,16 @@ def _evaluate_stability_impl(X_fit: np.ndarray, estimator: RelationshipEstimator
     }
 
 
-def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator,
-                       block_len: Optional[int] = None, k_blocks: int = 10,
-                       min_len: int = 500, max_len: int = 80000,
-                       k_top: Optional[int] = None) -> Dict[str, object]:
-    """FORMAL H1 entry: reads 5000/2027 from the validated protocol; no override is accepted.
+def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator) -> Dict[str, object]:
+    """Formal H1 entry with partition and permutation settings from the validated protocol.
 
     Any permutation failure makes the result NOT_IDENTIFIABLE; the p-value denominator is fixed at
     5001.  Unit tests requiring fewer permutations must use
     :func:`evaluate_stability_testonly`, which can never be reached from this formal entry.
     """
-    n_perm, seed = _assert_formal_h1_protocol()
-    return _evaluate_stability_impl(X_fit, estimator, block_len, n_perm, k_blocks,
-                                    min_len, max_len, k_top, seed, strict_denominator=True)
+    k_blocks, min_len, max_len, n_perm, seed = _assert_formal_h1_protocol()
+    return _evaluate_stability_impl(X_fit, estimator, None, n_perm, k_blocks,
+                                    min_len, max_len, None, seed, strict_denominator=True)
 
 
 def evaluate_stability_testonly(X_fit: np.ndarray, estimator: RelationshipEstimator,

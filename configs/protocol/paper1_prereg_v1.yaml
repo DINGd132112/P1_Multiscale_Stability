@@ -19,7 +19,7 @@
 
 protocol:
   protocol_version: "p1-nrs-prereg-v1.3.0"
-  protocol_hash: "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6"
+  protocol_hash: "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"
   status: "REVISION_PENDING_CHATGPT_REVIEW"
   seal_status: "DEFERRED_PENDING_REVIEW"
   supersedes: "p1-nrs-prereg-v1.2.0"
@@ -33,7 +33,7 @@ protocol:
 
 project:
   paper: "Paper 1 — Normal multivariate relational stability and relational anomaly evidence"
-  research_phase: "P1-NRS-PREREG-04 (targeted execution-definition revision; formal experiments NOT authorised)"
+  research_phase: "P1-NRS-PREREG-05 (Acceptance Patch; formal experiments NOT authorised)"
   objective_document: "docs/PAPER1_RESEARCH_OBJECTIVES.md"
   preregistration_document: "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md"
   design_document: "docs/EXPERIMENT_DESIGN.md"
@@ -102,16 +102,17 @@ data:
       random_seed: 2027
       reject_rule: "n_fit <= 2*block_len -> NOT_IDENTIFIABLE; no alternative shift range is allowed"
       all_permutations_required: true
-      failure_rule: "if any of the 5000 permutations is invalid, H1 = NOT_IDENTIFIABLE and no formal p-value is computed"
+      failure_rule: "if the observed statistic is non-finite or any of the 5000 permutations is invalid or raises during estimation or scoring, H1 = NOT_IDENTIFIABLE and no formal p-value is computed"
+      failure_record: "permutation_failures contains a one-based permutation index, reason and message for each failure; all 5000 permutations are attempted"
       p_value_denominator: 5001
       p_value_rule_full: "(1 + #{null >= observed}) / 5001; denominator is the fixed preregistered count, never the effective count"
-      formal_entry: "src/relationships/stability.py::evaluate_stability (5000/2027 read from this YAML; no override)"
+      formal_entry: "src/relationships/stability.py::evaluate_stability (partition and 5000/2027 read from this YAML; no override; shift bound derived from partition)"
       test_only_entry: "evaluate_stability_testonly (unit tests only; never a formal result)"
       null_statistic: "mean pairwise block-to-block S_H1 under the shifted data"
       p_value_rule: "(1 + #{null >= observed}) / (1 + n_permutations)"
       run_record_fields: [n_permutations_requested, n_permutations_effective,
                           n_permutations_failed, seed, block_len, shift_min, shift_max,
-                          shift_distribution]
+                          shift_distribution, permutation_failures]
       implementation: "src/relationships/stability.py (PROTOCOL_H1_N_PERMUTATIONS, PROTOCOL_H1_SEED, h1_shift_range)"
       forbidden: "i.i.d. shuffling of individual points; any test-label involvement; legacy 500-rep default"
     lag_policy: "lagged dependence uses lags 1..L with L = min(16, span//8); reported explicitly"
