@@ -1,0 +1,76 @@
+{
+  "phase": "PREREG-06",
+  "n_training_runs": 3,
+  "n_h1_runs": 2,
+  "datasets": [
+    "msl",
+    "psm",
+    "swat"
+  ],
+  "devices": [
+    "cuda"
+  ],
+  "gpu_models": [
+    "NVIDIA GeForce RTX 5080"
+  ],
+  "training_records": [
+    {
+      "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+      "dataset": "msl",
+      "device": "cuda",
+      "window": 128,
+      "train_samples": 34990,
+      "val_samples": 11663,
+      "calib_samples": 11664,
+      "n_features": 55,
+      "test_accessed": false,
+      "training_seconds": 5.455,
+      "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+      "experiment_authorisation": "NOT_GRANTED"
+    },
+    {
+      "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+      "dataset": "psm",
+      "device": "cuda",
+      "window": 128,
+      "train_samples": 79489,
+      "val_samples": 26496,
+      "calib_samples": 26496,
+      "n_features": 25,
+      "test_accessed": false,
+      "training_seconds": 3.68,
+      "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+      "experiment_authorisation": "NOT_GRANTED"
+    },
+    {
+      "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+      "dataset": "swat",
+      "device": "cuda",
+      "window": 128,
+      "train_samples": 284040,
+      "val_samples": 94680,
+      "calib_samples": 94680,
+      "n_features": 51,
+      "test_accessed": false,
+      "training_seconds": 27.643,
+      "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+      "experiment_authorisation": "NOT_GRANTED"
+    }
+  ],
+  "h1_records": [
+    {
+      "run_id": "prereg06_h1_psm__20261209T191450_618897_0000",
+      "dataset": "psm",
+      "run_scope": "TRAINING_VALIDATION",
+      "test_accessed": false,
+      "seconds": 114.65
+    },
+    {
+      "run_id": "prereg06_h1_swat__20261209T192825_876518_0000",
+      "dataset": "swat",
+      "run_scope": "TRAINING_VALIDATION",
+      "test_accessed": false,
+      "seconds": 747.835
+    }
+  ]
+}

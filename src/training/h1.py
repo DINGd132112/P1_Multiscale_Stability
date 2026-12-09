@@ -12,6 +12,8 @@ import time
 from pathlib import Path
 from typing import Dict, Optional
 
+import numpy as np
+
 from ..common.paths import RESULTS, ensure_dir
 from ..common.runctx import atomic_write_json, new_run_id
 from ..data.dataset import prepare_dataset
@@ -34,7 +36,14 @@ def run_h1(dataset: str, estimator_name: str = "R-P",
     t0 = time.time()
     if estimator_name != "R-P":
         raise NotImplementedError("formal H1 is frozen on the Pearson estimator in this round")
-    result = evaluate_stability(view.X_fit, PearsonCorrelation())
+    import warnings
+
+    # np.corrcoef emits invalid-divide warnings for constant columns inside the permutation null;
+    # they are expected and must not flood stderr (which slows the 5000-permutation loop).
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", category=RuntimeWarning)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            result = evaluate_stability(view.X_fit, PearsonCorrelation())
     elapsed = time.time() - t0
     payload = {
         "run_id": run_id, "run_scope": "TRAINING_VALIDATION", "dataset": dataset,

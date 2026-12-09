@@ -1,0 +1,149 @@
+{
+  "phase": "P1-NRS-PREREG-06",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "branch": "p1-nrs-model-training-06",
+  "head": "8a02db83e4b51c1e744a1555f7f891144b497f55",
+  "n_training_runs": 3,
+  "n_h1_runs": 3,
+  "datasets": [
+    "msl",
+    "psm",
+    "swat"
+  ],
+  "devices": [
+    "cuda"
+  ],
+  "gates": [
+    {
+      "gate": "G60",
+      "name": "GPU training runs",
+      "status": "PASS",
+      "evidence": {
+        "n_training_runs": 3,
+        "devices": [
+          "cuda"
+        ],
+        "gpu_models": [
+          "NVIDIA GeForce RTX 5080"
+        ]
+      }
+    },
+    {
+      "gate": "G61",
+      "name": "Stage-1 datasets SWaT/PSM/MSL",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "msl",
+          "psm",
+          "swat"
+        ]
+      }
+    },
+    {
+      "gate": "G62",
+      "name": "All A/B/C/D/E groups + multiscale present",
+      "status": "PASS",
+      "evidence": {
+        "per_run_missing": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "gate": "G63",
+      "name": "Complete run provenance fields",
+      "status": "PASS",
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "gate": "G64",
+      "name": "Test isolation (test_accessed=false everywhere)",
+      "status": "PASS",
+      "evidence": {
+        "n_runs": 3,
+        "test_accessed": [
+          "False"
+        ]
+      }
+    },
+    {
+      "gate": "G65",
+      "name": "Formal authorisation unchanged (NOT_GRANTED, G18 blocked)",
+      "status": "PASS",
+      "evidence": {
+        "auth": "NOT_GRANTED",
+        "g18": "BLOCKED_PENDING_OWNER_DECISION"
+      }
+    },
+    {
+      "gate": "G66",
+      "name": "H1 stability on Fit (5000/5001, no Test)",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "msl",
+          "psm",
+          "swat"
+        ],
+        "ok": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "gate": "G67",
+      "name": "Independent recomputation (GPU vs CPU <= 1e-4)",
+      "status": "PASS",
+      "evidence": {
+        "n_runs": 3,
+        "all_pass": true,
+        "reports": [
+          "prereg06_msl_w128__20261209T191205_237850_0000",
+          "prereg06_psm_w128__20261209T191210_801016_0001",
+          "prereg06_swat_w128__20261209T191214_745523_0002"
+        ]
+      }
+    },
+    {
+      "gate": "G68",
+      "name": "Required PREREG-06 documents",
+      "status": "PASS",
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "gate": "G69",
+      "name": "Full test suite",
+      "status": "PASS",
+      "evidence": {
+        "tail": "372 passed, 1 skipped in 8.21s",
+        "returncode": 0
+      }
+    },
+    {
+      "gate": "G70",
+      "name": "Git branch delivery",
+      "status": "PASS",
+      "evidence": {
+        "branch": "p1-nrs-model-training-06",
+        "head": "8a02db83e4b51c1e744a1555f7f891144b497f55"
+      }
+    }
+  ],
+  "n_failed": 0,
+  "status": "TRAINING_STAGE1_COMPLETE_PENDING_CHATGPT_REVIEW",
+  "blocked": [
+    "formal Test evaluation NOT_GRANTED",
+    "H1-H4 formal hypothesis tests not authorised",
+    "G18 FPR non-inferiority margin BLOCKED_PENDING_OWNER_DECISION"
+  ]
+}

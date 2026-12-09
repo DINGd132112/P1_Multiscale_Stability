@@ -553,6 +553,41 @@ Baseline、未生成正式结果**。最终状态 **REVISION_COMPLETE_PENDING_CH
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-06：模型实现与 GPU 训练（stage 1）
+
+从预注册准备阶段进入实质训练阶段；**未访问 Test、未运行 H1–H4 正式检验、未修改协议治理状态**。
+
+### 训练作用域
+* 新增 `configs/training_scope.yaml` 与 `src/training/governance.py`：仅 `MODEL_DEVELOPMENT` /
+  `TRAINING_VALIDATION`，仅 `fit/val/calib`，`test_access=false`；训练视图不含 `X_test/y_test`；
+  `experiment_authorisation` 仍为 NOT_GRANTED。
+
+### 模型
+* A1/A2/A_cap/B1/B2/C1/C2/D1/D2/D3/D4/D4′/E 全部实现并运行；
+* A2/A_cap 改为严格自身滞后设计（修复“marginal 变成 conditional”的缺陷）；
+* B2 关系评分在 RTX 5080 上用 cuBLAS 批处理（窗口内 float64 标准化，GPU vs CPU max diff ≤ 8.1e-7）；
+* 多尺度 32/128/512 + H3/H4 校准集冻结秩融合；
+* D/E 五 Seed 42–46 全运行，未复制 seed 42。
+
+### 结果
+* SWaT/PSM/MSL 各 1 个 stage-1 run，19 组，完整 run.json / 检查点 / 诊断；
+* H1（Fit）：MSL p=2.0e-4（5000 置换、分母 5001、观测 0.4705 vs q95 0.2584）；PSM/SWaT 见
+  `results/prereg06/h1/`；
+* 独立复算 3/3 PASS；pytest 372 passed / 1 skipped；
+* 训练阶段发现 B2 特异性风险：D2/D3/E 与 B2 高相关（0.85–0.995），D4′≈0；需 Test 阶段四族检验。
+
+### 文档
+`PREREG_06_TRAINING_READINESS.md`、`PREREG_06_MODEL_IMPLEMENTATION.md`、
+`PREREG_06_TRAINING_REPORT.md`、`PREREG_06_EXPERIMENT_RESULTS.md`、
+`PREREG_06_FAILURE_ANALYSIS.md`、`PREREG_06_ACCEPTANCE_REPORT.md`、
+`PREREG_06_FINAL_FREEZE_DECISION.md`。
+
+### 状态
+`TRAINING_STAGE1_COMPLETE_PENDING_CHATGPT_REVIEW`；正式 Test / H2–H4 未授权；
+G18 仍 BLOCKED；seal 仍 DEFERRED。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

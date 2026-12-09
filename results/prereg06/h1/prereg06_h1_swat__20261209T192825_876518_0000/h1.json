@@ -1,0 +1,188 @@
+{
+  "run_id": "prereg06_h1_swat__20261209T192825_876518_0000",
+  "run_scope": "TRAINING_VALIDATION",
+  "dataset": "swat",
+  "test_accessed": false,
+  "estimator": "R-P",
+  "n_fit": 284040,
+  "n_features": 51,
+  "result": {
+    "n_permutations_requested": 5000,
+    "seed": 2027,
+    "strict_denominator": true,
+    "n_permutations_effective": 5000,
+    "n_permutations_failed": 0,
+    "permutation_failures": [],
+    "block_len": 28404,
+    "shift_min": 28404,
+    "shift_max": 255636,
+    "shift_distribution": "uniform_integer_inclusive",
+    "status": "OK",
+    "identifiable": true,
+    "observed": {
+      "mean_spearman": 0.5724675242357744,
+      "mean_jaccard_topk": null,
+      "n_pairs": 45,
+      "weight_variation": 5.094499509982014,
+      "blocks": [
+        [
+          0,
+          28404
+        ],
+        [
+          28404,
+          56808
+        ],
+        [
+          56808,
+          85212
+        ],
+        [
+          85212,
+          113616
+        ],
+        [
+          113616,
+          142020
+        ],
+        [
+          142020,
+          170424
+        ],
+        [
+          170424,
+          198828
+        ],
+        [
+          198828,
+          227232
+        ],
+        [
+          227232,
+          255636
+        ],
+        [
+          255636,
+          284040
+        ]
+      ],
+      "block_len": 28404,
+      "n_variables": 51
+    },
+    "null": {
+      "n_permutations_requested": 5000,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "permutation_failures": [],
+      "seed": 2027,
+      "block_len": 28404,
+      "shift_min": 28404,
+      "shift_max": 255636,
+      "shift_distribution": "uniform_integer_inclusive",
+      "mean": 0.12318457658609329,
+      "q95": 0.14353371948331492,
+      "observed_quantile": null,
+      "shifts_first_rep": [
+        172059,
+        30223,
+        62146,
+        116089,
+        93138,
+        47155,
+        136930,
+        141543,
+        237037,
+        130373,
+        183659,
+        188700,
+        176432,
+        96071,
+        56628,
+        169575,
+        143251,
+        155859,
+        53457,
+        48820,
+        195203,
+        30435,
+        152027,
+        115270,
+        192762,
+        232222,
+        188832,
+        34977,
+        221710,
+        246888,
+        227217,
+        197739,
+        112278,
+        192819,
+        150225,
+        70148,
+        76836,
+        161821,
+        222292,
+        191184,
+        224925,
+        234976,
+        159383,
+        37762,
+        224735,
+        51548,
+        46405,
+        248776,
+        100982,
+        209303,
+        221311
+      ]
+    },
+    "empirical_p": 0.0001999600079984003,
+    "p_value_denominator": 5001,
+    "cliffs_delta_descriptive": 1.0,
+    "cliffs_delta_note": "descriptive only: computed from the permutation null distribution, not from independent replicates",
+    "slices": [
+      [
+        0,
+        28404
+      ],
+      [
+        28404,
+        56808
+      ],
+      [
+        56808,
+        85212
+      ],
+      [
+        85212,
+        113616
+      ],
+      [
+        113616,
+        142020
+      ],
+      [
+        142020,
+        170424
+      ],
+      [
+        170424,
+        198828
+      ],
+      [
+        198828,
+        227232
+      ],
+      [
+        227232,
+        255636
+      ],
+      [
+        255636,
+        284040
+      ]
+    ]
+  },
+  "seconds": 747.835,
+  "end_time": "2026-12-09T11:40:53.711441+00:00"
+}

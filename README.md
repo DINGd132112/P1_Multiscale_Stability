@@ -90,6 +90,15 @@ python scripts/verify_preregistration_04.py             # G28-G35 acceptance (G1
 # P1-NRS-PREREG-05 — acceptance patch (H1 p-value denominator, FPR guards, exact seeds)
 python scripts/validate_protocol.py --record-hash          # revision hash only (NOT a seal)
 python scripts/verify_acceptance_patch_05.py               # S01-S30 + G36-G47 acceptance evidence
+
+# P1-NRS-PREREG-06 — model implementation and GPU training stage 1 (RTX 5080)
+python scripts/run_prereg06_training.py --datasets msl psm swat   # Fit/Val/Calib only, no Test
+python scripts/run_prereg06_h1.py --datasets msl psm swat         # frozen H1 on Fit
+python scripts/summarize_prereg06.py
+python scripts/build_prereg06_tables.py
+python scripts/prereg06_report_tables.py
+python scripts/independently_recompute_prereg06.py
+python scripts/verify_prereg06.py
 ```
 
 Everything is written under `results/`; raw data is only ever read.

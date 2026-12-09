@@ -1,0 +1,35 @@
+{
+  "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+  "dataset": "psm",
+  "test_accessed": false,
+  "run_scope": "TRAINING_VALIDATION",
+  "b2_gpu_cpu": {
+    "status": "OK",
+    "n_compared": 1500,
+    "max_abs_diff": 3.1379585707647095e-08,
+    "median_abs_diff": 5.72654085262414e-09
+  },
+  "diagnostics_recompute": {
+    "A2": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "B2": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "D1": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "E": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    }
+  },
+  "pass": true
+}

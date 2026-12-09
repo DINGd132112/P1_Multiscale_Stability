@@ -1,0 +1,35 @@
+{
+  "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+  "dataset": "swat",
+  "test_accessed": false,
+  "run_scope": "TRAINING_VALIDATION",
+  "b2_gpu_cpu": {
+    "status": "OK",
+    "n_compared": 1500,
+    "max_abs_diff": 6.543576946960172e-08,
+    "median_abs_diff": 6.205518543467292e-09
+  },
+  "diagnostics_recompute": {
+    "A2": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "B2": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "D1": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    },
+    "E": {
+      "n_finite_match": true,
+      "mean_abs_diff": 0.0,
+      "q99_abs_diff": 0.0
+    }
+  },
+  "pass": true
+}
