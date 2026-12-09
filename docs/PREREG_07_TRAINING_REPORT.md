@@ -56,8 +56,8 @@ WADI 的 127 变量使 `ConditionalResidualScorer` 的完整滞后设计矩阵�
 | WADI | 并行执行（见 `results/prereg06/h1/`） | — | — | — | — | — |
 
 WADI 的 H1 使用冻结统计量（10 块、5000 次置换、seed 2027、分母 5001、同 RNG shift 表），
-因单进程 CPU 预计超过 2 小时，采用**多进程并行执行同一置换表**；shift 表在运行前与串行
-RNG 序列逐项核对，结果 JSON 记录 `execution.mode=parallel_processes` 与
+因单进程 CPU 预计超过 2 小时，采用**线程池（8 workers）并行执行同一置换表**；shift 表在运行前与串行
+RNG 序列逐项核对，结果 JSON 记录 `execution.mode=thread_pool` 与
 `shift_table_matches_serial=true`。这是实现并行化，不改变检验定义。
 
 ## 6. 结论
