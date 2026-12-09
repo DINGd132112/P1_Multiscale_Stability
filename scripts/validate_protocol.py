@@ -1,4 +1,4 @@
-"""Validate the revised Paper 1 preregistration protocol (revision v1.1.0).
+"""Validate the Paper 1 preregistration protocol (v1.3.0, PREREG-05 Acceptance Patch).
 
 Checks
 ------
@@ -40,7 +40,7 @@ from src.protocol import (  # noqa: E402
     compute_protocol_hash, get, hash_record_path, load_yaml, missing_fields,
 )
 
-OUT = RESULTS / "preregistration" / "protocol_validation_v1_3.json"
+OUT = RESULTS / "preregistration" / "protocol_validation_v1_3_patch.json"
 RESULTS_DIR = RESULTS / "preregistration"
 FINGERPRINTS = RESULTS_DIR / "data_fingerprints.json"
 BASELINE = RESULTS_DIR / "revision_baseline.json"
@@ -409,6 +409,38 @@ def run_checks(doc: dict) -> list:
     except Exception:  # pragma: no cover
         checks.append(check("N1: code contract matches YAML", False, "import failed"))
 
+    # ---- PREREG-05 Acceptance Patch checks
+    checks.append(check("v1.3 patch: H1 p-value denominator fixed at 5001",
+                        int(get(doc, "data.window_definition.rq1_circular_shift.p_value_denominator", 0)) == 5001,
+                        get(doc, "data.window_definition.rq1_circular_shift.p_value_denominator")))
+    checks.append(check("v1.3 patch: all 5000 permutations required",
+                        get(doc, "data.window_definition.rq1_circular_shift.all_permutations_required") is True, ""))
+    checks.append(check("v1.3 patch: failure rule -> NOT_IDENTIFIABLE",
+                        "NOT_IDENTIFIABLE" in str(get(doc, "data.window_definition.rq1_circular_shift.failure_rule", "")), ""))
+    st = get(doc, "evaluation.fpr_non_inferiority.statistical_test", {}) or {}
+    checks.append(check("v1.3 patch: FPR required metrics are all four",
+                        set(st.get("required_metrics") or []) == {"abs", "rel", "burden", "block_max"},
+                        st.get("required_metrics")))
+    checks.append(check("v1.3 patch: empty/incomplete margin -> INVALID_CONFIGURATION",
+                        "INVALID_CONFIGURATION" in str(st.get("margin_validation", "")), ""))
+    checks.append(check("v1.3 patch: abs/burden unit consistency rule",
+                        "10000 * margin_abs" in str(st.get("unit_consistency_rule", "")), ""))
+    sau = get(doc, "research.seed_and_statistical_unit.seed_aggregation", {}) or {}
+    checks.append(check("v1.3 patch: D/E required seeds 42-46",
+                        sau.get("required_seeds") == [42, 43, 44, 45, 46], sau.get("required_seeds")))
+    try:
+        from src.evaluation.noninferiority import REQUIRED_FPR_METRICS
+        from src.evaluation.statistics import REQUIRED_SEEDS
+        from src.relationships.stability import evaluate_stability
+        import inspect as _inspect
+        patch_ok = (set(REQUIRED_FPR_METRICS) == {"abs", "rel", "burden", "block_max"}
+                    and tuple(REQUIRED_SEEDS) == (42, 43, 44, 45, 46)
+                    and "n_permutations" not in _inspect.signature(evaluate_stability).parameters
+                    and "seed" not in _inspect.signature(evaluate_stability).parameters)
+    except Exception:  # pragma: no cover
+        patch_ok = False
+    checks.append(check("v1.3 patch: code constants and formal-entry lock match YAML", patch_ok, ""))
+
     # ---- split & loader
     split = get(doc, "data.split_definition", {}) or {}
     checks.append(check("split is FB_v1.1_90_10", split.get("name") == "FB_v1.1_90_10",
@@ -458,7 +490,10 @@ def record_hash(doc: dict, path: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--protocol", default=str(DEFAULT_PROTOCOL_PATH))
-    ap.add_argument("--seal", action="store_true")
+    ap.add_argument("--seal", action="store_true",
+                    help="FINAL seal only (forbidden in the acceptance patch phase)")
+    ap.add_argument("--record-hash", action="store_true",
+                    help="record the revision hash only; seal_status remains deferred")
     args = ap.parse_args()
     ensure_dir(OUT.parent)
     path = Path(args.protocol)
@@ -467,8 +502,9 @@ def main() -> int:
     computed = compute_protocol_hash(doc)
     record = hash_record_path(doc, path)
     recording = None
-    if args.seal:
+    if args.seal or args.record_hash:
         recording = record_hash(doc, path)
+        recording["mode"] = "final_seal" if args.seal else "revision_hash_only"
         checks.append(check("hash recorded and stable after writing the YAML",
                             recording["hash_stable_after_write"], recording))
     declared = recording["protocol_hash"] if recording else get(doc, "protocol.protocol_hash")

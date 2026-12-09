@@ -22,6 +22,7 @@ from src.relationships.stability import (
     PROTOCOL_H1_SEED,
     circular_shift_null,
     evaluate_stability,
+    evaluate_stability_testonly,
     h1_block_len,
     h1_partition,
     h1_shift_range,
@@ -57,8 +58,12 @@ def test_frozen_constants_and_defaults():
     assert sig.parameters["n_permutations"].default == 5000
     assert sig.parameters["seed"].default == 2027
     sig_eval = inspect.signature(evaluate_stability)
-    assert sig_eval.parameters["n_permutations"].default == 5000
-    assert sig_eval.parameters["seed"].default == 2027
+    # PREREG-05: the formal H1 entry accepts no permutation/seed override
+    assert "n_permutations" not in sig_eval.parameters
+    assert "seed" not in sig_eval.parameters
+    sig_test = inspect.signature(evaluate_stability_testonly)
+    assert sig_test.parameters["n_permutations"].default is inspect.Parameter.empty
+    assert sig_test.parameters["seed"].default == 2027
 
 
 def test_yaml_values_match_code_constants():
@@ -147,7 +152,7 @@ def test_full_protocol_metadata_reported():
 
 def test_evaluate_stability_rejects_unidentifiable_data():
     X = _data(n=200, p=3)  # mean block length 20 < 500
-    out = evaluate_stability(X, PearsonCorrelation(), n_permutations=10)
+    out = evaluate_stability_testonly(X, PearsonCorrelation(), n_permutations=10)
     assert out["identifiable"] is False
     assert out["reasons"]
 
@@ -158,3 +163,110 @@ def test_stability_report_records_identifiability_and_h1_partition():
     assert rep["identifiability"]["identifiable"] is True
     assert len(rep["slices"]) == 10
     assert rep["slices"][0][0] == 0 and rep["slices"][-1][1] == 6000
+
+
+# ------------------------------------------------------------------ PREREG-05 strict p-value
+def _fake_null(requested, effective, failed, n_vars=3, p=0.5):
+    vals = [0.0] * int(effective)
+    return {
+        "n_permutations_requested": int(requested),
+        "n_permutations_effective": int(effective),
+        "n_permutations_failed": int(failed),
+        "seed": 2027,
+        "block_len": 600,
+        "shift_min": 600,
+        "shift_max": 5400,
+        "shift_distribution": "uniform_integer_inclusive",
+        "mean": 0.0,
+        "q95": 0.0,
+        "observed_quantile": None,
+        "values": vals,
+        "shifts_first_rep": [600] * n_vars,
+    }
+
+
+def test_all_5000_valid_uses_fixed_denominator_5001(monkeypatch):
+    import src.relationships.stability as stab
+
+    X = _data(n=6000, p=3)
+    monkeypatch.setattr(stab, "circular_shift_null",
+                        lambda *a, **k: _fake_null(5000, 5000, 0))
+    out = stab.evaluate_stability(X, PearsonCorrelation())
+    assert out["status"] == "OK"
+    assert out["identifiable"] is True
+    assert out["p_value_denominator"] == 5001
+    assert out["empirical_p"] is not None
+    assert out["empirical_p"] == pytest.approx((1 + 0) / 5001)
+    assert out["cliffs_delta_descriptive"] is not None
+
+
+def test_4999_valid_1_failed_is_not_identifiable(monkeypatch):
+    import src.relationships.stability as stab
+
+    X = _data(n=6000, p=3)
+    monkeypatch.setattr(stab, "circular_shift_null",
+                        lambda *a, **k: _fake_null(5000, 4999, 1))
+    out = stab.evaluate_stability(X, PearsonCorrelation())
+    assert out["status"] == "NOT_IDENTIFIABLE"
+    assert out["identifiable"] is False
+    assert out["empirical_p"] is None
+    assert out["cliffs_delta_descriptive"] is None
+    assert out["n_permutations_requested"] == 5000
+    assert out["n_permutations_effective"] == 4999
+    assert out["n_permutations_failed"] == 1
+
+
+def test_zero_valid_permutations_is_not_identifiable(monkeypatch):
+    import src.relationships.stability as stab
+
+    X = _data(n=6000, p=3)
+    monkeypatch.setattr(stab, "circular_shift_null",
+                        lambda *a, **k: _fake_null(5000, 0, 5000))
+    out = stab.evaluate_stability(X, PearsonCorrelation())
+    assert out["status"] == "NOT_IDENTIFIABLE"
+    assert out["empirical_p"] is None
+
+
+def test_failed_permutation_never_returns_formal_effect_size(monkeypatch):
+    import src.relationships.stability as stab
+
+    X = _data(n=6000, p=3)
+    monkeypatch.setattr(stab, "circular_shift_null",
+                        lambda *a, **k: _fake_null(5000, 4999, 1))
+    out = stab.evaluate_stability(X, PearsonCorrelation())
+    assert out["cliffs_delta_descriptive"] is None
+    assert "cliffs_delta" not in {k for k in out if k == "cliffs_delta"}
+    assert out["empirical_p"] is None
+
+
+def test_formal_entry_rejects_override_and_reads_protocol(monkeypatch):
+    import src.relationships.stability as stab
+
+    X = _data(n=6000, p=3)
+    seen = {}
+
+    def fake(X_fit, estimator, **kwargs):
+        seen.update(kwargs)
+        return _fake_null(5000, 5000, 0)
+
+    monkeypatch.setattr(stab, "circular_shift_null", fake)
+    out = stab.evaluate_stability(X, PearsonCorrelation())
+    assert seen["n_permutations"] == 5000
+    assert seen["seed"] == 2027
+    assert out["p_value_denominator"] == 5001
+
+
+def test_formal_entry_has_no_permutation_override_parameters():
+    sig = inspect.signature(evaluate_stability)
+    assert "n_permutations" not in sig.parameters
+    assert "seed" not in sig.parameters
+    sig_t = inspect.signature(evaluate_stability_testonly)
+    assert "n_permutations" in sig_t.parameters
+
+
+def test_testonly_path_uses_effective_denominator_not_formal():
+    X = _data(n=6000, p=3)
+    out = evaluate_stability_testonly(X, PearsonCorrelation(), n_permutations=5, seed=2027)
+    assert out["status"] == "OK"
+    assert out["p_value_denominator"] == 6  # only meaningful inside unit tests
+    assert out["empirical_p"] is not None

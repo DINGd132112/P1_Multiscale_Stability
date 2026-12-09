@@ -1,7 +1,7 @@
 # =============================================================================
-# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH） — REVISION v1.2.0
+# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH） — v1.3.0 (PREREG-05 Acceptance Patch)
 # 文件：configs/protocol/paper1_prereg_v1.yaml
-# 状态：REVISION_PENDING_CHATGPT_REVIEW（PREREG-03 定向修订；未授权正式实验）
+# 状态：REVISION_PENDING_CHATGPT_REVIEW（PREREG-05 Acceptance Patch；未封印；未授权实验）
 #
 # v1.2.0 修订（P1-NRS-PREREG-03）：
 #   R1 H1 块划分数学定义修正（余数由 floor 边界公式分配，不再声称归末块）
@@ -19,12 +19,14 @@
 
 protocol:
   protocol_version: "p1-nrs-prereg-v1.3.0"
-  protocol_hash: "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d"
+  protocol_hash: "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6"
   status: "REVISION_PENDING_CHATGPT_REVIEW"
   seal_status: "DEFERRED_PENDING_REVIEW"
   supersedes: "p1-nrs-prereg-v1.2.0"
-  revision_of_hash: "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
+  revision_of_hash: "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d"
+  acceptance_patch: "PREREG-05"
   created_utc: "2026-12-09T16:40:00Z"
+  patched_utc: "2026-12-09T17:40:00Z"
   parent_protocols:
     full_baseline: "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference"
     p1_data_protocol: "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
@@ -99,6 +101,12 @@ data:
       n_permutations: 5000
       random_seed: 2027
       reject_rule: "n_fit <= 2*block_len -> NOT_IDENTIFIABLE; no alternative shift range is allowed"
+      all_permutations_required: true
+      failure_rule: "if any of the 5000 permutations is invalid, H1 = NOT_IDENTIFIABLE and no formal p-value is computed"
+      p_value_denominator: 5001
+      p_value_rule_full: "(1 + #{null >= observed}) / 5001; denominator is the fixed preregistered count, never the effective count"
+      formal_entry: "src/relationships/stability.py::evaluate_stability (5000/2027 read from this YAML; no override)"
+      test_only_entry: "evaluate_stability_testonly (unit tests only; never a formal result)"
       null_statistic: "mean pairwise block-to-block S_H1 under the shifted data"
       p_value_rule: "(1 + #{null >= observed}) / (1 + n_permutations)"
       run_record_fields: [n_permutations_requested, n_permutations_effective,
@@ -173,6 +181,12 @@ evaluation:
       alpha_one_sided: 0.05
       metric_keys: {abs: absolute_delta, rel: relative_ratio, burden: burden_per_10k, block_max: block_max}
       margin_keys: [abs, rel, burden, block_max]
+      required_metrics: [abs, rel, burden, block_max]
+      required_metrics_rule: "all four metrics must be configured and pass; missing/extra/empty margin -> INVALID_CONFIGURATION"
+      margin_validation: "None -> BLOCKED_PENDING_OWNER_DECISION; empty/incomplete/unknown/non-finite/negative -> INVALID_CONFIGURATION"
+      unit_consistency_rule: "margin_burden == 10000 * margin_abs (same statistic in different units); otherwise INVALID_CONFIGURATION"
+      all_metrics_required: true
+      formal_entry: "src/evaluation/noninferiority.py::evaluate_non_inferiority_from_protocol"
       confidence_bound: "one-sided 95% upper confidence bound of the metric difference"
       decision_rule: "non-inferior iff U_{0.95}(metric) <= frozen margin for EVERY configured metric"
       block_max_rule: "max-block FPR difference is recomputed inside every bootstrap replicate"
@@ -308,6 +322,8 @@ research:
     seed_aggregation:
       deterministic: "single run at seed 42; no replication and no pseudo-replication"
       stochastic: "per-seed AP difference computed first, then the five differences are averaged"
+      required_seeds: [42, 43, 44, 45, 46]
+      incomplete_seed_set_status: "INCOMPLETE_SEED_SET (formal D/E results cannot be generated)"
       d_e_ap_aggregation_order: "per_seed_delta_then_mean"
       d_e_bootstrap_order: "one paired block index set applied to labels, reference scores and ALL five seed score series; per-seed AP deltas recomputed per replicate, then averaged"
       forbidden: "averaging raw D/E scores first and computing a single AP"

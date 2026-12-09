@@ -1,4 +1,4 @@
-"""Protocol source of truth for Paper 1 (revision v1.1.0, P1-NRS-PREREG-02).
+"""Protocol source of truth for Paper 1 (v1.3.0, PREREG-05 Acceptance Patch).
 
 The protocol is defined in `configs/protocol/paper1_prereg_v1.yaml` and is the **only** protocol
 definition that code in this phase is allowed to read.  This module:
@@ -62,6 +62,8 @@ REQUIRED_FIELDS: List[str] = [
     "data.window_definition.rq1_circular_shift.shift_sampling",
     "data.window_definition.rq1_circular_shift.reject_rule",
     "data.window_definition.rq1_circular_shift.run_record_fields",
+    "data.window_definition.rq1_circular_shift.p_value_denominator",
+    "data.window_definition.rq1_circular_shift.all_permutations_required",
     "evaluation.primary_protocol",
     "evaluation.calibration_protocol",
     "evaluation.primary_fpr",
@@ -80,6 +82,8 @@ REQUIRED_FIELDS: List[str] = [
     "evaluation.fpr_non_inferiority.candidate_schemes",
     "evaluation.fpr_non_inferiority.statistical_test",
     "evaluation.fpr_non_inferiority.statistical_test.alpha_one_sided",
+    "evaluation.fpr_non_inferiority.statistical_test.required_metrics",
+    "evaluation.fpr_non_inferiority.statistical_test.unit_consistency_rule",
     "evaluation.identifiability.rule",
     "research.anomaly_layers.marginal.definition",
     "research.anomaly_layers.conditional_response.definition",
@@ -94,6 +98,7 @@ REQUIRED_FIELDS: List[str] = [
     "research.seed_and_statistical_unit.stochastic_groups",
     "research.seed_and_statistical_unit.seed_role",
     "research.seed_and_statistical_unit.seed_aggregation.d_e_ap_aggregation_order",
+    "research.seed_and_statistical_unit.seed_aggregation.required_seeds",
     "research.seed_and_statistical_unit.effect_size_policy",
     "research.statistics.bootstrap_reps",
     "research.statistics.bootstrap_type",

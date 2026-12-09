@@ -18,7 +18,7 @@ from src.relationships import (
     SpearmanCorrelation,
     block_slices,
     circular_shift_null,
-    evaluate_stability,
+    evaluate_stability_testonly,
     h1_identifiability,
     h1_partition,
     jaccard_topk,
@@ -206,8 +206,8 @@ def test_stability_stationary_above_null():
         X[t, 0] = 0.7 * X[t - 1, 0] + rng.normal(scale=0.3)
         X[t, 1] = 0.6 * X[t, 0] + rng.normal(scale=0.3)
         X[t, 2] = -0.4 * X[t, 1] + rng.normal(scale=0.3)
-    out = evaluate_stability(X, PearsonCorrelation(), n_permutations=40,
-                             min_len=100, max_len=400, seed=7)
+    out = evaluate_stability_testonly(X, PearsonCorrelation(), n_permutations=40,
+                                     min_len=100, max_len=400, seed=7)
     assert out["identifiable"] is True
     assert np.isfinite(out["observed"]["mean_spearman"])
     assert out["observed"]["mean_spearman"] > out["null"]["mean"]

@@ -271,6 +271,60 @@ def paired_block_bootstrap_seed_aggregated_delta(labels: np.ndarray, scores_refe
     }
 
 
+# ------------------------------------------------------------------ D/E exact seed set (v1.3)
+REQUIRED_SEEDS = (42, 43, 44, 45, 46)
+
+
+class IncompleteSeedSetError(ValueError):
+    """Raised when the D/E control does not contain exactly the five preregistered seeds."""
+
+
+def validate_seed_set(seeds) -> list:
+    """Validate an exact {42,43,44,45,46} seed set (no missing, duplicate or extra seed)."""
+    values = list(seeds)
+    try:
+        ints = [int(s) for s in values]
+    except (TypeError, ValueError) as exc:
+        raise IncompleteSeedSetError(f"seeds must be integers: {values!r}") from exc
+    if len(ints) != len(set(ints)):
+        raise IncompleteSeedSetError(f"duplicate seeds: {ints!r}")
+    if set(ints) != set(REQUIRED_SEEDS):
+        missing = sorted(set(REQUIRED_SEEDS) - set(ints))
+        extra = sorted(set(ints) - set(REQUIRED_SEEDS))
+        raise IncompleteSeedSetError(
+            f"INCOMPLETE_SEED_SET: required {list(REQUIRED_SEEDS)}, missing={missing}, "
+            f"extra={extra}")
+    return list(REQUIRED_SEEDS)
+
+
+def aggregate_seed_ap_deltas_by_seed(ap_reference: float,
+                                     ap_by_seed: Dict[int, float]) -> Dict[str, object]:
+    """FORMAL D/E aggregation: exact five-seed mapping, per-seed delta then mean."""
+    if not isinstance(ap_by_seed, dict):
+        raise IncompleteSeedSetError("ap_by_seed must be a mapping seed -> AP")
+    order = validate_seed_set(list(ap_by_seed.keys()))
+    out = aggregate_seed_ap_deltas(ap_reference, [ap_by_seed[s] for s in order])
+    out["seeds"] = order
+    out["seed_set_validated"] = True
+    return out
+
+
+def paired_block_bootstrap_seed_aggregated_delta_by_seed(
+        labels: np.ndarray, scores_reference: np.ndarray,
+        scores_by_seed: Dict[int, np.ndarray], block_len: int, n_reps: int = 5000,
+        seed: int = 2026, metric_fn=auprc_ap) -> Dict[str, object]:
+    """FORMAL D/E bootstrap: exact five-seed mapping; same paired block indices for all."""
+    if not isinstance(scores_by_seed, dict):
+        raise IncompleteSeedSetError("scores_by_seed must be a mapping seed -> score array")
+    order = validate_seed_set(list(scores_by_seed.keys()))
+    out = paired_block_bootstrap_seed_aggregated_delta(
+        labels, scores_reference, [scores_by_seed[s] for s in order],
+        block_len=block_len, n_reps=n_reps, seed=seed, metric_fn=metric_fn)
+    out["seeds"] = order
+    out["seed_set_validated"] = True
+    return out
+
+
 # ------------------------------------------------------------------ effect size (v1.3)
 def paired_effect_summary(dataset_diffs: Dict[str, float],
                           tie_tolerance: float = 1e-12) -> Dict[str, object]:

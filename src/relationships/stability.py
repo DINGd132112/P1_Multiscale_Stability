@@ -289,39 +289,111 @@ def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator,
     }
 
 
-def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator,
-                       block_len: Optional[int] = None,
-                       n_permutations: int = PROTOCOL_H1_N_PERMUTATIONS,
-                       k_blocks: int = 10, min_len: int = 500, max_len: int = 80000,
-                       k_top: Optional[int] = None, seed: int = PROTOCOL_H1_SEED) -> Dict[str, object]:
-    """Full RQ1 report under the frozen H1 protocol (no legacy defaults)."""
+def _load_protocol_h1_values() -> Tuple[int, int]:
+    """Read the frozen H1 permutation count and seed from the protocol truth source."""
+    from src.protocol import get, load_protocol  # local import avoids a circular dependency
+
+    doc = load_protocol(verify=True)
+    n_perm = int(get(doc, "data.window_definition.rq1_circular_shift.n_permutations"))
+    seed = int(get(doc, "data.window_definition.rq1_circular_shift.random_seed"))
+    return n_perm, seed
+
+
+def _assert_formal_h1_protocol() -> Tuple[int, int]:
+    n_perm, seed = _load_protocol_h1_values()
+    if n_perm != PROTOCOL_H1_N_PERMUTATIONS or seed != PROTOCOL_H1_SEED:
+        raise RuntimeError(
+            f"protocol/YAML mismatch for H1: YAML says n_permutations={n_perm}, seed={seed}; "
+            f"code constants are {PROTOCOL_H1_N_PERMUTATIONS}/{PROTOCOL_H1_SEED}")
+    return n_perm, seed
+
+
+def _evaluate_stability_impl(X_fit: np.ndarray, estimator: RelationshipEstimator,
+                             block_len: Optional[int], n_permutations: int, k_blocks: int,
+                             min_len: int, max_len: int, k_top: Optional[int], seed: int,
+                             strict_denominator: bool) -> Dict[str, object]:
     X = np.asarray(X_fit, dtype=np.float64)
     rep = stability_report(X, estimator, k_blocks, min_len, max_len, k_top=k_top)
+    protocol_meta = {"n_permutations_requested": int(n_permutations), "seed": int(seed),
+                     "strict_denominator": bool(strict_denominator)}
     if not rep["identifiability"]["identifiable"]:
-        return {"identifiable": False, "reasons": rep["identifiability"]["reasons"],
-                "observed": None, "null": None, "empirical_p": None,
-                "protocol": {"n_permutations_requested": int(n_permutations),
-                             "seed": int(seed)}}
+        return {**protocol_meta, "status": "NOT_IDENTIFIABLE", "identifiable": False,
+                "reasons": rep["identifiability"]["reasons"], "observed": None, "null": None,
+                "empirical_p": None, "cliffs_delta_descriptive": None}
     null = circular_shift_null(X, estimator, block_len=block_len,
                                n_permutations=n_permutations, seed=seed, k_blocks=k_blocks,
                                k_top=k_top)
+    protocol_meta.update({
+        "n_permutations_effective": null["n_permutations_effective"],
+        "n_permutations_failed": null["n_permutations_failed"],
+        "block_len": null["block_len"], "shift_min": null["shift_min"],
+        "shift_max": null["shift_max"],
+    })
+    n_failed = int(null["n_permutations_failed"])
+    n_requested = int(null["n_permutations_requested"])
+    n_effective = int(null["n_permutations_effective"])
+
+    if strict_denominator:
+        # P0-1 (PREREG-05): the frozen H1 test requires all requested permutations to be valid.
+        # Any failed permutation makes the dataset NOT_IDENTIFIABLE; the p-value denominator is the
+        # fixed preregistered count (5000 + 1 = 5001), never the effective count.
+        required = PROTOCOL_H1_N_PERMUTATIONS
+        if n_requested != required or n_effective != required or n_failed != 0:
+            return {**protocol_meta, "status": "NOT_IDENTIFIABLE", "identifiable": False,
+                    "reasons": [f"permutation failures: requested={n_requested}, "
+                                f"effective={n_effective}, failed={n_failed}; the frozen H1 "
+                                f"protocol requires {required} valid permutations"],
+                    "observed": rep["observed"], "null": {k: v for k, v in null.items()
+                                                          if k != "values"},
+                    "empirical_p": None, "cliffs_delta_descriptive": None}
+        denominator = required + 1
+    else:
+        denominator = n_effective + 1
+
     obs = float(rep["observed"]["mean_spearman"])
     vals = np.asarray(null["values"], dtype=np.float64)
-    p_value = float((1 + np.sum(vals >= obs)) / (1 + vals.size)) if vals.size else float("nan")
+    p_value = float((1 + np.sum(vals >= obs)) / denominator) if vals.size else None
     greater = float(np.mean(vals < obs)) if vals.size else float("nan")
     less = float(np.mean(vals > obs)) if vals.size else float("nan")
     cliff = greater - less
     return {
+        **protocol_meta,
+        "status": "OK",
         "identifiable": True,
         "observed": rep["observed"],
         "null": {k: v for k, v in null.items() if k != "values"},
         "empirical_p": p_value,
-        "cliffs_delta_descriptive": cliff,
+        "p_value_denominator": int(denominator),
+        "cliffs_delta_descriptive": cliff if strict_denominator else None,
         "cliffs_delta_note": ("descriptive only: computed from the permutation null distribution, "
                               "not from independent replicates"),
-        "protocol": {"n_permutations_requested": null["n_permutations_requested"],
-                     "n_permutations_effective": null["n_permutations_effective"],
-                     "seed": null["seed"], "block_len": null["block_len"],
-                     "shift_min": null["shift_min"], "shift_max": null["shift_max"]},
         "slices": rep["slices"],
     }
+
+
+def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator,
+                       block_len: Optional[int] = None, k_blocks: int = 10,
+                       min_len: int = 500, max_len: int = 80000,
+                       k_top: Optional[int] = None) -> Dict[str, object]:
+    """FORMAL H1 entry: reads 5000/2027 from the validated protocol; no override is accepted.
+
+    Any permutation failure makes the result NOT_IDENTIFIABLE; the p-value denominator is fixed at
+    5001.  Unit tests requiring fewer permutations must use
+    :func:`evaluate_stability_testonly`, which can never be reached from this formal entry.
+    """
+    n_perm, seed = _assert_formal_h1_protocol()
+    return _evaluate_stability_impl(X_fit, estimator, block_len, n_perm, k_blocks,
+                                    min_len, max_len, k_top, seed, strict_denominator=True)
+
+
+def evaluate_stability_testonly(X_fit: np.ndarray, estimator: RelationshipEstimator,
+                                n_permutations: int, seed: int = PROTOCOL_H1_SEED,
+                                block_len: Optional[int] = None, k_blocks: int = 10,
+                                min_len: int = 500, max_len: int = 80000,
+                                k_top: Optional[int] = None) -> Dict[str, object]:
+    """TEST-ONLY path with a custom permutation count; never a formal result."""
+    if n_permutations < 1:
+        raise ValueError("n_permutations must be >= 1")
+    return _evaluate_stability_impl(X_fit, estimator, block_len, int(n_permutations), k_blocks,
+                                    min_len, max_len, k_top, int(seed),
+                                    strict_denominator=False)

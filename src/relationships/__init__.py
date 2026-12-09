@@ -11,6 +11,7 @@ from .stability import (
     block_slices,
     circular_shift_null,
     evaluate_stability,
+    evaluate_stability_testonly,
     h1_block_edges,
     h1_identifiability,
     h1_partition,
@@ -38,4 +39,5 @@ __all__ = [
     "circular_shift_null",
     "stability_report",
     "evaluate_stability",
+    "evaluate_stability_testonly",
 ]

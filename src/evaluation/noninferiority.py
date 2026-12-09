@@ -35,7 +35,12 @@ DEFAULT_N_BLOCKS = 10
 DEFAULT_SEED = 2026
 MIN_VALID_REPS = 200
 METRIC_KEYS = ("abs", "rel", "burden", "block_max")
-STATUSES = ("PASS", "FAIL", "BLOCKED_PENDING_OWNER_DECISION", "NOT_IDENTIFIABLE")
+REQUIRED_FPR_METRICS = frozenset(METRIC_KEYS)
+STATUSES = ("PASS", "FAIL", "BLOCKED_PENDING_OWNER_DECISION", "NOT_IDENTIFIABLE",
+            "INVALID_CONFIGURATION")
+#: exact algebraic relation between the absolute-FPR and burden margins (same statistic)
+BURDEN_FACTOR = 10_000.0
+MARGIN_UNIT_RTOL = 1e-9
 
 
 # ------------------------------------------------------------------ point helpers
@@ -198,55 +203,123 @@ def _block_max_delta(alarm_m: np.ndarray, alarm_r: np.ndarray, normal: np.ndarra
 
 
 # ------------------------------------------------------------------ decision
+def _validate_margin(margin) -> Optional[Dict[str, float]]:
+    """Strict margin validation (PREREG-05 P0-2).
+
+    Returns a normalised dict, or ``None`` when the margin is genuinely absent (owner decision).
+    Raises ``ValueError`` for any invalid configuration; the caller maps that to
+    ``INVALID_CONFIGURATION`` and never to PASS.
+    """
+    if margin is None:
+        return None
+    if not isinstance(margin, dict):
+        raise ValueError("margin must be a mapping of metric -> float")
+    if len(margin) == 0:
+        raise ValueError("margin is empty; all four required metrics must be configured")
+    unknown = set(margin) - REQUIRED_FPR_METRICS
+    if unknown:
+        raise ValueError(f"unknown non-inferiority metric keys: {sorted(unknown)}")
+    missing = REQUIRED_FPR_METRICS - set(margin)
+    if missing:
+        raise ValueError(f"missing required non-inferiority metrics: {sorted(missing)}")
+    out: Dict[str, float] = {}
+    for key, value in margin.items():
+        try:
+            v = float(value)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"margin[{key!r}] is not a number: {value!r}") from exc
+        if not np.isfinite(v):
+            raise ValueError(f"margin[{key!r}] is NaN or Inf")
+        if v < 0:
+            raise ValueError(f"margin[{key!r}] must be non-negative")
+        out[key] = v
+    # absolute FPR and burden per 10k are the same statistic in different units
+    expected_burden = BURDEN_FACTOR * out["abs"]
+    if not np.isclose(out["burden"], expected_burden, rtol=MARGIN_UNIT_RTOL, atol=1e-9):
+        raise ValueError(
+            f"inconsistent margins: burden={out['burden']!r} must equal 10000*abs="
+            f"{expected_burden!r} (absolute FPR and burden per 10k are the same statistic)")
+    return out
+
+
 def evaluate_non_inferiority(labels: np.ndarray, alarm_method: np.ndarray,
-                             alarm_reference: np.ndarray, margin: Optional[Dict[str, float]] = None,
+                             alarm_reference: np.ndarray, margin=None,
                              n_blocks: int = DEFAULT_N_BLOCKS, n_reps: int = DEFAULT_N_REPS,
                              seed: int = DEFAULT_SEED, alpha: float = DEFAULT_ALPHA,
                              identifiability_ok: bool = True) -> Dict[str, object]:
     """Preregistered non-inferiority decision using one-sided upper bounds.
 
-    Status precedence: ``margin=None`` -> BLOCKED; not identifiable -> NOT_IDENTIFIABLE;
-    insufficient valid replicates -> NOT_IDENTIFIABLE; any configured metric U > margin -> FAIL;
-    otherwise PASS.  Only configured metrics are tested; the caller may not switch to an easier
-    metric after seeing results.
+    Status precedence (PREREG-05 P0-2):
+    ``margin=None`` -> BLOCKED_PENDING_OWNER_DECISION;
+    invalid/empty/incomplete/unknown/non-finite/inconsistent margin -> INVALID_CONFIGURATION;
+    not identifiable or insufficient valid replicates -> NOT_IDENTIFIABLE;
+    any required metric U95 > its margin -> FAIL;
+    all four required metrics U95 <= margin -> PASS.
     """
     if margin is None:
         return {"status": "BLOCKED_PENDING_OWNER_DECISION", "non_inferior": None,
-                "reason": "non-inferiority margin not frozen by the project owner",
-                "margin": None}
-    unknown = set(margin) - set(METRIC_KEYS)
-    if unknown:
-        raise ValueError(f"unknown non-inferiority metric keys: {sorted(unknown)}")
+                "reason": "non-inferiority margin not frozen by the project owner", "margin": None}
+    try:
+        validated = _validate_margin(margin)
+    except ValueError as exc:
+        return {"status": "INVALID_CONFIGURATION", "non_inferior": None,
+                "reason": str(exc), "margin": margin}
     if not identifiability_ok:
         return {"status": "NOT_IDENTIFIABLE", "non_inferior": None,
-                "reason": "low-FPR operating point not identifiable",
-                "margin": margin}
+                "reason": "low-FPR operating point not identifiable", "margin": validated}
     boot = paired_block_bootstrap_fpr(labels, alarm_method, alarm_reference,
                                       n_blocks=n_blocks, n_reps=n_reps, seed=seed, alpha=alpha)
     if not boot.get("estimable", False):
         return {"status": "NOT_IDENTIFIABLE", "non_inferior": None,
                 "reason": boot.get("reason", "bootstrap not estimable"),
-                "margin": margin, "bootstrap": boot}
+                "margin": validated, "bootstrap": boot}
     checks = {}
-    for key, bound in margin.items():
+    for key in sorted(REQUIRED_FPR_METRICS):
         upper = float(boot["upper"][key])
-        checks[key] = {"upper": upper, "margin": float(bound),
-                       "pass": bool(upper <= float(bound))}
-    non_inferior = all(c["pass"] for c in checks.values())
+        bound = float(validated[key])
+        checks[key] = {"upper": upper, "margin": bound, "pass": bool(upper <= bound)}
+    non_inferior = all(c["pass"] for c in checks.values())  # all four required present
     return {
         "status": "PASS" if non_inferior else "FAIL",
         "non_inferior": bool(non_inferior),
-        "margin": margin,
+        "margin": validated,
         "checks": checks,
+        "n_checked_metrics": len(checks),
         "bootstrap": boot,
-        "decision_basis": "one-sided 95% upper bound <= frozen margin for every configured metric",
+        "decision_basis": ("one-sided 95% upper bound <= frozen margin for ALL four required "
+                           "metrics (abs, rel, burden, block_max)"),
+        "unit_relation": "margin_burden == 10000 * margin_abs (same statistic)",
     }
+
+
+def evaluate_non_inferiority_from_protocol(labels: np.ndarray, alarm_method: np.ndarray,
+                                           alarm_reference: np.ndarray) -> Dict[str, object]:
+    """FORMAL FPR entry: reads bootstrap/alpha/metrics/margin from the validated protocol."""
+    from src.protocol import get, load_protocol  # local import avoids circular dependency
+
+    doc = load_protocol(verify=True)
+    stats = get(doc, "evaluation.fpr_non_inferiority.statistical_test", {}) or {}
+    n_reps = int(stats.get("n_bootstrap_reps", 0))
+    n_blocks = int(stats.get("block_count", 0))
+    alpha = float(stats.get("alpha_one_sided", -1))
+    yaml_metrics = set((stats.get("metric_keys") or {}).keys())
+    if (n_reps != DEFAULT_N_REPS or n_blocks != DEFAULT_N_BLOCKS or alpha != DEFAULT_ALPHA
+            or yaml_metrics != set(REQUIRED_FPR_METRICS)):
+        raise RuntimeError(
+            f"protocol/code mismatch for FPR: YAML reps={n_reps}, blocks={n_blocks}, "
+            f"alpha={alpha}, metrics={sorted(yaml_metrics)}")
+    margin = get(doc, "evaluation.fpr_non_inferiority.margin")
+    margin = dict(margin) if isinstance(margin, dict) else margin
+    return evaluate_non_inferiority(labels, alarm_method, alarm_reference, margin=margin,
+                                    n_blocks=n_blocks, n_reps=n_reps, alpha=alpha,
+                                    seed=DEFAULT_SEED)
 
 
 def classify_decision(ap_supported: bool, non_inferior: Optional[bool],
                       status: Optional[str] = None) -> Dict[str, str]:
     """AP + FPR joint decision matrix (A-E), including blocked/unidentifiable states."""
-    if status in ("BLOCKED_PENDING_OWNER_DECISION", "NOT_IDENTIFIABLE") or non_inferior is None:
+    if status in ("BLOCKED_PENDING_OWNER_DECISION", "NOT_IDENTIFIABLE",
+                  "INVALID_CONFIGURATION") or non_inferior is None:
         return {"code": "E", "statement": ("FPR non-inferiority not adjudicable; overall decision "
                                            "must not be reported as PASS")}
     if not ap_supported and non_inferior is True:

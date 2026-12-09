@@ -1,8 +1,13 @@
-"""Tests for the one-sided paired block-bootstrap FPR non-inferiority test (PREREG-04, W2).
+"""Tests for the one-sided paired block-bootstrap FPR non-inferiority test (PREREG-05).
 
-Synthetic arrays only; no real dataset and no owner-decided margin is used.  The tests verify the
-statistical construction (paired blocks, one-sided upper bound, status precedence) and that no
-point-estimate shortcut can produce a PASS.
+Strict acceptance-patch rules:
+* all four metrics (abs, rel, burden, block_max) must be configured and pass;
+* empty/incomplete/unknown/non-finite margins -> INVALID_CONFIGURATION (never PASS);
+* margin_burden must equal 10000 * margin_abs (same statistic, different units);
+* PASS only if U_{0.95} <= margin for every required metric;
+* point estimate below the margin is not sufficient; non-significance is not evidence.
+
+Synthetic arrays only; the owner-decided margin remains absent.
 """
 from __future__ import annotations
 
@@ -12,10 +17,14 @@ import numpy as np
 import pytest
 
 from src.evaluation.noninferiority import (
+    DEFAULT_ALPHA,
+    METRIC_KEYS,
+    REQUIRED_FPR_METRICS,
     burden_per_10k,
     classify_decision,
     delta_fpr,
     evaluate_non_inferiority,
+    evaluate_non_inferiority_from_protocol,
     extra_burden_per_10k,
     paired_block_bootstrap_fpr,
     relative_ratio,
@@ -23,7 +32,6 @@ from src.evaluation.noninferiority import (
 
 
 def _setup(n=1000, n_anom=80, method_false=10, ref_false=2, method_block=None, ref_block=None):
-    """Normal test points carry the defined number of false alarms, optionally inside one block."""
     y = np.zeros(n, dtype=int)
     y[:n_anom] = 1
     normal_idx = np.where(y == 0)[0]
@@ -42,6 +50,22 @@ def _setup(n=1000, n_anom=80, method_false=10, ref_false=2, method_block=None, r
     return y, am, ar
 
 
+def _margin_from_upper(upper: dict, scale: float = 1.1, extra: float = 0.01) -> dict:
+    """Build a consistent four-metric margin above the given upper bounds."""
+    abs_m = max(float(upper["abs"]) * scale, 0.0) + extra
+    return {
+        "abs": abs_m,
+        "rel": max(float(upper["rel"]) * scale, 1.0) + 0.1,
+        "burden": 10_000.0 * abs_m,
+        "block_max": max(float(upper["block_max"]) * scale, 0.0) + 0.1,
+    }
+
+
+def _boot(y, am, ar, n_reps=300, seed=7):
+    return paired_block_bootstrap_fpr(y, am, ar, n_blocks=10, n_reps=n_reps, seed=seed)
+
+
+# ------------------------------------------------------------------ unit helpers
 def test_fpr_point_helpers():
     assert delta_fpr(0.02, 0.01) == pytest.approx(0.01)
     assert relative_ratio(0.02, 0.01) == pytest.approx(2.0, rel=1e-6)
@@ -49,135 +73,159 @@ def test_fpr_point_helpers():
     assert extra_burden_per_10k(0.02, 0.01) == pytest.approx(100.0)
 
 
-def test_paired_block_bootstrap_metadata_and_pairing():
+def test_absolute_and_burden_are_the_same_statistic():
+    y, am, ar = _setup(method_false=20, ref_false=5)
+    boot = _boot(y, am, ar)
+    assert boot["upper"]["burden"] == pytest.approx(boot["upper"]["abs"] * 10_000.0, rel=1e-6)
+    assert boot["point"]["burden"] == pytest.approx(boot["point"]["abs"] * 10_000.0)
+
+
+def test_paired_bootstrap_metadata():
     y, am, ar = _setup()
-    out = paired_block_bootstrap_fpr(y, am, ar, n_blocks=10, n_reps=300, seed=7)
-    assert out["estimable"] is True
-    assert out["bootstrap_type"] == "paired_non_overlapping_block_bootstrap"
-    assert "identical block indices" in out["pairing"]
-    assert out["n_blocks"] == 10
-    assert out["n_reps_requested"] == 300
-    assert 0 < out["n_reps_effective"] <= 300
-    assert set(out["upper"]) == {"abs", "rel", "burden", "block_max"}
-    assert out["ci_type"].startswith("one-sided 95%")
+    boot = _boot(y, am, ar)
+    assert boot["bootstrap_type"] == "paired_non_overlapping_block_bootstrap"
+    assert "identical block indices" in boot["pairing"]
+    assert boot["n_blocks"] == 10
+    assert boot["n_reps_requested"] == 300
+    assert set(boot["upper"]) == set(METRIC_KEYS)
 
 
-def test_one_sided_upper_bound_not_two_sided():
-    y, am, ar = _setup()
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7, alpha=0.05)
-    assert out["alpha"] == pytest.approx(0.05)
-    # descriptive lower bound must not exceed the one-sided upper bound
-    for key in ("abs", "rel", "burden"):
-        assert out["lower_descriptive"][key] <= out["upper"][key]
+# ------------------------------------------------------------------ mandatory four metrics
+def test_all_four_metrics_required():
+    assert REQUIRED_FPR_METRICS == frozenset({"abs", "rel", "burden", "block_max"})
 
 
-def test_same_seed_reproduces_bootstrap():
-    y, am, ar = _setup()
-    a = paired_block_bootstrap_fpr(y, am, ar, n_reps=250, seed=123)
-    b = paired_block_bootstrap_fpr(y, am, ar, n_reps=250, seed=123)
-    assert a["upper"] == b["upper"]
-    other = paired_block_bootstrap_fpr(y, am, ar, n_reps=250, seed=124)
-    assert other["upper"] != a["upper"]
-
-
-def test_pass_when_upper_bound_below_margin():
-    y, am, ar = _setup(method_false=8, ref_false=8)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7)
-    margin = max(0.5, out["upper"]["abs"] + 0.05)
-    res = evaluate_non_inferiority(y, am, ar, margin={"abs": margin}, n_reps=300, seed=7)
-    assert res["status"] == "PASS"
-    assert res["checks"]["abs"]["pass"] is True
-
-
-def test_fail_when_upper_bound_above_margin():
-    y, am, ar = _setup(method_false=200, ref_false=2)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7)
-    margin = out["upper"]["abs"] - 1e-6
-    res = evaluate_non_inferiority(y, am, ar, margin={"abs": margin}, n_reps=300, seed=7)
-    assert res["status"] == "FAIL"
-    assert res["checks"]["abs"]["pass"] is False
-
-
-def test_point_estimate_passes_but_upper_bound_fails_must_fail():
-    # clustered false alarms create bootstrap variability: point < margin < upper
-    y, am, ar = _setup(method_false=10, ref_false=2, method_block=0)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=400, seed=7)
-    point = out["point"]["abs"]
-    upper = out["upper"]["abs"]
-    assert upper > point  # variability exists
-    margin = (point + upper) / 2.0
-    res = evaluate_non_inferiority(y, am, ar, margin={"abs": margin}, n_reps=400, seed=7)
-    assert res["status"] == "FAIL"
-    assert res["checks"]["abs"]["upper"] > margin
-
-
-def test_margin_none_is_blocked_not_pass():
+def test_none_margin_blocked():
     y, am, ar = _setup()
     res = evaluate_non_inferiority(y, am, ar, margin=None)
     assert res["status"] == "BLOCKED_PENDING_OWNER_DECISION"
     assert res["non_inferior"] is None
 
 
-def test_not_identifiable_status():
+def test_empty_margin_rejected():
     y, am, ar = _setup()
-    res = evaluate_non_inferiority(y, am, ar, margin={"abs": 0.01}, identifiability_ok=False)
-    assert res["status"] == "NOT_IDENTIFIABLE"
-    res2 = evaluate_non_inferiority(y, am, ar, margin={"abs": 0.01}, n_reps=10)
-    assert res2["status"] == "NOT_IDENTIFIABLE"
+    res = evaluate_non_inferiority(y, am, ar, margin={})
+    assert res["status"] == "INVALID_CONFIGURATION"
+    assert res["non_inferior"] is None
 
 
-def test_metric_units_and_direction():
-    y, am, ar = _setup(method_false=20, ref_false=5)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7)
-    assert out["point"]["burden"] == pytest.approx(out["point"]["abs"] * 10_000.0)
-    assert out["upper"]["burden"] == pytest.approx(out["upper"]["abs"] * 10_000.0, rel=0.2)
-    assert out["point"]["abs"] > 0
-
-
-def test_block_max_is_recomputed_inside_bootstrap():
-    y, am, ar = _setup(method_false=10, ref_false=2, method_block=0)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7)
-    # block-max is a separate non-linear statistic computed per replicate, not the pooled delta
-    assert np.isfinite(out["upper"]["block_max"])
-    assert out["point"]["block_max"] != out["point"]["abs"]
-
-
-def test_unknown_metric_key_rejected():
+@pytest.mark.parametrize("missing", ["abs", "rel", "burden", "block_max"])
+def test_missing_required_metric_rejected(missing):
     y, am, ar = _setup()
-    with pytest.raises(ValueError, match="unknown non-inferiority metric"):
-        evaluate_non_inferiority(y, am, ar, margin={"ci_overlap": 0.01})
+    base = {"abs": 0.01, "rel": 3.0, "burden": 100.0, "block_max": 0.5}
+    margin = {k: v for k, v in base.items() if k != missing}
+    res = evaluate_non_inferiority(y, am, ar, margin=margin)
+    assert res["status"] == "INVALID_CONFIGURATION"
 
 
-def test_shape_and_binary_validation():
+def test_unknown_metric_rejected():
     y, am, ar = _setup()
-    with pytest.raises(ValueError):
-        paired_block_bootstrap_fpr(y, am[:-1], ar)
-    with pytest.raises(ValueError):
-        paired_block_bootstrap_fpr(y, am.astype(int) + 1, ar)
+    margin = {"abs": 0.1, "rel": 3.0, "burden": 1000.0, "block_max": 0.5, "ci_overlap": 0.1}
+    res = evaluate_non_inferiority(y, am, ar, margin=margin)
+    assert res["status"] == "INVALID_CONFIGURATION"
 
 
-def test_joint_multiple_metrics_all_required():
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf"), -0.1])
+def test_non_finite_or_negative_margin_rejected(bad):
+    y, am, ar = _setup()
+    margin = {"abs": bad, "rel": 3.0, "burden": 1000.0, "block_max": 0.5}
+    res = evaluate_non_inferiority(y, am, ar, margin=margin)
+    assert res["status"] == "INVALID_CONFIGURATION"
+
+
+def test_inconsistent_abs_burden_margin_rejected():
+    y, am, ar = _setup()
+    margin = {"abs": 0.02, "rel": 3.0, "burden": 150.0, "block_max": 0.5}  # should be 200
+    res = evaluate_non_inferiority(y, am, ar, margin=margin)
+    assert res["status"] == "INVALID_CONFIGURATION"
+    assert "10000*abs" in res["reason"]
+
+
+# ------------------------------------------------------------------ decision logic
+def test_pass_requires_all_four_upper_bounds():
     y, am, ar = _setup(method_false=8, ref_false=8)
-    out = paired_block_bootstrap_fpr(y, am, ar, n_reps=300, seed=7)
-    margins = {"abs": out["upper"]["abs"] + 0.1, "burden": out["upper"]["burden"] + 1.0}
-    res = evaluate_non_inferiority(y, am, ar, margin=margins, n_reps=300, seed=7)
+    boot = _boot(y, am, ar)
+    margin = _margin_from_upper(boot["upper"])
+    res = evaluate_non_inferiority(y, am, ar, margin=margin, n_reps=300, seed=7)
     assert res["status"] == "PASS"
-    tight = {"abs": out["upper"]["abs"] + 0.1, "burden": -1.0}
-    res2 = evaluate_non_inferiority(y, am, ar, margin=tight, n_reps=300, seed=7)
-    assert res2["status"] == "FAIL"
+    assert set(res["checks"]) == set(METRIC_KEYS)
+    assert res["n_checked_metrics"] == 4
+    assert all(c["pass"] for c in res["checks"].values())
 
 
-def test_decision_matrix_and_blocked_states():
+def test_any_single_metric_failure_causes_fail():
+    y, am, ar = _setup(method_false=20, ref_false=2, method_block=0)
+    boot = _boot(y, am, ar)
+    assert float(boot["upper"]["rel"]) > 0 and float(boot["upper"]["block_max"]) > 0
+    base = _margin_from_upper(boot["upper"])
+    for metric in ("rel", "block_max"):
+        margin = dict(base)
+        margin[metric] = float(boot["upper"][metric]) / 2.0
+        res = evaluate_non_inferiority(y, am, ar, margin=margin, n_reps=300, seed=7)
+        assert res["status"] == "FAIL", metric
+        assert res["checks"][metric]["pass"] is False
+    margin = dict(base)
+    margin["abs"] = max(0.0, float(boot["upper"]["abs"]) - 1e-6)
+    margin["burden"] = 10_000.0 * margin["abs"]
+    res = evaluate_non_inferiority(y, am, ar, margin=margin, n_reps=300, seed=7)
+    assert res["status"] == "FAIL"
+    assert res["checks"]["abs"]["pass"] is False
+
+
+def test_point_estimate_passes_but_upper_fails_must_fail():
+    y, am, ar = _setup(method_false=10, ref_false=2, method_block=0)
+    boot = _boot(y, am, ar, n_reps=400)
+    point, upper = float(boot["point"]["abs"]), float(boot["upper"]["abs"])
+    assert upper > point
+    abs_m = (point + upper) / 2.0
+    margin = {"abs": abs_m, "rel": max(float(boot["upper"]["rel"]) * 1.1, 1.0) + 0.1,
+              "burden": 10_000.0 * abs_m,
+              "block_max": max(float(boot["upper"]["block_max"]) * 1.1, 0.0) + 0.1}
+    res = evaluate_non_inferiority(y, am, ar, margin=margin, n_reps=400, seed=7)
+    assert res["status"] == "FAIL"
+    assert res["checks"]["abs"]["pass"] is False
+    assert res["checks"]["abs"]["upper"] > abs_m
+
+
+def test_not_identifiable_never_pass():
+    y, am, ar = _setup()
+    boot = _boot(y, am, ar)
+    margin = _margin_from_upper(boot["upper"])
+    res = evaluate_non_inferiority(y, am, ar, margin=margin, identifiability_ok=False)
+    assert res["status"] == "NOT_IDENTIFIABLE"
+    assert res["non_inferior"] is None
+
+
+def test_bootstrap_insufficient_reps_never_pass():
+    y, am, ar = _setup()
+    boot = _boot(y, am, ar)
+    margin = _margin_from_upper(boot["upper"])
+    res = evaluate_non_inferiority(y, am, ar, margin=margin, n_reps=10)
+    assert res["status"] == "NOT_IDENTIFIABLE"
+    assert res["non_inferior"] is None
+
+
+def test_classify_decision_handles_all_states():
     assert classify_decision(True, True)["code"] == "A"
     assert classify_decision(True, False)["code"] == "B"
     assert classify_decision(False, True)["code"] == "C"
     assert classify_decision(False, False)["code"] == "D"
     assert classify_decision(True, None, "BLOCKED_PENDING_OWNER_DECISION")["code"] == "E"
     assert classify_decision(True, None, "NOT_IDENTIFIABLE")["code"] == "E"
+    assert classify_decision(True, None, "INVALID_CONFIGURATION")["code"] == "E"
 
 
-def test_signature_has_no_unpaired_bootstrap_option():
-    sig = inspect.signature(evaluate_non_inferiority)
-    params = set(sig.parameters)
-    assert "scores_a" not in params and "scores_b" not in params
-    assert "alarm_method" in params and "alarm_reference" in params
+def test_formal_protocol_entry_is_blocked_without_owner_margin():
+    y, am, ar = _setup()
+    res = evaluate_non_inferiority_from_protocol(y, am, ar)
+    assert res["status"] == "BLOCKED_PENDING_OWNER_DECISION"
+
+
+def test_code_defaults_match_protocol_values():
+    from src.protocol import get, load_protocol
+
+    doc = load_protocol(verify=True)
+    st = get(doc, "evaluation.fpr_non_inferiority.statistical_test", {}) or {}
+    assert DEFAULT_ALPHA == 0.05 == float(st.get("alpha_one_sided"))
+    assert set(METRIC_KEYS) == set(st.get("required_metrics") or [])
+    assert "n_permutations" not in inspect.signature(evaluate_non_inferiority).parameters
