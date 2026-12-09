@@ -1,9 +1,9 @@
 {
   "phase": "PREREG-08",
-  "generated_utc": "2026-12-09T17:49:41.547498+00:00",
+  "generated_utc": "2026-12-09T17:50:14.304267+00:00",
   "branch": "p1-nrs-prereg-08",
-  "head": "1992c799f4bc8ec832526de5fdfb4d478006de48",
-  "remote_head": "34755ec2324a4027219ac41565bc1a29a3fef125",
+  "head": "2f19b7374b247152f1ac78492b074a85052470db",
+  "remote_head": "2f19b7374b247152f1ac78492b074a85052470db",
   "protocol_version": "p1-nrs-prereg-v1.3.0",
   "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
   "split_id": "FB_v1.1_90_10",
@@ -189,8 +189,8 @@
         "master_unchanged": true,
         "head_descends_from_base": true,
         "branch": "p1-nrs-prereg-08",
-        "head": "1992c799f4bc8ec832526de5fdfb4d478006de48",
-        "remote_head": "34755ec2324a4027219ac41565bc1a29a3fef125"
+        "head": "2f19b7374b247152f1ac78492b074a85052470db",
+        "remote_head": "2f19b7374b247152f1ac78492b074a85052470db"
       }
     },
     {
@@ -198,7 +198,7 @@
       "name": "full regression test suite",
       "status": "PASS",
       "evidence": {
-        "tail": "437 passed, 1 skipped in 8.93s"
+        "tail": "437 passed, 1 skipped in 8.65s"
       }
     },
     {
