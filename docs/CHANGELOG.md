@@ -481,6 +481,49 @@ Baseline、未生成正式结果**。最终状态 **REVISION_COMPLETE_PENDING_CH
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-04：执行定义整改（协议 v1.3.0）
+
+五项已知问题定向修复。**未训练模型、未启动 H1–H4、未重跑 Baseline、未生成正式结果。**
+最终状态 **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW**；协议封印暂缓；G18 保持 BLOCKED。
+
+### P0-1 — H1 循环移位置换与协议一致
+* `src/relationships/stability.py`：删除 500 次默认与 `[1, n-1]` 范围；固定 5000 次、seed 2027；
+  `u_j ~ UniformInteger[block_len, n_fit-block_len]`（两端包含）；`n_fit<=2*block_len` 抛
+  `NOT_IDENTIFIABLE`；运行记录含请求/有效/失败次数、seed、block_len、shift_min、shift_max。
+* 新增 `tests/test_h1_circular_shift_protocol.py`（11 项）；YAML `rq1_circular_shift` 增强。
+
+### P0-2 — FPR 非劣性改为真正的统计检验
+* `src/evaluation/noninferiority.py` 重写：配对 non-overlapping block bootstrap（5000 目标次数，
+  10 块），单侧 95% 置信上界（alpha=0.05）；四种指标；block-max 每次重采样重算；状态优先级
+  BLOCKED → NOT_IDENTIFIABLE → FAIL → PASS；`margin=null` 保持 `BLOCKED_PENDING_OWNER_DECISION`。
+* `tests/test_noninferiority_bootstrap.py`（15 项）；`FPR_NONINFERIORITY_DESIGN.md` §10。
+
+### P1-1 — D/E 五 Seed 聚合顺序冻结
+* 先逐 seed 计算 AP 差值再平均；Bootstrap 同一索引作用于标签、参照与全部五个 seed；
+  `n_statistical_units=1`；`src/evaluation/statistics.py` 新增 `aggregate_seed_ap_deltas`、
+  `paired_block_bootstrap_seed_aggregated_delta`；`tests/test_seed_aggregation.py`（7 项）。
+
+### P1-2 — Cliff's δ 统计单位
+* 数据集层只有一个确定性配对差，Cliff's δ 只能取 ±1；bootstrap/seed 非独立样本 →
+  判 `NOT_ESTIMABLE`；改用配对 ΔAP + CI + 跨数据集 W/T/L + 方向一致性。
+* `src/evaluation/statistics.py::paired_effect_summary`；`docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md`；
+  `tests/test_effect_size_statistics.py`（7 项）。
+
+### P0-3 — 文档正文同步
+* `docs/EXPERIMENT_DESIGN.md` §18、`docs/PAPER1_EXPERIMENT_PREREGISTRATION.md` RV-17…23 记录
+  v1.3 定义；`PAPER1_RESEARCH_OBJECTIVES.md` §12.7；SEED/FPR 审计文档补充 v1.3 更新。
+
+### 协议与验收
+* YAML 升级为 `p1-nrs-prereg-v1.3.0`，hash `62bdf4c2…df01d`；v1.1.0/v1.2.0 历史 hash 以
+  `.retired` 保留；`seal_status` 仍 `DEFERRED_PENDING_REVIEW`。
+* 协议验证 **95/95**；语义一致性 **17/17**；完整测试 **321 passed / 1 skipped**；
+  G28–G35 **9 PASS + 1 BLOCKED（G18）+ 0 FAIL**。
+* 新增：`docs/PREREG_04_BASELINE_AUDIT.md`、`docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md`、
+  `docs/PREREG_04_SEMANTIC_CONSISTENCY_AUDIT.md`、`docs/PREREG_04_CHANGELOG.md`、
+  `docs/PREREG_04_FINAL_REPORT.md`、`results/preregistration/preregistration_verification_v1_3.json`。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

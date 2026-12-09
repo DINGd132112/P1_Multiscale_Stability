@@ -18,20 +18,20 @@
 # =============================================================================
 
 protocol:
-  protocol_version: "p1-nrs-prereg-v1.2.0"
-  protocol_hash: "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
+  protocol_version: "p1-nrs-prereg-v1.3.0"
+  protocol_hash: "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d"
   status: "REVISION_PENDING_CHATGPT_REVIEW"
   seal_status: "DEFERRED_PENDING_REVIEW"
-  supersedes: "p1-nrs-prereg-v1.1.0"
-  revision_of_hash: "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
-  created_utc: "2026-12-09T16:00:00Z"
+  supersedes: "p1-nrs-prereg-v1.2.0"
+  revision_of_hash: "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
+  created_utc: "2026-12-09T16:40:00Z"
   parent_protocols:
     full_baseline: "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference"
     p1_data_protocol: "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
 
 project:
   paper: "Paper 1 — Normal multivariate relational stability and relational anomaly evidence"
-  research_phase: "P1-NRS-PREREG-03 (directed revision; formal experiments NOT authorised)"
+  research_phase: "P1-NRS-PREREG-04 (targeted execution-definition revision; formal experiments NOT authorised)"
   objective_document: "docs/PAPER1_RESEARCH_OBJECTIVES.md"
   preregistration_document: "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md"
   design_document: "docs/EXPERIMENT_DESIGN.md"
@@ -92,14 +92,20 @@ data:
       implementation: "src/relationships/stability.py::h1_partition / h1_identifiability"
     rq1_circular_shift:
       operation: "each variable independently circularly shifted; cross-variable time alignment broken"
-      shift_distribution: "uniform integer in [block_len, n_fit - block_len]"
-      min_shift_steps: "one mean block length"
+      shift_distribution: "uniform integer in [block_len, n_fit - block_len], both bounds INCLUSIVE"
+      shift_sampling: "u_j ~ UniformInteger(block_len, n_fit - block_len) independently per variable"
+      min_shift_steps: "block_len (mean H1 block length)"
       boundary_handling: "np.roll (wrap-around); no padding, no truncation"
       n_permutations: 5000
       random_seed: 2027
+      reject_rule: "n_fit <= 2*block_len -> NOT_IDENTIFIABLE; no alternative shift range is allowed"
       null_statistic: "mean pairwise block-to-block S_H1 under the shifted data"
       p_value_rule: "(1 + #{null >= observed}) / (1 + n_permutations)"
-      forbidden: "i.i.d. shuffling of individual points; any test-label involvement"
+      run_record_fields: [n_permutations_requested, n_permutations_effective,
+                          n_permutations_failed, seed, block_len, shift_min, shift_max,
+                          shift_distribution]
+      implementation: "src/relationships/stability.py (PROTOCOL_H1_N_PERMUTATIONS, PROTOCOL_H1_SEED, h1_shift_range)"
+      forbidden: "i.i.d. shuffling of individual points; any test-label involvement; legacy 500-rep default"
     lag_policy: "lagged dependence uses lags 1..L with L = min(16, span//8); reported explicitly"
 
 evaluation:
@@ -158,11 +164,32 @@ evaluation:
       justified only by application tolerance, pre-existing normal-calibration evidence, or an
       explicit false-alarm cost definition. It must never be chosen from this phase's test FPR,
       from how easy it is to pass, or from dataset attractiveness.
+    statistical_test:
+      method: "one-sided paired non-overlapping block bootstrap"
+      pairing: "identical time-block indices for labels, method alarms and reference alarms"
+      bootstrap_type: "paired_non_overlapping_block_bootstrap"
+      n_bootstrap_reps: 5000
+      block_count: 10
+      alpha_one_sided: 0.05
+      metric_keys: {abs: absolute_delta, rel: relative_ratio, burden: burden_per_10k, block_max: block_max}
+      margin_keys: [abs, rel, burden, block_max]
+      confidence_bound: "one-sided 95% upper confidence bound of the metric difference"
+      decision_rule: "non-inferior iff U_{0.95}(metric) <= frozen margin for EVERY configured metric"
+      block_max_rule: "max-block FPR difference is recomputed inside every bootstrap replicate"
+      invalid_sample_policy: "replicates with no normal points or insufficient valid reps are discarded"
+      minimum_valid_reps: 200
+      forbidden:
+        - "point-estimate comparison delta <= margin"
+        - "using a non-significant difference as evidence of non-inferiority"
+        - "using an unpaired bootstrap"
+        - "choosing the margin from test results"
+      implementation: "src/evaluation/noninferiority.py (paired_block_bootstrap_fpr, evaluate_non_inferiority)"
+    status_priority: [BLOCKED_PENDING_OWNER_DECISION, NOT_IDENTIFIABLE, FAIL, PASS]
     candidate_schemes:
-      absolute_delta: "FPR_method - FPR_reference <= margin_abs"
-      relative_ratio: "(FPR_method + eps) / (FPR_reference + eps) <= margin_rel"
-      burden_per_10k: "(FPR_method - FPR_reference) * 10000 <= margin_burden"
-      block_max: "max_block_FPR_method - max_block_FPR_reference <= margin_block_max"
+      absolute_delta: "U_abs = one-sided upper bound of FPR_method - FPR_reference; non-inferior iff U_abs <= margin_abs"
+      relative_ratio: "U_rel = one-sided upper bound of (FPR_method+eps)/(FPR_reference+eps); non-inferior iff U_rel <= margin_rel"
+      burden_per_10k: "U_burden = one-sided upper bound of (FPR_method-FPR_reference)*10000; non-inferior iff U_burden <= margin_burden"
+      block_max: "U_bmax = one-sided upper bound of max_block_FPR_method - max_block_FPR_reference (recomputed per replicate); non-inferior iff U_bmax <= margin_block_max"
     candidate_reporting: "all configured schemes are reported; none is silently selected"
     decision_matrix:
       A: "AP improvement + FPR non-inferior -> ranking gain under the frozen false-alarm constraint"
@@ -280,11 +307,21 @@ research:
     seed_role: "training/control randomness only; NEVER an independent statistical replicate"
     seed_aggregation:
       deterministic: "single run at seed 42; no replication and no pseudo-replication"
-      stochastic: "mean over seeds 42-46, with per-seed results reported as stability"
+      stochastic: "per-seed AP difference computed first, then the five differences are averaged"
+      d_e_ap_aggregation_order: "per_seed_delta_then_mean"
+      d_e_bootstrap_order: "one paired block index set applied to labels, reference scores and ALL five seed score series; per-seed AP deltas recomputed per replicate, then averaged"
+      forbidden: "averaging raw D/E scores first and computing a single AP"
     primary_unit: dataset
     uncertainty_unit: paired_time_block_bootstrap
     holm_unit: dataset_within_comparison_family
-    cliff_delta_unit: per-dataset paired metric differences
+    effect_size_policy:
+      cliffs_delta: "NOT_ESTIMABLE for the deterministic H2 comparison (one paired difference per dataset)"
+      primary_effect: "per-dataset paired delta AP with paired block-bootstrap CI"
+      cross_dataset: "W/T/L counts, median delta AP, min/max range, direction consistency"
+      bootstrap_replicates_are_not_samples: true
+      seeds_are_not_samples: true
+      tie_tolerance: 1e-12
+      audit_document: "docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md"
     win_tie_loss_unit: per-dataset paired metric differences
     prohibition: "copying a deterministic result to fill five seeds is forbidden"
   statistics:
@@ -307,21 +344,28 @@ research:
     confidence_interval: "95% percentile paired bootstrap (unadjusted), reported as unadjusted"
     null_construction: "paired bootstrap of the difference; H0 centred bootstrap for p-values"
     multiplicity: "Holm within each comparison family over the five datasets"
-    effect_size: "Cliffs delta over seed-level paired differences"
+    effect_size: "paired delta AP + paired block-bootstrap CI; Cliffs delta NOT_ESTIMABLE at dataset level"
+    effect_size_fields:
+      cliffs_delta_status: NOT_ESTIMABLE
+      primary: "per-dataset paired delta AP with unadjusted 95% CI"
+      cross_dataset: "five-dataset W/T/L, median delta AP, min/max, direction consistency"
+      bootstrap_replicates_not_samples: true
+      seeds_not_samples: true
+    seed_aggregation: "per_seed_delta_then_mean; bootstrap applies identical indices to all seeds"
     win_tie_loss: true
     p_value_policy: "secondary to CI and effect size; never pooled across datasets as false independence"
     event_level_bootstrap: true
     event_bootstrap_scope: "event recall only"
   support_rules:
-    H1: ">=3/5 datasets: empirical permutation p < 0.05 AND null q95 < observed AND Cliffs delta >= 0.33"
+    H1: ">=3/5 datasets: empirical permutation p < 0.05 AND null q95 < observed; permutation-based standardised effect reported descriptively"
     H2-A: ">=3/5 datasets: B2 > A2 with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
     H2-D: ">=3/5 datasets: B2 > D with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
     H2-E: ">=3/5 datasets: B2 > E with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
     H2-CAP: ">=3/5 datasets: B2 > A_cap with Holm-adjusted p < 0.05 and unadjusted CI lower > 0; NOT_IDENTIFIABLE if capacity cannot be matched"
     H2_overall: >
       all four necessary conditions pass, FPR non-inferiority status is PASS under the
-      owner-frozen margin, no hidden FPR burden, no leakage, identifiability satisfied,
-      results reproducible under the seed policy
+      owner-frozen margin using the one-sided paired block-bootstrap upper bound, no hidden FPR
+      burden, no leakage, identifiability satisfied, results reproducible under the seed policy
     H3: ">=3/5 datasets: AP(short+long) - max(AP(short), AP(long)) paired CI lower > 0"
     H4: ">=3/5 datasets: AP(32+128+512) - AP(32+512) paired CI lower > 0"
   non_support_rules:

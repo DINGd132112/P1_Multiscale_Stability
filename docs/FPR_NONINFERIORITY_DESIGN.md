@@ -127,3 +127,13 @@ DeepSeek 不得编造百分比以获得 PASS；G18 记为 `BLOCKED_PENDING_OWNER
 * 测试：`tests/test_noninferiority_capacity.py`（无界值→BLOCKED、不可识别、绝对/相对/块最大、
   决策矩阵）；
 * 正式实验前，项目负责人必须提供并冻结界值；在此之前不得进行任何 H2 判定。
+
+## 10. v1.3 更新（PREREG-04）
+
+* 非劣性判定改为**单侧配对时间块 Bootstrap 置信上界**：只在正常测试点计算 FPR，方法组与参照组
+  的报警在相同时间索引上配对；每次重采样重新计算两组 FPR 与四种指标；
+* 单侧 95% 上界（alpha=0.05）：`U_{0.95}(metric) <= margin` 才判 PASS；
+* `block_max` 在每次重采样内重新计算（非线性统计量）；
+* `margin = null` 保持 `BLOCKED_PENDING_OWNER_DECISION`；点估计低于界值不等于 PASS，
+  非显著差异不能证明非劣性，未配对 bootstrap 禁用；
+* 实现：`src/evaluation/noninferiority.py`；测试：`tests/test_noninferiority_bootstrap.py`。

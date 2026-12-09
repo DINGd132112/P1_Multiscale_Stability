@@ -1,0 +1,148 @@
+{
+  "phase": "P1-NRS-PREREG-04",
+  "git_branch": "p1-nrs-prereg-04",
+  "git_base_commit": "bc6e3c46d168444b1a77af9afc1d449cd5752c40",
+  "modified_files": [
+    "configs/protocol/paper1_prereg_v1.yaml",
+    "src/protocol.py",
+    "src/relationships/stability.py",
+    "src/evaluation/noninferiority.py",
+    "src/evaluation/statistics.py",
+    "scripts/validate_protocol.py",
+    "scripts/audit_preregistration_04_semantics.py",
+    "scripts/verify_preregistration_04.py",
+    "tests/test_h1_circular_shift_protocol.py",
+    "tests/test_noninferiority_bootstrap.py",
+    "tests/test_seed_aggregation.py",
+    "tests/test_effect_size_statistics.py",
+    "tests/test_protocol.py",
+    "tests/test_relationships.py",
+    "tests/test_noninferiority_capacity.py",
+    "docs/PAPER1_RESEARCH_OBJECTIVES.md",
+    "docs/EXPERIMENT_DESIGN.md",
+    "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md",
+    "docs/SEED_AND_STATISTICAL_UNIT_AUDIT.md",
+    "docs/FPR_NONINFERIORITY_DESIGN.md",
+    "docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md",
+    "docs/PREREG_04_BASELINE_AUDIT.md",
+    "docs/PREREG_04_SEMANTIC_CONSISTENCY_AUDIT.md",
+    "docs/PREREG_04_CHANGELOG.md",
+    "docs/PREREG_04_FINAL_REPORT.md"
+  ],
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "gates": [
+    {
+      "gate": "G28",
+      "name": "H1 circular-shift permutation",
+      "status": "PASS",
+      "evidence": {
+        "n_permutations": 5000,
+        "seed": 2027,
+        "shift_range_1000_100": [
+          100,
+          900
+        ]
+      }
+    },
+    {
+      "gate": "G29",
+      "name": "FPR non-inferiority one-sided bootstrap test",
+      "status": "PASS",
+      "evidence": {
+        "alpha": 0.05,
+        "margin": null
+      }
+    },
+    {
+      "gate": "G30",
+      "name": "D/E seed aggregation order",
+      "status": "PASS",
+      "evidence": {
+        "order": "per_seed_delta_then_mean"
+      }
+    },
+    {
+      "gate": "G31",
+      "name": "Effect size and paired unit",
+      "status": "PASS",
+      "evidence": {
+        "cliffs_delta_status": "NOT_ESTIMABLE"
+      }
+    },
+    {
+      "gate": "G32",
+      "name": "Documentation synced to v1.3.0",
+      "status": "PASS",
+      "evidence": {
+        "D2_v13": true,
+        "D3_RV17": true,
+        "legacy_text": false
+      }
+    },
+    {
+      "gate": "G33",
+      "name": "Semantic consistency audit",
+      "status": "PASS",
+      "evidence": {
+        "items": 17,
+        "failed": 0
+      }
+    },
+    {
+      "gate": "G34",
+      "name": "Version and hash governance",
+      "status": "PASS",
+      "evidence": {
+        "version": "p1-nrs-prereg-v1.3.0",
+        "hash": "62bdf4c288b0e0d2...",
+        "retired": [
+          "paper1_prereg_v1.v1.0.0.sealed.sha256.retired",
+          "paper1_prereg_v1.v1.1.0.revision.sha256.retired",
+          "paper1_prereg_v1.v1.2.0.revision.sha256.retired"
+        ]
+      }
+    },
+    {
+      "gate": "G35",
+      "name": "Governance protection (G18 stays BLOCKED)",
+      "status": "PASS",
+      "evidence": {
+        "authorisation": "NOT_GRANTED",
+        "seal": "DEFERRED_PENDING_REVIEW",
+        "G18": "BLOCKED_PENDING_OWNER_DECISION",
+        "guard_refuses": true,
+        "formal_runs": false
+      }
+    },
+    {
+      "gate": "G23x",
+      "name": "Full test suite",
+      "status": "PASS",
+      "evidence": {
+        "passed": 321,
+        "returncode": 0,
+        "tail": "321 passed, 1 skipped in 6.80s"
+      }
+    },
+    {
+      "gate": "G18",
+      "name": "FPR non-inferiority margin",
+      "status": "BLOCKED_PENDING_OWNER_DECISION",
+      "evidence": {
+        "margin": null,
+        "reason": "owner must freeze the application-tolerance margin"
+      }
+    }
+  ],
+  "n_gates": 10,
+  "n_failed": 0,
+  "n_blocked": 1,
+  "tests": {
+    "passed": 321,
+    "returncode": 0,
+    "tail": "321 passed, 1 skipped in 6.80s"
+  },
+  "final_status": "REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW"
+}

@@ -2,7 +2,7 @@
 
 **文件编号：** D3 · `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md`
 **协议真源：** `configs/protocol/paper1_prereg_v1.yaml`
-**协议版本：** `p1-nrs-prereg-v1.1.0`（revision hash：见 YAML `protocol.protocol_hash`）
+**协议版本：** `p1-nrs-prereg-v1.3.0`（revision hash：见 YAML `protocol.protocol_hash`）
 **前置版本：** `p1-nrs-prereg-v1.0.0`（已被本版取代）
 **修订基线：** `fdc78c67a5d6a844b933fce5c9d29561650f1431`
 **阶段：** P1-NRS-PREREG-02（定向修订）
@@ -76,7 +76,7 @@
 
 | ID | 陈述 | 支持 | 不支持 | 无法判定 |
 |---|---|---|---|---|
-| H1 | ≥3/5 数据集 Fit 内 10 块关系估计一致性显著高于循环移位零分布 | 置换 p<0.05 且零分布 q95<观测 且 Cliff's δ≥0.33 | ≤2 数据集或仅单一估计器 | NOT_IDENTIFIABLE |
+| H1 | ≥3/5 数据集 Fit 内 10 块关系估计一致性显著高于循环移位零分布 | 置换 p<0.05 且零分布 q95<观测；置换效应量作描述性报告 | ≤2 数据集或仅单一估计器 | NOT_IDENTIFIABLE |
 | H2-A | B2 > A2（≥3/5，Holm 后 p<0.05，未调整 CI 下界>0） | 同左 | 未达门槛 | 无法匹配 |
 | H2-D | B2 > D（关系破坏） | 同上 | 同上 | 同上 |
 | H2-E | B2 > E（随机关系） | 同上 | 同上 | 同上 |
@@ -200,7 +200,7 @@ delay → 事件级 bootstrap（5000）。**point_adjust = false**；事件数 <
 | CI | 95% 百分位，**未调整**标注 |
 | p 值 | 中心化 bootstrap 零分布；作为次要证据 |
 | 多重性 | 每族内 5 数据集 Holm |
-| 效应量 | Cliff's δ；win/tie/loss |
+| 效应量 | 配对 ΔAP + 配对 Bootstrap 95% CI；跨数据集 W/T/L；Cliff's δ = NOT_ESTIMABLE |
 | 禁止 | 合并数据集伪造独立；仅报合并显著性；**用两个置信区间是否重叠判断差异** |
 
 **H1：** 循环移位零分布（5000，种子 2027），p 值 `(1+#{null≥obs})/(1+5000)`。
@@ -253,7 +253,7 @@ delay → 事件级 bootstrap（5000）。**point_adjust = false**；事件数 <
 | B2 | ... | ... | ... | ... | ... | ... | ... | yes/no |
 | D  | ... | ... | ... | ... | ... | ... | ... | yes/no |
 | E  | ... | ... | ... | ... | ... | ... | ... | yes/no |
-对比：B2-A2 / B2-D / B2-E / B2-A_cap 的 ΔAP、未调整 CI、Holm 后 p、Cliff's δ、W/T/L
+对比：B2-A2 / B2-D / B2-E / B2-A_cap 的 ΔAP、未调整 CI、Holm 后 p、W/T/L；Cliff's δ 不适用（NOT_ESTIMABLE）
 ```
 
 必须报告全部数据集、全部消融、失败/无法判定项；必须给出 protocol_hash 与运行记录路径。
@@ -331,3 +331,21 @@ delay → 事件级 bootstrap（5000）。**point_adjust = false**；事件数 <
 
 **本轮不授权任何正式实验**：`governance.experiment_authorisation = NOT_GRANTED`。
 FPR 非劣界未冻结前，H2 总体判定状态为 `BLOCKED_PENDING_OWNER_DECISION`。
+
+### RV-17…RV-23（v1.3.0，PREREG-04）
+
+| 编号 | 修订 | 位置 |
+|---|---|---|
+| RV-17 | H1 循环移位：5000/2027 默认、移位范围 `[block_len, n_fit-block_len]` 两端包含、`n_fit<=2*block_len` 拒绝、运行记录字段 | 协议 `rq1_circular_shift`；`stability.py`；`test_h1_circular_shift_protocol.py` |
+| RV-18 | FPR 非劣性改为单侧配对时间块 Bootstrap 上界（alpha=0.05）；margin 仍为 null | 协议 `fpr_non_inferiority.statistical_test`；`noninferiority.py`；`test_noninferiority_bootstrap.py` |
+| RV-19 | D/E 五 Seed：先逐 seed 计算 AP 差值再取平均；Bootstrap 同一索引作用于全部 seed | 协议 `seed_aggregation`；`statistics.py`；`test_seed_aggregation.py` |
+| RV-20 | Cliff's δ 在数据集层判 NOT_ESTIMABLE；效应报告改为 ΔAP + CI + W/T/L + 方向一致性 | 协议 `effect_size_policy`；`EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md`；`test_effect_size_statistics.py` |
+| RV-21 | 核心文档正文同步 v1.3 定义（不再只追加修订记录） | D2 §18、D3 §21 |
+| RV-22 | 协议版本 v1.2.0 → v1.3.0，新 hash；v1.1.0/v1.2.0 历史 hash 均保留 | 协议 `protocol.*`；`.retired` 文件 |
+| RV-23 | 语义一致性矩阵 S01–S17 + G28–G35 验收 | `PREREG_04_SEMANTIC_CONSISTENCY_AUDIT.md`；`verify_preregistration_04.py` |
+
+**H1 分块公式（v1.3 冻结）：** `edges_i = floor(i·n_fit/10)`，`block_i = [edges_i, edges_{i+1})`，
+10 块全覆盖不重叠（n_fit=103 → [10,10,10,11,10,10,11,10,10,11]）。
+
+**最终状态（v1.3.0）：** `REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW`
+（G18 FPR 非劣界仍 BLOCKED；封印仍暂缓；授权仍 NOT_GRANTED）。

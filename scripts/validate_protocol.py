@@ -40,7 +40,7 @@ from src.protocol import (  # noqa: E402
     compute_protocol_hash, get, hash_record_path, load_yaml, missing_fields,
 )
 
-OUT = RESULTS / "preregistration" / "protocol_validation_v1_2.json"
+OUT = RESULTS / "preregistration" / "protocol_validation_v1_3.json"
 RESULTS_DIR = RESULTS / "preregistration"
 FINGERPRINTS = RESULTS_DIR / "data_fingerprints.json"
 BASELINE = RESULTS_DIR / "revision_baseline.json"
@@ -229,7 +229,7 @@ def run_checks(doc: dict) -> list:
 
     # ---- v1.2 revision checks: R1 partitioning
     ver = str(get(doc, "protocol.protocol_version", ""))
-    checks.append(check("protocol version is v1.2.x", ver.startswith("p1-nrs-prereg-v1.2"), ver))
+    checks.append(check("protocol version is v1.3.x", ver.startswith("p1-nrs-prereg-v1.3"), ver))
     bp = get(doc, "data.window_definition.rq1_block_partition", {}) or {}
     checks.append(check("R1: edges formula frozen",
                         "floor(i * n_fit / 10)" in str(bp.get("boundary_rule", "")),
@@ -248,6 +248,76 @@ def run_checks(doc: dict) -> list:
     except Exception:  # pragma: no cover
         impl_ok = False
     checks.append(check("R1: implementation matches the frozen partition", impl_ok, ""))
+
+    # ---- PREREG-04 (v1.3): H1 permutation implementation
+    cs = get(doc, "data.window_definition.rq1_circular_shift", {}) or {}
+    checks.append(check("v1.3 H1: shift sampling is inclusive uniform integer",
+                        "INCLUSIVE" in str(cs.get("shift_distribution", "")).upper()
+                        and "UniformInteger" in str(cs.get("shift_sampling", "")),
+                        cs.get("shift_sampling")))
+    checks.append(check("v1.3 H1: reject rule for n_fit <= 2*block_len",
+                        "NOT_IDENTIFIABLE" in str(cs.get("reject_rule", "")), cs.get("reject_rule")))
+    checks.append(check("v1.3 H1: run record fields include shift bounds and counts",
+                        all(k in (cs.get("run_record_fields") or []) for k in
+                            ("n_permutations_requested", "n_permutations_effective", "seed",
+                             "block_len", "shift_min", "shift_max")), cs.get("run_record_fields")))
+    checks.append(check("v1.3 H1: implementation path declared",
+                        "src/relationships/stability.py" in str(cs.get("implementation", "")), ""))
+    try:
+        from src.relationships.stability import (
+            PROTOCOL_H1_N_PERMUTATIONS, PROTOCOL_H1_SEED, h1_shift_range)
+        h1_ok = (PROTOCOL_H1_N_PERMUTATIONS == int(cs.get("n_permutations", 0))
+                 and PROTOCOL_H1_SEED == int(cs.get("random_seed", 0))
+                 and h1_shift_range(1000, 100) == (100, 900))
+    except Exception:  # pragma: no cover
+        h1_ok = False
+    checks.append(check("v1.3 H1: code constants and shift range match YAML", h1_ok, ""))
+
+    # ---- PREREG-04 (v1.3): FPR one-sided bootstrap test
+    st_fpr = get(doc, "evaluation.fpr_non_inferiority.statistical_test", {}) or {}
+    checks.append(check("v1.3 FPR: one-sided paired block bootstrap declared",
+                        "one-sided" in str(st_fpr.get("method", "")).lower()
+                        and st_fpr.get("bootstrap_type") == "paired_non_overlapping_block_bootstrap",
+                        st_fpr.get("method")))
+    checks.append(check("v1.3 FPR: alpha one-sided frozen at 0.05",
+                        float(st_fpr.get("alpha_one_sided", 0)) == 0.05, st_fpr.get("alpha_one_sided")))
+    checks.append(check("v1.3 FPR: decision uses upper confidence bound",
+                        "U_{0.95}" in str(st_fpr.get("decision_rule", "")), st_fpr.get("decision_rule")))
+    checks.append(check("v1.3 FPR: block-max recomputed per replicate",
+                        "recomputed inside every bootstrap replicate"
+                        in str(st_fpr.get("block_max_rule", "")), ""))
+    checks.append(check("v1.3 FPR: point-estimate and unpaired bootstrap forbidden",
+                        any("point-estimate" in str(x) for x in (st_fpr.get("forbidden") or []))
+                        and any("unpaired" in str(x) for x in (st_fpr.get("forbidden") or [])), ""))
+    try:
+        from src.evaluation.noninferiority import DEFAULT_ALPHA, METRIC_KEYS
+        nf_ok = (DEFAULT_ALPHA == 0.05 and set(METRIC_KEYS) == set(
+            (st_fpr.get("metric_keys") or {}).keys()))
+    except Exception:  # pragma: no cover
+        nf_ok = False
+    checks.append(check("v1.3 FPR: code alpha/metric keys match YAML", nf_ok, ""))
+
+    # ---- PREREG-04 (v1.3): seed aggregation and effect size
+    sau = get(doc, "research.seed_and_statistical_unit.seed_aggregation", {}) or {}
+    checks.append(check("v1.3 seed aggregation order frozen",
+                        sau.get("d_e_ap_aggregation_order") == "per_seed_delta_then_mean",
+                        sau.get("d_e_ap_aggregation_order")))
+    checks.append(check("v1.3 D/E bootstrap applies identical indices to all seeds",
+                        "ALL five seed" in str(sau.get("d_e_bootstrap_order", "")),
+                        sau.get("d_e_bootstrap_order")))
+    esp = get(doc, "research.seed_and_statistical_unit.effect_size_policy", {}) or {}
+    checks.append(check("v1.3 effect size: Cliff's delta NOT_ESTIMABLE",
+                        "NOT_ESTIMABLE" in str(esp.get("cliffs_delta", "")), esp.get("cliffs_delta")))
+    checks.append(check("v1.3 effect size: bootstrap replicates/seeds are not samples",
+                        esp.get("bootstrap_replicates_are_not_samples") is True
+                        and esp.get("seeds_are_not_samples") is True, ""))
+    try:
+        from src.evaluation.statistics import SEED_AGGREGATION_ORDER, paired_effect_summary
+        eff_ok = (SEED_AGGREGATION_ORDER == sau.get("d_e_ap_aggregation_order")
+                  and paired_effect_summary({"x": 0.1})["cliffs_delta_status"] == "NOT_ESTIMABLE")
+    except Exception:  # pragma: no cover
+        eff_ok = False
+    checks.append(check("v1.3 effect size/seed code matches YAML", eff_ok, ""))
 
     # ---- R2 seed / statistical unit
     su = get(doc, "research.seed_and_statistical_unit", {}) or {}

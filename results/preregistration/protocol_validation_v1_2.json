@@ -1,11 +1,15 @@
 {
   "protocol_file": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.yaml",
-  "protocol_version": "p1-nrs-prereg-v1.2.0",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
   "protocol_status": "REVISION_PENDING_CHATGPT_REVIEW",
   "seal_status": "DEFERRED_PENDING_REVIEW",
-  "protocol_hash": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf",
+  "protocol_hash": "ce2e8697aee054b6ad26639f4f197f1c71d24b9c560f8c8b4ad1cce5f971b692",
   "hash_record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
-  "recording": null,
+  "recording": {
+    "record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+    "protocol_hash": "ce2e8697aee054b6ad26639f4f197f1c71d24b9c560f8c8b4ad1cce5f971b692",
+    "hash_stable_after_write": true
+  },
   "checks": [
     {
       "check": "required fields present",
@@ -129,7 +133,7 @@
     {
       "check": "Cliffs delta effect size",
       "ok": true,
-      "detail": "Cliffs delta over seed-level paired differences"
+      "detail": "paired delta AP + paired block-bootstrap CI; Cliffs delta NOT_ESTIMABLE at dataset level"
     },
     {
       "check": "win/tie/loss reported",
@@ -299,7 +303,7 @@
     {
       "check": "H2 overall rule requires all four conditions",
       "ok": true,
-      "detail": "all four necessary conditions pass, FPR non-inferiority status is PASS under the owner-frozen margin, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible under the seed policy\n"
+      "detail": "all four necessary conditions pass, FPR non-inferiority status is PASS under the owner-frozen margin using the one-sided paired block-bootstrap upper bound, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible under the seed policy\n"
     },
     {
       "check": "non-support rules present (B1-only / capacity / random)",
@@ -330,8 +334,8 @@
     },
     {
       "check": "protocol version is v1.2.x",
-      "ok": true,
-      "detail": "p1-nrs-prereg-v1.2.0"
+      "ok": false,
+      "detail": "p1-nrs-prereg-v1.3.0"
     },
     {
       "check": "R1: edges formula frozen",
@@ -551,11 +555,20 @@
       "detail": "DEFERRED_PENDING_REVIEW"
     },
     {
+      "check": "hash recorded and stable after writing the YAML",
+      "ok": true,
+      "detail": {
+        "record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+        "protocol_hash": "ce2e8697aee054b6ad26639f4f197f1c71d24b9c560f8c8b4ad1cce5f971b692",
+        "hash_stable_after_write": true
+      }
+    },
+    {
       "check": "declared protocol_hash matches computed hash",
       "ok": true,
       "detail": {
-        "declared": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf",
-        "computed": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
+        "declared": "ce2e8697aee054b6ad26639f4f197f1c71d24b9c560f8c8b4ad1cce5f971b692",
+        "computed": "ce2e8697aee054b6ad26639f4f197f1c71d24b9c560f8c8b4ad1cce5f971b692"
       }
     },
     {
@@ -564,7 +577,7 @@
       "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256"
     }
   ],
-  "n_checks": 78,
-  "n_failed": 0,
-  "all_pass": true
+  "n_checks": 79,
+  "n_failed": 1,
+  "all_pass": false
 }

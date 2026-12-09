@@ -1,8 +1,8 @@
 # Paper 1 实验设计（EXPERIMENT DESIGN）— 修订版 v1.1
 
 **文档编号：** D2 · `docs/EXPERIMENT_DESIGN.md`
-**阶段：** P1-NRS-PREREG-02（定向修订；正式实验 **NOT GRANTED**）
-**协议真源：** `configs/protocol/paper1_prereg_v1.yaml`（`p1-nrs-prereg-v1.1.0`）
+**阶段：** P1-NRS-PREREG-04（执行定义整改；正式实验 **NOT GRANTED**）
+**协议真源：** `configs/protocol/paper1_prereg_v1.yaml`（`p1-nrs-prereg-v1.3.0`）
 **研究问题与假设：** `docs/PAPER1_RESEARCH_OBJECTIVES.md`（三层定义、H1/H2-A/H2-D/H2-E/H2-CAP/H3/H4）
 **修订基线：** `fdc78c67a5d6a844b933fce5c9d29561650f1431`
 **状态：** REVISION_PENDING_CHATGPT_REVIEW
@@ -186,7 +186,7 @@ $$
 
 ### 6.4 支持规则
 
-≥3/5 数据集：置换 p < 0.05 且零分布 q95 < 观测值且 Cliff's δ ≥ 0.33。
+≥3/5 数据集：置换 p < 0.05 且零分布 q95 < 观测值；置换效应量作为描述性指标报告。
 同时报告效应量、bootstrap CI、零分布、NOT_IDENTIFIABLE 情况。
 
 ---
@@ -210,7 +210,7 @@ $$
   （来源：历史校准分数 ACF 首次 <1/e 的中位数，clamp [10,2000]）。
 * 95% 百分位 CI，明确标注"**未调整**"；p 值来自中心化 bootstrap 零分布。
 * Holm：每个比较族内对 5 数据集校正；族间不合并。
-* 效应量：seed 级配对差的 Cliff's δ；报告 win/tie/loss。
+* 效应量：配对 ΔAP + 配对时间块 Bootstrap 95% CI；跨数据集 W/T/L 与方向一致性；数据集层 Cliff's δ 判为 NOT_ESTIMABLE。
 * 禁止把 5 个数据集合并为伪独立样本；禁止只报合并显著性。
 
 ### 7.3 支持/非支持规则
@@ -381,7 +381,7 @@ validate_protocol.py  →  validate_data.py  →  运行（写 run record + ledg
 
 **主统计单位是数据集**；指标不确定性来自配对 non-overlapping block bootstrap（5000 目标次数）；
 Holm 在数据集层执行（每族 5 个数据集）。Seed 不是独立样本量，不得进入检验的分母。
-Cliff's δ 与 win/tie/loss 以"数据集内配对指标差"为单位计算。
+效应量以"数据集内配对 ΔAP"为主要单位；Cliff's δ 因每个数据集只有一个配对差而判为 NOT_ESTIMABLE（见 `docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md`）。
 
 ### 17.3 R3 — 事件匹配
 
@@ -412,3 +412,51 @@ A_cap 在参数不可匹配时只能做自由度/计算/输入匹配，并明确
 
 必须报告：原始报警段数、gap=5 合并后段数、匹配段数、未匹配段数、事件数、匹配事件数、
 漏检事件数、Recall、Precision、Mean/Median Delay、匹配明细（event_id/alarm_id/delay/match_type）。
+
+---
+
+## 18. v1.3 同步（PREREG-04）
+
+### 18.1 H1 循环移位置换（与 YAML 完全一致）
+
+* 边界 `edges_i = floor(i·n_fit/10)`，10 块全覆盖不重叠；
+* 每次置换：每个变量独立抽取 `u_j ~ UniformInteger[block_len, n_fit-block_len]`（**两端包含**），
+  `X'_j = roll(X_j, u_j)`；
+* `n_permutations = 5000`，`seed = 2027`，`block_len` 为 H1 平均块长；
+* `n_fit <= 2*block_len` → `NOT_IDENTIFIABLE`，不得改用其他移位范围；
+* 运行记录必须写明请求/有效/失败置换次数、seed、block_len、shift_min、shift_max；
+* 旧的 500 次默认与 `[1, n-1]` 范围已删除，不得作为回退。
+* 实现：`src/relationships/stability.py`（`PROTOCOL_H1_N_PERMUTATIONS`、`PROTOCOL_H1_SEED`、
+  `h1_shift_range`、`circular_shift_null`、`evaluate_stability`）。
+
+### 18.2 FPR 非劣性（统计检验，不是点估计比较）
+
+* 只在正常测试点计算 FPR；方法组与参照组的报警在相同时间索引上**配对**；
+* 配对 non-overlapping block bootstrap（5000 目标次数，块数 10），每次重采样重新计算两组 FPR 及四种指标；
+* 单侧 95% 置信上界（alpha=0.05）：`U_{0.95}(metric) <= margin` 才判 PASS；
+* `block_max` 在每次重采样内重新计算（非线性统计量，不得用原始最大值替代）；
+* `margin = null` → `BLOCKED_PENDING_OWNER_DECISION`；
+* 低 FPR 不可识别 → `NOT_IDENTIFIABLE`；点估计低于界值不等于 PASS；
+  非显著差异不能证明非劣性；未配对 bootstrap 禁用。
+* 实现：`src/evaluation/noninferiority.py`。
+
+### 18.3 D/E 五 Seed 的 AP 聚合与 Bootstrap 顺序
+
+* **先计算每个 Seed 的 AP 差值，再对五个差值取平均**：
+  `ΔAP_s = AP(B2) − AP(D_s)`，`ΔAP = (1/5)·Σ_s ΔAP_s`；
+* 禁止先平均 D/E 原始分数再计算一个 AP；
+* 每次 Bootstrap：同一组时间块索引同时作用于标签、B2 分数与全部五个 Seed 分数；
+  每个 Seed 分别重算 AP 差值后取平均；
+* 五个 Seed 只用于随机对照的平均性能，不增加独立统计样本量；
+* 报告必须区分 `seed_stability` 与 `statistical_uncertainty`。
+* 实现：`src/evaluation/statistics.py`（`aggregate_seed_ap_deltas`、
+  `paired_block_bootstrap_seed_aggregated_delta`）。
+
+### 18.4 效应量与配对单位
+
+* 数据集层 Cliff's δ **NOT_ESTIMABLE**：每个数据集只有一个确定性配对差；bootstrap 重采样与
+  Seed 都不是独立样本；
+* 主要效应报告：每数据集配对 ΔAP + 配对 Bootstrap 95% CI（未调整）；
+* 跨数据集：W/T/L（容差 1e-12 预先冻结）、ΔAP 中位数/范围、方向一致性；
+* 不允许把 ±1 的 Cliff's δ 解释为强效应，也不允许用 bootstrap 次数计算 Cliff's δ。
+* 审计：`docs/EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md`；实现：`paired_effect_summary`。

@@ -1,0 +1,212 @@
+{
+  "phase": "P1-NRS-PREREG-04",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d",
+  "matrix": [
+    {
+      "id": "S01",
+      "item": "H1 block partition",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S02",
+      "item": "H1 shift range [block_len, n_fit-block_len] inclusive",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S03",
+      "item": "H1 permutations 5000 / seed 2027",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S04",
+      "item": "Seeds are not independent samples; unit = dataset",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S05",
+      "item": "D/E aggregation per-seed delta then mean",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S06",
+      "item": "Paired non-overlapping block bootstrap",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S07",
+      "item": "FPR non-inferiority one-sided bootstrap upper bound",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S08",
+      "item": "A_cap four-dimension capacity",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S09",
+      "item": "Event hit window and max-cardinality matching",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S10",
+      "item": "Cliff's delta NOT_ESTIMABLE at dataset level",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S11",
+      "item": "H2 four necessary comparisons",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S12",
+      "item": "H3 short/long complementarity vs H4 intermediate span",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S13",
+      "item": "v1.3.0 version with retained historical hashes",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": {
+        "retired": [
+          "paper1_prereg_v1.v1.0.0.sealed.sha256.retired",
+          "paper1_prereg_v1.v1.1.0.revision.sha256.retired",
+          "paper1_prereg_v1.v1.2.0.revision.sha256.retired"
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "item": "No experiment authorisation / no seal / no runs",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "S15",
+      "item": "No legacy H1 defaults (500 / [1,n-1])",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": {
+        "legacy_500": false,
+        "legacy_range": false
+      }
+    },
+    {
+      "id": "S16",
+      "item": "No conflicting legacy definitions in D2/D3 body",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": {
+        "old_effect_size_text": false
+      }
+    },
+    {
+      "id": "S17",
+      "item": "Cross-dataset W/T/L and direction consistency present",
+      "research_definition": "consistent",
+      "yaml": true,
+      "code": true,
+      "documentation": true,
+      "tests": true,
+      "ok": true,
+      "detail": {
+        "win": 3,
+        "tie": 1,
+        "loss": 1
+      }
+    }
+  ],
+  "n_items": 17,
+  "n_failed": 0,
+  "all_pass": true
+}

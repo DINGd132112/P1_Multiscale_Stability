@@ -181,14 +181,38 @@ def _estimate_blocks(X: np.ndarray, estimator: RelationshipEstimator,
     return mats
 
 
+# ------------------------------------------------------------------ frozen H1 protocol parameters
+# These constants MUST equal configs/protocol/paper1_prereg_v1.yaml (checked by tests and by
+# validate_protocol.py); they are the only default used by the H1 entry points.
+PROTOCOL_H1_N_PERMUTATIONS = 5000
+PROTOCOL_H1_SEED = 2027
+
+
+def h1_shift_range(n_fit: int, block_len: int) -> Tuple[int, int]:
+    """Frozen circular-shift range ``[block_len, n_fit - block_len]`` (inclusive)."""
+    if block_len < 1:
+        raise ValueError("block_len must be >= 1")
+    if n_fit <= 2 * block_len:
+        raise ValueError(
+            f"NOT_IDENTIFIABLE: n_fit={n_fit} <= 2*block_len={2 * block_len}; the circular-shift "
+            "null is undefined under the frozen H1 protocol (no alternative range is allowed)")
+    return int(block_len), int(n_fit - block_len)
+
+
+def h1_block_len(n_fit: int, k_blocks: int = 10) -> int:
+    """Average H1 block length from the frozen integer-boundary partition."""
+    part = h1_partition(n_fit, k_blocks)
+    return max(1, int(round(float(part["mean_length"]))))
+
+
 def stability_report(X_fit: np.ndarray, estimator: RelationshipEstimator, k_blocks: int = 10,
-                     min_len: int = 500, max_len: int = 20000, kind: Optional[str] = None,
+                     min_len: int = 500, max_len: int = 80000, kind: Optional[str] = None,
                      k_top: Optional[int] = None) -> Dict[str, object]:
-    """Observed block stability plus the circular-shift null distribution."""
+    """Observed block stability under the frozen H1 partition + identifiability status."""
     X = np.asarray(X_fit, dtype=np.float64)
     if X.ndim != 2:
         raise ValueError("X_fit must be 2-D")
-    slices = block_slices(X.shape[0], k_blocks, min_len, max_len)
+    slices = block_slices(X.shape[0], k_blocks)
     if len(slices) < 2:
         raise ValueError("not enough blocks")
     kind = kind or estimator.kind
@@ -197,54 +221,107 @@ def stability_report(X_fit: np.ndarray, estimator: RelationshipEstimator, k_bloc
         raise ValueError(
             "relationship stability needs at least 2 off-diagonal edges (>= 3 variables for an "
             "undirected estimator); a 2-variable stability statistic is undefined")
+    ident = h1_identifiability(X.shape[0], min_len, max_len, k=k_blocks)
     mats = _estimate_blocks(X, estimator, slices)
     observed = _mean_pairwise_stability(mats, kind, k_top)
     observed["weight_variation"] = relative_weight_variation(mats, kind)
     observed["blocks"] = [list(s) for s in slices]
     observed["block_len"] = slices[0][1] - slices[0][0]
     observed["n_variables"] = int(X.shape[1])
-    return {"observed": observed, "null": None, "slices": slices}
+    return {"observed": observed, "null": None, "slices": slices, "identifiability": ident,
+            "block_len": h1_block_len(X.shape[0], k_blocks)}
 
 
-def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator, n_reps: int = 500,
-                        k_blocks: int = 10, min_len: int = 500, max_len: int = 20000,
+def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator,
+                        block_len: Optional[int] = None,
+                        n_permutations: int = PROTOCOL_H1_N_PERMUTATIONS,
+                        seed: int = PROTOCOL_H1_SEED, k_blocks: int = 10,
                         kind: Optional[str] = None, k_top: Optional[int] = None,
-                        seed: int = 2027) -> Dict[str, object]:
-    """Null distribution of block stability under independent circular shifts per variable."""
+                        rng: Optional[np.random.Generator] = None) -> Dict[str, object]:
+    """H1 null distribution under the frozen independent circular-shift protocol.
+
+    Each variable is shifted independently by ``u_j ~ UniformInteger[block_len, n_fit-block_len]``
+    (both bounds inclusive; equivalent to ``rng.integers(block_len, n_fit-block_len+1)``), then the
+    *same* H1 block partition and relationship estimation pipeline is rerun.  ``n_permutations``
+    and ``seed`` default to the values frozen in the protocol (5000 / 2027).
+    """
     X = np.asarray(X_fit, dtype=np.float64)
-    rng = np.random.default_rng(seed)
+    if X.ndim != 2:
+        raise ValueError("X_fit must be 2-D")
     n, p = X.shape
-    slices = block_slices(n, k_blocks, min_len, max_len)
+    if block_len is None:
+        block_len = h1_block_len(n, k_blocks)
+    shift_min, shift_max = h1_shift_range(n, int(block_len))
+    if int(n_permutations) < 1:
+        raise ValueError("n_permutations must be >= 1")
+    generator = rng if rng is not None else np.random.default_rng(int(seed))
+    slices = block_slices(n, k_blocks)
     kind = kind or estimator.kind
     null = []
-    for _ in range(int(n_reps)):
+    shifts_per_rep = []
+    for _ in range(int(n_permutations)):
         Xs = np.empty_like(X)
+        shifts = []
         for j in range(p):
-            shift = int(rng.integers(1, n))
+            shift = int(generator.integers(shift_min, shift_max + 1))
+            shifts.append(shift)
             Xs[:, j] = np.roll(X[:, j], shift)
+        shifts_per_rep.append(shifts)
         mats = _estimate_blocks(Xs, estimator, slices)
         rep = _mean_pairwise_stability(mats, kind, k_top)
         if np.isfinite(rep["mean_spearman"]):
             null.append(rep["mean_spearman"])
     null_arr = np.asarray(null, dtype=np.float64)
-    return {"n_reps": int(null_arr.size), "mean": float(null_arr.mean()) if null_arr.size else float("nan"),
-            "q95": float(np.quantile(null_arr, 0.95)) if null_arr.size else float("nan"),
-            "observed_quantile": None,
-            "values": null_arr.tolist()}
+    return {
+        "n_permutations_requested": int(n_permutations),
+        "n_permutations_effective": int(null_arr.size),
+        "n_permutations_failed": int(n_permutations) - int(null_arr.size),
+        "seed": int(seed),
+        "block_len": int(block_len),
+        "shift_min": int(shift_min),
+        "shift_max": int(shift_max),
+        "shift_distribution": "uniform_integer_inclusive",
+        "mean": float(null_arr.mean()) if null_arr.size else float("nan"),
+        "q95": float(np.quantile(null_arr, 0.95)) if null_arr.size else float("nan"),
+        "observed_quantile": None,
+        "values": null_arr.tolist(),
+        "shifts_first_rep": shifts_per_rep[0] if shifts_per_rep else None,
+    }
 
 
-def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator, n_reps: int = 500,
-                       k_blocks: int = 10, min_len: int = 500, max_len: int = 20000,
-                       k_top: Optional[int] = None, seed: int = 2027) -> Dict[str, object]:
-    """Full RQ1 report: observed stability, circular-shift null, empirical p, Cliff's delta."""
-    rep = stability_report(X_fit, estimator, k_blocks, min_len, max_len, k_top=k_top)
-    null = circular_shift_null(X_fit, estimator, n_reps=n_reps, k_blocks=k_blocks,
-                               min_len=min_len, max_len=max_len, k_top=k_top, seed=seed)
+def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator,
+                       block_len: Optional[int] = None,
+                       n_permutations: int = PROTOCOL_H1_N_PERMUTATIONS,
+                       k_blocks: int = 10, min_len: int = 500, max_len: int = 80000,
+                       k_top: Optional[int] = None, seed: int = PROTOCOL_H1_SEED) -> Dict[str, object]:
+    """Full RQ1 report under the frozen H1 protocol (no legacy defaults)."""
+    X = np.asarray(X_fit, dtype=np.float64)
+    rep = stability_report(X, estimator, k_blocks, min_len, max_len, k_top=k_top)
+    if not rep["identifiability"]["identifiable"]:
+        return {"identifiable": False, "reasons": rep["identifiability"]["reasons"],
+                "observed": None, "null": None, "empirical_p": None,
+                "protocol": {"n_permutations_requested": int(n_permutations),
+                             "seed": int(seed)}}
+    null = circular_shift_null(X, estimator, block_len=block_len,
+                               n_permutations=n_permutations, seed=seed, k_blocks=k_blocks,
+                               k_top=k_top)
     obs = float(rep["observed"]["mean_spearman"])
     vals = np.asarray(null["values"], dtype=np.float64)
     p_value = float((1 + np.sum(vals >= obs)) / (1 + vals.size)) if vals.size else float("nan")
     greater = float(np.mean(vals < obs)) if vals.size else float("nan")
     less = float(np.mean(vals > obs)) if vals.size else float("nan")
     cliff = greater - less
-    return {"observed": rep["observed"], "null": {k: v for k, v in null.items() if k != "values"},
-            "empirical_p": p_value, "cliffs_delta": cliff, "slices": rep["slices"]}
+    return {
+        "identifiable": True,
+        "observed": rep["observed"],
+        "null": {k: v for k, v in null.items() if k != "values"},
+        "empirical_p": p_value,
+        "cliffs_delta_descriptive": cliff,
+        "cliffs_delta_note": ("descriptive only: computed from the permutation null distribution, "
+                              "not from independent replicates"),
+        "protocol": {"n_permutations_requested": null["n_permutations_requested"],
+                     "n_permutations_effective": null["n_permutations_effective"],
+                     "seed": null["seed"], "block_len": null["block_len"],
+                     "shift_min": null["shift_min"], "shift_max": null["shift_max"]},
+        "slices": rep["slices"],
+    }

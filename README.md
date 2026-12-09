@@ -81,6 +81,11 @@ python scripts/build_revision03_baseline.py             # PREREG-03 baseline + o
 python scripts/validate_protocol.py                     # protocol v1.2.0: 78 checks, revision hash
 python scripts/audit_preregistration_03_consistency.py  # four-layer consistency (33 checks)
 python scripts/verify_preregistration_03.py             # G15-G27 acceptance (1 BLOCKED: FPR margin)
+
+# P1-NRS-PREREG-04 — H1 permutation, one-sided FPR test, seed aggregation, effect size (v1.3.0)
+python scripts/validate_protocol.py                     # protocol v1.3.0: 95 checks, revision hash
+python scripts/audit_preregistration_04_semantics.py    # semantic consistency S01-S17 (17 items)
+python scripts/verify_preregistration_04.py             # G28-G35 acceptance (G18 BLOCKED)
 ```
 
 Everything is written under `results/`; raw data is only ever read.
@@ -108,6 +113,7 @@ audits. Changes made after inspecting test results are prohibited.
 | P1-NRS-PREREG-01 | **PAPER1_PREREGISTRATION_READY** — preregistration, no experiments authorised | `docs/ACCEPTANCE_REPORT.md`, `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md` |
 | P1-NRS-PREREG-02 | **REVISION_COMPLETE_PENDING_CHATGPT_REVIEW** — directed revision, seal deferred | `docs/PREREGISTRATION_REVISION_AUDIT.md`, `docs/ACCEPTANCE_REPORT.md` |
 | P1-NRS-PREREG-03 | **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW** — H1/seed/event/FPR/capacity revision (v1.2.0); FPR margin blocked | `docs/PREREGISTRATION_REVISION_03_AUDIT.md`, `docs/ACCEPTANCE_REPORT.md` |
+| P1-NRS-PREREG-04 | **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW** — H1 permutation/FPR one-sided test/seed aggregation/effect size (v1.3.0); G18 blocked | `docs/PREREG_04_FINAL_REPORT.md`, `docs/PREREG_04_SEMANTIC_CONSISTENCY_AUDIT.md` |
 | SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
 | GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
 | baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |

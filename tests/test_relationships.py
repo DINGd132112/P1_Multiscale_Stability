@@ -206,8 +206,9 @@ def test_stability_stationary_above_null():
         X[t, 0] = 0.7 * X[t - 1, 0] + rng.normal(scale=0.3)
         X[t, 1] = 0.6 * X[t, 0] + rng.normal(scale=0.3)
         X[t, 2] = -0.4 * X[t, 1] + rng.normal(scale=0.3)
-    out = evaluate_stability(X, PearsonCorrelation(), n_reps=40, k_blocks=4,
+    out = evaluate_stability(X, PearsonCorrelation(), n_permutations=40,
                              min_len=100, max_len=400, seed=7)
+    assert out["identifiable"] is True
     assert np.isfinite(out["observed"]["mean_spearman"])
     assert out["observed"]["mean_spearman"] > out["null"]["mean"]
     assert 0.0 <= out["empirical_p"] <= 1.0
@@ -219,7 +220,6 @@ def test_circular_shift_null_preserves_shape():
     x0 = rng.normal(size=n)
     X = np.column_stack([x0, 0.7 * x0 + rng.normal(scale=0.5, size=n),
                          -0.4 * x0 + rng.normal(scale=0.5, size=n)])
-    null = circular_shift_null(X, PearsonCorrelation(), n_reps=10, k_blocks=4,
-                               min_len=100, max_len=400, seed=11)
-    assert null["n_reps"] == 10
+    null = circular_shift_null(X, PearsonCorrelation(), n_permutations=10, seed=11)
+    assert null["n_permutations_requested"] == 10
     assert len(null["values"]) == 10

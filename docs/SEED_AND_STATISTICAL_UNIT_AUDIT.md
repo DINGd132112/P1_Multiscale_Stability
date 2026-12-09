@@ -85,7 +85,7 @@ D/E 对照生成。把五个 seed 当作五个独立样本是没有依据的。
 | ΔAP（点估计） | 每数据集：5 个 seed 的配对差取均值（确定性组只有一个 seed，则直接取该值） |
 | 95% CI | 每数据集内配对时间块 bootstrap（5000 目标次数；有效次数报告） |
 | p 值 | 同一 bootstrap 的中心化零分布；Holm 在数据集层（每族 5 个） |
-| Cliff's δ | 每数据集内配对指标差（若为单 seed，则为单值；跨数据集汇总仅作描述） |
+| Cliff's δ | **NOT_ESTIMABLE**（每个数据集只有一个确定性配对差；bootstrap/seed 非独立样本）；见 `EFFECT_SIZE_AND_PAIRED_UNIT_AUDIT.md` |
 | win/tie/loss | 每数据集的配对差符号计数（跨数据集汇总单独标注为描述性） |
 | 跨 seed 稳定性 | D/E 的 5 个 seed 的 AP 极差与标准差；只作描述，不参与检验 |
 
@@ -128,3 +128,11 @@ D/E 对照生成。把五个 seed 当作五个独立样本是没有依据的。
 * 测试：`tests/test_controls_statistics.py`（bootstrap 契约/配对/有效次数）、
   `tests/test_protocol.py`（协议字段）；
 * 本审计不产生任何正式实验结果。
+
+## 10. v1.3 更新（PREREG-04）
+
+* D/E 五 Seed 的聚合顺序冻结为 **先逐 seed 计算 AP 差值，再取五个差值的平均**；Bootstrap 使用
+  同一组时间块索引作用于标签、B2 分数与全部五个 seed 分数（`statistics.py`；
+  `test_seed_aggregation.py`）；
+* 数据集层 Cliff's δ 判为 NOT_ESTIMABLE，效应报告改为 ΔAP + CI + W/T/L + 方向一致性；
+* Seed 仍然不是独立统计样本（`n_statistical_units = 1`）。
