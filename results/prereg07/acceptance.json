@@ -3,7 +3,7 @@
   "protocol_version": "p1-nrs-prereg-v1.3.0",
   "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
   "branch": "p1-nrs-prereg-07",
-  "head": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+  "head": "89702c6ed666c78c998be402713ff7ea8245e7a0",
   "n_training_runs": 5,
   "n_h1_runs": 5,
   "datasets": [
@@ -318,18 +318,18 @@
       "name": "Full test suite",
       "status": "PASS",
       "evidence": {
-        "tail": "383 passed, 1 skipped in 10.62s"
+        "tail": "383 passed, 1 skipped in 9.34s"
       }
     },
     {
       "gate": "G87",
       "name": "Git sync",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": {
         "branch": "p1-nrs-prereg-07",
-        "head": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
-        "remote_head": "",
-        "clean": false
+        "head": "89702c6ed666c78c998be402713ff7ea8245e7a0",
+        "remote_head": "89702c6ed666c78c998be402713ff7ea8245e7a0",
+        "clean": true
       }
     },
     {
@@ -340,9 +340,9 @@
     }
   ],
   "n_gates": 18,
-  "n_failed": 1,
+  "n_failed": 0,
   "n_blocked": 0,
-  "final_status": "TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED",
+  "final_status": "TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION",
   "blocked": [
     "formal Test access NOT_GRANTED",
     "H1-H4 formal hypothesis tests not authorised",
