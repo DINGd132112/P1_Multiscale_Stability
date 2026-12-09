@@ -1,0 +1,348 @@
+{
+  "phase": "P1-NRS-PREREG-05 Acceptance Patch",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "base_commit": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+  "current_commit": "15fa49858dea6953a1d06341e6033a8175eb8a05",
+  "branch": "p1-nrs-acceptance-patch-05",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "experiment_authorisation": "NOT_GRANTED",
+  "g18_status": "BLOCKED_PENDING_OWNER_DECISION",
+  "semantic_audit": {
+    "matrix": [
+      {
+        "id": "S01",
+        "item": "H1 block partition",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S02",
+        "item": "H1 inclusive shift range",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S03",
+        "item": "H1 5000 permutations / seed 2027",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S04",
+        "item": "seeds are not independent samples",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S05",
+        "item": "D/E per-seed delta then mean",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S06",
+        "item": "paired non-overlapping block bootstrap",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S07",
+        "item": "FPR one-sided paired bootstrap test",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S08",
+        "item": "A_cap four-dimension capacity",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S09",
+        "item": "event hit window and max matching",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S10",
+        "item": "Cliff's delta NOT_ESTIMABLE",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S11",
+        "item": "H2 four necessary comparisons",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S12",
+        "item": "H3/H4 split",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S13",
+        "item": "version and hash",
+        "ok": true,
+        "detail": {
+          "retired": [
+            "paper1_prereg_v1.v1.0.0.sealed.sha256.retired",
+            "paper1_prereg_v1.v1.1.0.revision.sha256.retired",
+            "paper1_prereg_v1.v1.2.0.revision.sha256.retired"
+          ]
+        }
+      },
+      {
+        "id": "S14",
+        "item": "governance protection",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S15",
+        "item": "no legacy H1 defaults",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S16",
+        "item": "no conflicting legacy definitions in D2/D3",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S17",
+        "item": "cross-dataset W/T/L and direction consistency",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S18",
+        "item": "YAML version metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S19",
+        "item": "D2 version metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S20",
+        "item": "D3 version metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S21",
+        "item": "protocol.py version metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S22",
+        "item": "validate_protocol.py version metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S23",
+        "item": "FPR design document metadata",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S24",
+        "item": "H1 p-value denominator fixed at 5001",
+        "ok": true,
+        "detail": {
+          "empirical_p": 0.0001999600079984003
+        }
+      },
+      {
+        "id": "S25",
+        "item": "failed permutation -> NOT_IDENTIFIABLE",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S26",
+        "item": "FPR incomplete margin -> INVALID_CONFIGURATION",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S27",
+        "item": "FPR empty margin rejected",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S28",
+        "item": "absolute/burden unit consistency",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "id": "S29",
+        "item": "D/E exact five-seed set",
+        "ok": true,
+        "detail": {
+          "rejects": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      {
+        "id": "S30",
+        "item": "governance state consistency",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "n_items": 30,
+    "n_failed": 0,
+    "all_pass": true
+  },
+  "gates": [
+    {
+      "gate": "G36",
+      "name": "H1 p-value denominator",
+      "status": "PASS",
+      "evidence": {
+        "denominator": 5001,
+        "all_permutations_required": true
+      }
+    },
+    {
+      "gate": "G37",
+      "name": "FPR empty-margin guard",
+      "status": "PASS",
+      "evidence": "INVALID_CONFIGURATION"
+    },
+    {
+      "gate": "G38",
+      "name": "FPR four-metric completeness",
+      "status": "PASS",
+      "evidence": "INVALID_CONFIGURATION"
+    },
+    {
+      "gate": "G39",
+      "name": "FPR one-sided upper-bound decision",
+      "status": "PASS",
+      "evidence": {
+        "point": 0.03043478260869565,
+        "upper": 0.08399999999999999,
+        "margin_abs": 0.05721739130434782,
+        "status": "FAIL"
+      }
+    },
+    {
+      "gate": "G40",
+      "name": "absolute/burden unit consistency",
+      "status": "PASS",
+      "evidence": "INVALID_CONFIGURATION"
+    },
+    {
+      "gate": "G42",
+      "name": "D/E exact five seeds",
+      "status": "PASS",
+      "evidence": {
+        "rejects": true
+      }
+    },
+    {
+      "gate": "G43",
+      "name": "document version consistency",
+      "status": "PASS",
+      "evidence": {
+        "D1": true,
+        "D2": true,
+        "D3": true
+      }
+    },
+    {
+      "gate": "G44",
+      "name": "semantic audit S01-S30",
+      "status": "PASS",
+      "evidence": {
+        "items": 30,
+        "failed": []
+      }
+    },
+    {
+      "gate": "G45",
+      "name": "complete test suite",
+      "status": "PASS",
+      "evidence": {
+        "passed": 358,
+        "skipped": 1,
+        "returncode": 0,
+        "tail": "358 passed, 1 skipped in 7.62s"
+      }
+    },
+    {
+      "gate": "G46",
+      "name": "Git delivery",
+      "status": "PASS",
+      "evidence": {
+        "branch": "p1-nrs-acceptance-patch-05",
+        "local_head": "15fa49858dea6953a1d06341e6033a8175eb8a05",
+        "remote_head": "15fa49858dea6953a1d06341e6033a8175eb8a05",
+        "clean": true
+      }
+    },
+    {
+      "gate": "G47",
+      "name": "governance protection",
+      "status": "PASS",
+      "evidence": {
+        "authorisation": "NOT_GRANTED",
+        "seal": "DEFERRED_PENDING_REVIEW",
+        "G18": "BLOCKED_PENDING_OWNER_DECISION",
+        "guard_refuses": true,
+        "formal_runs": false
+      }
+    },
+    {
+      "gate": "G41",
+      "name": "H1 formal-entry protection",
+      "status": "PASS",
+      "evidence": {
+        "block_len": null,
+        "n_permutations": 5000,
+        "seed": 2027,
+        "k_blocks": 10,
+        "k_top": null
+      }
+    },
+    {
+      "gate": "G18",
+      "name": "FPR non-inferiority margin",
+      "status": "BLOCKED_PENDING_OWNER_DECISION",
+      "evidence": {
+        "margin": null
+      }
+    }
+  ],
+  "n_gates": 13,
+  "n_failed": 0,
+  "n_blocked": 1,
+  "tests": {
+    "passed": 358,
+    "skipped": 1,
+    "returncode": 0,
+    "tail": "358 passed, 1 skipped in 7.62s"
+  },
+  "final_status": "REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW",
+  "known_blocked": [
+    "G18 FPR non-inferiority margin (owner decision)",
+    "final_freeze.json OPEN_EXTERNAL"
+  ]
+}
