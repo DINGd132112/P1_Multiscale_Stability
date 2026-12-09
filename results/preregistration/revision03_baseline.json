@@ -1,0 +1,74 @@
+{
+  "phase": "P1-NRS-PREREG-03",
+  "branch": "p1-nrs-prereg-03",
+  "head": "dc58a3455aac6acb9249a61f87020862aa4451b1",
+  "origin_master": "dc58a3455aac6acb9249a61f87020862aa4451b1",
+  "worktree_clean_at_start": false,
+  "protocol_before": {
+    "version": "p1-nrs-prereg-v1.1.0",
+    "declared_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+    "computed_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+    "status": "REVISION_PENDING_CHATGPT_REVIEW",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "revision_hash_file": "configs\\protocol\\paper1_prereg_v1.revision.sha256",
+    "revision_hash_file_matches": true
+  },
+  "governance_authorisation": "NOT_GRANTED",
+  "target_files": {
+    "docs/PAPER1_RESEARCH_OBJECTIVES.md": {
+      "exists": true,
+      "size": 16638,
+      "git_blob": "1cc87d71322fa48eae50b56b86e78f7e81456f0e",
+      "sha256": "c468c4baf87f1d633df0f0b34d18416101d9ea27bda86415c1452d9e67b3c65b"
+    },
+    "docs/EXPERIMENT_DESIGN.md": {
+      "exists": true,
+      "size": 17013,
+      "git_blob": "2ef2a5eada0a426ee05f771c9e0b8697147901ce",
+      "sha256": "e4c0ac83168c95cb64158fbf10ad48d907534b3922ed5cfd97e4673cf14b1c5f"
+    },
+    "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md": {
+      "exists": true,
+      "size": 14868,
+      "git_blob": "ca65158ac54b23b8fff68ebffaafe93e870dac68",
+      "sha256": "49ce7e28a185d2fe955f8692c26cf01f7ba9809916c2d92271ace51a9259627c"
+    },
+    "configs/protocol/paper1_prereg_v1.yaml": {
+      "exists": true,
+      "size": 18920,
+      "git_blob": "a1cffd9035092b895ff6e65c650389c2628462da",
+      "sha256": "97558739a3f50d5b167f1d33dae0ff203b79ca4737f557a14f35da35cef69afd"
+    },
+    "docs/ACCEPTANCE_REPORT.md": {
+      "exists": true,
+      "size": 11957,
+      "git_blob": "6cf498185d953a94fb5434aef89c4aece56b029e",
+      "sha256": "e4291256ffca1b74ad9bc073f588d0554c8b186e036cca58e51aba3e5a7f0c09"
+    }
+  },
+  "protected_evidence": {
+    "docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md": {
+      "git_blob": "aad80b2649778066efd677ffc7655ea67cce5b83",
+      "sha256": "8adb20b6961f5eed10e462c03730cbd0d8e20da1ed2d93013ac11b01c976a935"
+    },
+    "docs/W1.7_PROTOCOL_RECOMMENDATION.md": {
+      "git_blob": "bc1ff43b5e4690ed04d56e23d97d18efc2ff7811",
+      "sha256": "ac00a8c7e635811a2207a53eff334d9ce7cabac954e9223a07c382b35b0796e2"
+    },
+    "docs/W1.7_ACCEPTANCE.md": {
+      "git_blob": "b492683e30389c34c76b420b21d1852e0dc6134b",
+      "sha256": "2294aac251f0ccec00a4aaf25b77b992deda41d76df04a0dbfbd9e3415aee6a4"
+    },
+    "results/audit/w17_g_synthesis.json": {
+      "git_blob": "219e2b1fa7e7d6edc71cb28ed72074c2c4138580",
+      "sha256": "279bd59ade53190d99f6e0ba8aa166747d6556e2afa0f539a0c698a484c9541e"
+    }
+  },
+  "formal_run_records": [],
+  "final_freeze_status": "OPEN_EXTERNAL",
+  "notes": [
+    "PREREG-02 commits: 2a21241 (revision), dc58a34 (docs note)",
+    "v1.1.0 revision hash: 574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+    "this baseline is recorded before any v1.2.0 edit"
+  ]
+}

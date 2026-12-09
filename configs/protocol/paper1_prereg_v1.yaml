@@ -1,35 +1,37 @@
 # =============================================================================
-# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH） — REVISION v1.1.0
+# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH） — REVISION v1.2.0
 # 文件：configs/protocol/paper1_prereg_v1.yaml
-# 状态：REVISION_PENDING_CHATGPT_REVIEW（定向修订完成，等待 ChatGPT 复审；未授权正式实验）
+# 状态：REVISION_PENDING_CHATGPT_REVIEW（PREREG-03 定向修订；未授权正式实验）
 #
-# 修订要点（P1-NRS-PREREG-02）：
-#   1. 三层异常定义冻结：marginal / conditional-response / relational，B1 只属 conditional，
-#      B2 才是 relational；RQ2 的核心比较是 B2 vs A2，且必须同时对比 D / E / A_cap。
-#   2. H2 拆分为 H2-A / H2-D / H2-E / H2-CAP 四个必要条件，分别设检验族。
-#   3. H1 的块划分、循环移位置换、唯一主指标、不可识别条件全部显式冻结。
-#   4. 事件级评价、B2 窗口、分位数口径、Bootstrap 块长、低 FPR 可识别性写入协议。
-#   5. 协议封印暂缓：本版只计算并记录 revision hash，最终封印待 ChatGPT 复审通过后执行。
+# v1.2.0 修订（P1-NRS-PREREG-03）：
+#   R1 H1 块划分数学定义修正（余数由 floor 边界公式分配，不再声称归末块）
+#   R2 Seed 与统计单位：区分时间块/Seed/数据集/Holm 四种单位，确定性组单 Seed、随机对照多 Seed
+#   R3 事件匹配：命中窗口改为 [event_start, event_start+tol]；最大基数+最小总延迟匹配；
+#      事件结束后报警不计命中；Bootstrap 仅覆盖 Recall
+#   R4 FPR 非劣性框架：界值须由项目负责人先冻结；当前 BLOCKED_PENDING_OWNER_DECISION
+#   R5 A_cap 容量匹配：参数/有效自由度/计算预算/输入信息四维分开；闭式估计器仅可做自由度匹配
+#   N1 Bootstrap 类型：paired non-overlapping block bootstrap，目标次数与有效次数分开
+#   N2 事件报告：原始/合并/匹配/未匹配计数与明细全部报告
 #
-# 读取者：src/protocol.py（唯一）。任何内容变更必须递增版本并重新记录 revision hash。
+# 封印暂缓：seal_status = DEFERRED_PENDING_REVIEW；最终封印须 ChatGPT + 项目负责人批准。
+# 读取者：src/protocol.py（唯一）。
 # =============================================================================
 
 protocol:
-  protocol_version: "p1-nrs-prereg-v1.1.0"
-  # sha256 over canonical JSON of this document with this field masked (see docs/PROVENANCE_SPEC.md)
-  # written by: python scripts/validate_protocol.py --seal   (sets revision hash; final seal deferred)
-  protocol_hash: "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+  protocol_version: "p1-nrs-prereg-v1.2.0"
+  protocol_hash: "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
   status: "REVISION_PENDING_CHATGPT_REVIEW"
   seal_status: "DEFERRED_PENDING_REVIEW"
-  supersedes: "p1-nrs-prereg-v1.0.0"
-  created_utc: "2026-12-09T15:00:00Z"
+  supersedes: "p1-nrs-prereg-v1.1.0"
+  revision_of_hash: "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+  created_utc: "2026-12-09T16:00:00Z"
   parent_protocols:
     full_baseline: "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference"
     p1_data_protocol: "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
 
 project:
   paper: "Paper 1 — Normal multivariate relational stability and relational anomaly evidence"
-  research_phase: "P1-NRS-PREREG-02 (directed revision; formal experiments NOT authorised)"
+  research_phase: "P1-NRS-PREREG-03 (directed revision; formal experiments NOT authorised)"
   objective_document: "docs/PAPER1_RESEARCH_OBJECTIVES.md"
   preregistration_document: "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md"
   design_document: "docs/EXPERIMENT_DESIGN.md"
@@ -70,18 +72,24 @@ data:
     rq3_long_steps: 512
     rq1_block_partition:
       rule: |
-        Fit rows are split into exactly 10 contiguous non-overlapping blocks using integer
-        boundaries edges_i = floor(i * n_fit / 10), i = 0..10. The remainder (n_fit mod 10 rows)
-        is assigned to the last block. All Fit rows are used.
+        H1 uses exactly 10 contiguous, non-overlapping blocks of the Fit rows, defined by the
+        integer boundaries edges_i = floor(i * n_fit / 10), i = 0..10, with
+        block_i = [edges_i, edges_{i+1}). The boundaries cover every Fit row exactly once.
+        The n_fit mod 10 remainder rows are distributed across blocks BY THE FLOOR FORMULA;
+        it is incorrect to say the remainder is assigned to the last block.
+        For example n_fit = 103 gives block lengths [10, 10, 10, 11, 10, 10, 11, 10, 10, 11].
       n_blocks: 10
-      boundary_rule: "edges_i = floor(i * n_fit / 10), contiguous, non-overlapping, exhaustive"
-      remainder_rule: "last block absorbs n_fit mod 10 rows (<= 9)"
+      boundary_rule: "edges_i = floor(i * n_fit / 10), i = 0..10; block_i = [edges_i, edges_{i+1})"
+      remainder_rule: "distributed by the floor formula, never all assigned to the last block"
+      example_103_lengths: [10, 10, 10, 11, 10, 10, 11, 10, 10, 11]
       mean_block_len_min: 500
       mean_block_len_max: 80000
+      min_block_rows: 3
       not_identifiable_rule: >
-        If the mean block length falls outside [500, 80000], or any block has fewer than 3 rows,
-        the dataset is reported NOT_IDENTIFIABLE for H1. The block count and limits must not be
-        changed after seeing results.
+        If the mean block length falls outside [500, 80000] or any block has fewer than 3 rows,
+        H1 is NOT_IDENTIFIABLE for that dataset. Block count, formula and limits must not change
+        after seeing results.
+      implementation: "src/relationships/stability.py::h1_partition / h1_identifiability"
     rq1_circular_shift:
       operation: "each variable independently circularly shifted; cross-variable time alignment broken"
       shift_distribution: "uniform integer in [block_len, n_fit - block_len]"
@@ -106,9 +114,9 @@ evaluation:
   primary_metric: "auprc_ap"
   secondary_metrics: [auroc, precision, recall, f1, event_recall, event_precision,
                       mean_detection_delay, far_per_10k_normal]
-  diagnostics_required: [realised_test_fpr, time_block_fpr, calibration_ess,
-                         effective_tail_points, threshold_bootstrap_ci, threshold_gap_over_se,
-                         score_q99_ratio, identifiability_flag]
+  diagnostics_required: [realised_test_fpr, time_block_fpr, threshold_bootstrap_ci,
+                         threshold_gap_over_se, score_q99_ratio, identifiability_flag,
+                         far_per_10k_normal, time_block_fpr_max, time_block_fpr_distribution]
   time_block_fpr:
     n_blocks: 10
     boundary_rule: "equal-width contiguous blocks of the official test split by row order"
@@ -116,18 +124,54 @@ evaluation:
   event_evaluation:
     enabled: true
     extraction: "maximal contiguous runs of label==1 in the official test split"
-    alarm_merging: "alarms separated by <= merge_gap steps are one alarm segment"
+    alarm_merging: "raw alarm runs separated by <= merge_gap steps are one merged segment"
     merge_gap_steps: 5
-    duplicate_rule: "one label event can be matched by at most one alarm segment (no double count)"
-    matching_rule: "alarm segment matches an event if it overlaps the event or starts within delay_tolerance after it"
-    delay_tolerance_steps: 100
-    detection_delay: "first alarm step inside the event minus event start (>=0); misses are censored"
+    hit_definition: "an alarm segment is a hit iff event_start <= alarm_start <= event_start + delay_tolerance_steps"
+    hit_window: "inclusive [event_start, event_start + delay_tolerance_steps]"
+    alarm_before_event_start: "not a hit"
+    late_alarms_policy: >
+      Alarms starting after the hit window (including after the event end) are not counts as
+      successful detections; they are reported separately as unmatched/late alarms and never
+      counted in event recall.
+    matching_algorithm: "maximum-cardinality bipartite matching, ties broken by minimum total delay"
+    matching_algorithm_implementation: "src/evaluation/event_eval.py::match_events (min-cost max-flow)"
+    duplicate_rule: "one event and one alarm segment are each used at most once; no double counting"
+    detection_delay: "alarm_start - event_start (>=0) for matched pairs only; misses are censored"
     event_recall: "matched events / labelled events"
-    event_precision: "alarm segments matched to an event / alarm segments (unmatched = false alarm)"
-    event_bootstrap: {unit: label_events, n_reps: 5000, seed: 2026}
+    event_precision: "matched alarm segments / merged alarm segments"
+    required_counts: [n_events, n_matched_events, n_missed_events, n_raw_alarm_segments,
+                      n_merged_alarm_segments, n_matched_alarm_segments,
+                      n_unmatched_alarm_segments]
+    required_details: [event_id, event_start, event_end, alarm_id, alarm_start, alarm_end,
+                       delay, match_type]
+    delay_reporting: [matched_event_delays, missed_events, mean_delay, median_delay]
+    event_bootstrap: {unit: label_events, n_reps: 5000, seed: 2026, scope: recall_only}
     point_adjust: false
     minimum_events: 5
     minimum_events_rule: "datasets with < 5 labelled events report descriptive event metrics only"
+  fpr_non_inferiority:
+    status: "BLOCKED_PENDING_OWNER_DECISION"
+    margin: null
+    margin_owner: "project owner"
+    freeze_policy: >
+      The non-inferiority margin must be frozen before any test result is inspected. It may be
+      justified only by application tolerance, pre-existing normal-calibration evidence, or an
+      explicit false-alarm cost definition. It must never be chosen from this phase's test FPR,
+      from how easy it is to pass, or from dataset attractiveness.
+    candidate_schemes:
+      absolute_delta: "FPR_method - FPR_reference <= margin_abs"
+      relative_ratio: "(FPR_method + eps) / (FPR_reference + eps) <= margin_rel"
+      burden_per_10k: "(FPR_method - FPR_reference) * 10000 <= margin_burden"
+      block_max: "max_block_FPR_method - max_block_FPR_reference <= margin_block_max"
+    candidate_reporting: "all configured schemes are reported; none is silently selected"
+    decision_matrix:
+      A: "AP improvement + FPR non-inferior -> ranking gain under the frozen false-alarm constraint"
+      B: "AP improvement + FPR not non-inferior -> ranking gain only; no practical detection claim"
+      C: "no AP improvement + FPR improvement -> false-alarm control only; H2 NOT supported"
+      D: "no AP improvement and no FPR improvement -> corresponding H2 condition not supported"
+      E: "FPR non-inferiority not identifiable -> NOT_IDENTIFIABLE; never treated as PASS"
+    cannot_use_nonsignificance: true
+    implementation: "src/evaluation/noninferiority.py"
   identifiability:
     rule: "target_fpr * calibration_ESS >= 10"
     status: "reporting gate, NOT a guarantee that the realised FPR reaches the target"
@@ -142,6 +186,7 @@ evaluation:
     - "choosing thresholds, relations, features or models on test labels"
     - "promoting P-BUDGET to the primary protocol"
     - "reporting a low-FPR operating point when the identifiability flag is false"
+    - "claiming FPR non-inferiority from a non-significant difference"
 
 research:
   anomaly_layers:
@@ -163,32 +208,41 @@ research:
       primary_distance: frobenius_normalised
   groups:
     A1: {role: "simple marginal baseline", level: marginal, model: "z-score on Fit statistics",
-         capacity: "0 free parameters", comparator: A2, purpose: "descriptive baseline"}
+         capacity: "0 free parameters", comparator: A2, purpose: "descriptive baseline",
+         determinism: deterministic}
     A2: {role: "PRIMARY univariate comparator", level: marginal,
-         model: "univariate ridge AR on own lags (L=16)", capacity: "matched to A_cap where needed",
-         comparator: "B2 (primary)", purpose: "the only univariate reference used in H2"}
+         model: "univariate ridge AR on own lags (L=16)", capacity: "closed-form; p*L coefficients",
+         comparator: "B2 (primary)", purpose: "the only univariate reference used in H2",
+         determinism: deterministic}
     A_cap: {role: "capacity-matched univariate control", level: marginal,
-            model: "A2 widened (hidden/lags) to match B2 parameter count within +/-10%",
-            capacity: "matched to B2", comparator: B2, purpose: "rule out capacity explanation"}
+            model: "A2 widened (lags/features) to match B2 effective dof and compute where possible",
+            capacity: "four dimensions reported separately; parameter matching only when B2 has parameters",
+            comparator: B2, purpose: "test whether B2 gain can be explained by capacity",
+            determinism: deterministic}
     B1: {role: "conditional-response model", level: conditional,
          model: "ridge/VAR residual conditioned on other variables + joint history",
-         capacity: "reported", comparator: "A2 and A_cap", purpose: "conditional-information increment ONLY"}
+         capacity: "reported", comparator: "A2 and A_cap", purpose: "conditional-information increment ONLY",
+         determinism: deterministic}
     B2: {role: "RELATIONAL STRUCTURE model (RQ2 core)", level: relational,
          model: "distance between rolling relationship estimate and G_ref",
-         capacity: "reported; matched against A_cap", comparator: "A2, A_cap, D, E",
-         purpose: "test whether relationship structure has independent incremental value"}
+         capacity: "reported across four dimensions", comparator: "A2, A_cap, D, E",
+         purpose: "test whether relationship structure has independent incremental value",
+         determinism: deterministic}
     C1: {role: "fusion of A2 + B1", level: fusion, model: "rank fusion frozen on calibration",
-         comparator: "A2, B1", purpose: "does conditional information add to marginal"}
+         comparator: "A2, B1", purpose: "does conditional information add to marginal",
+         determinism: deterministic}
     C2: {role: "fusion of A2 + B2", level: fusion, model: "rank fusion frozen on calibration",
-         comparator: "A2, B2", purpose: "does relational information add to marginal"}
+         comparator: "A2, B2", purpose: "does relational information add to marginal",
+         determinism: deterministic}
     D: {role: "relationship-destruction negative control", level: relational,
         methods: [column_permutation_within_block, wrong_edge_graph, time_shift,
                   random_edge_rewiring, fixed_margin_break_relation],
-        comparator: "B2", purpose: "same pipeline, destroyed relationship content"}
+        comparator: "B2", purpose: "same pipeline, destroyed relationship content",
+        determinism: stochastic_control_generation}
     E: {role: "random-relationship control (matched edges + capacity)", level: relational,
         model: "Erdos-Renyi graph with the same edge count/degree as G_ref",
-        capacity: "matched to B2", comparator: "B2",
-        purpose: "exclude random structure and capacity explanations"}
+        capacity: "matched to B2", comparator: "B2", purpose: "exclude random structure and capacity",
+        determinism: stochastic_control_generation}
   rqs:
     - {id: RQ1, title: "stability of normal cross-variable relationship estimates",
        hypotheses: [H1], status: "core prerequisite", gate: "H1 pass -> H2 may start"}
@@ -206,17 +260,47 @@ research:
     freeze_policy: "H ids freeze only after ChatGPT review; no reordering after results"
   primary_comparisons:
     - {id: CMP-H2A, left: B2, right: A2, metric: auprc_ap, family: F-H2A,
-       direction: "left > right", unit: dataset_seed_pair}
+       direction: "left > right", primary_unit: dataset,
+       uncertainty_unit: paired_time_block_bootstrap}
     - {id: CMP-H2D, left: B2, right: D, metric: auprc_ap, family: F-H2D,
-       direction: "left > right", unit: dataset_seed_pair}
+       direction: "left > right", primary_unit: dataset,
+       uncertainty_unit: paired_time_block_bootstrap}
     - {id: CMP-H2E, left: B2, right: E, metric: auprc_ap, family: F-H2E,
-       direction: "left > right", unit: dataset_seed_pair}
+       direction: "left > right", primary_unit: dataset,
+       uncertainty_unit: paired_time_block_bootstrap}
     - {id: CMP-H2CAP, left: B2, right: A_cap, metric: auprc_ap, family: F-H2CAP,
-       direction: "left > right", unit: dataset_seed_pair}
+       direction: "left > right", primary_unit: dataset,
+       uncertainty_unit: paired_time_block_bootstrap}
+  seed_and_statistical_unit:
+    deterministic_groups: [A1, A2, A_cap, B1, B2, C1, C2]
+    stochastic_groups: [D, E]
+    neural_models: "none in the H2 phase; RQ5 is deferred"
+    deterministic_seed: 42
+    stochastic_seeds: [42, 43, 44, 45, 46]
+    seed_role: "training/control randomness only; NEVER an independent statistical replicate"
+    seed_aggregation:
+      deterministic: "single run at seed 42; no replication and no pseudo-replication"
+      stochastic: "mean over seeds 42-46, with per-seed results reported as stability"
+    primary_unit: dataset
+    uncertainty_unit: paired_time_block_bootstrap
+    holm_unit: dataset_within_comparison_family
+    cliff_delta_unit: per-dataset paired metric differences
+    win_tie_loss_unit: per-dataset paired metric differences
+    prohibition: "copying a deterministic result to fill five seeds is forbidden"
   statistics:
+    bootstrap_type: "paired_non_overlapping_block_bootstrap"
+    bootstrap_contract:
+      block_construction: "contiguous non-overlapping blocks; last block may be shorter"
+      resampling: "blocks drawn with replacement"
+      pairing: "identical block indices for labels and both compared score series"
+      invalid_sample_policy: "discarded when resampled labels contain one class only"
+      n_reps_semantics: "target draws; effective draws reported separately"
+      ci: "95% percentile, unadjusted"
+      not_supported: ["moving block bootstrap", "unpaired resampling",
+                      "event precision/delay confidence intervals"]
     bootstrap_reps: 5000
     paired: true
-    resampling_unit: "contiguous test blocks; event-level resampling for event metrics"
+    resampling_unit: "contiguous test blocks; event-level resampling for event recall only"
     block_lengths_steps: {msl: 10, smap: 10, psm: 10, swat: 32, wadi: 28}
     block_length_source: "ACF of stored calibration scores (first lag < 1/e), median across runs, clamped [10, 2000]"
     block_length_sensitivity: "p90 ACF length reported as sensitivity; not used for selection"
@@ -227,21 +311,37 @@ research:
     win_tie_loss: true
     p_value_policy: "secondary to CI and effect size; never pooled across datasets as false independence"
     event_level_bootstrap: true
+    event_bootstrap_scope: "event recall only"
   support_rules:
     H1: ">=3/5 datasets: empirical permutation p < 0.05 AND null q95 < observed AND Cliffs delta >= 0.33"
     H2-A: ">=3/5 datasets: B2 > A2 with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
     H2-D: ">=3/5 datasets: B2 > D with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
     H2-E: ">=3/5 datasets: B2 > E with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
-    H2-CAP: ">=3/5 datasets: B2 > A_cap with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
-    H2_overall: "all four necessary conditions pass, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible across seeds"
+    H2-CAP: ">=3/5 datasets: B2 > A_cap with Holm-adjusted p < 0.05 and unadjusted CI lower > 0; NOT_IDENTIFIABLE if capacity cannot be matched"
+    H2_overall: >
+      all four necessary conditions pass, FPR non-inferiority status is PASS under the
+      owner-frozen margin, no hidden FPR burden, no leakage, identifiability satisfied,
+      results reproducible under the seed policy
     H3: ">=3/5 datasets: AP(short+long) - max(AP(short), AP(long)) paired CI lower > 0"
     H4: ">=3/5 datasets: AP(32+128+512) - AP(32+512) paired CI lower > 0"
   non_support_rules:
-    H2: "if B2 vs random relationship (E) shows no difference -> relationship content does not matter; if B2 vs A_cap shows no difference -> capacity confounding (cannot adjudicate); if only B1 beats baselines -> conditional information only, H2 NOT supported"
+    H2: "if B2 vs random relationship (E) shows no difference -> relationship content does not matter; if B2 vs A_cap shows no difference -> capacity confounding (cannot adjudicate); if only B1 beats baselines -> conditional information only, H2 NOT supported; if FPR non-inferiority is BLOCKED -> H2 cannot be finally adjudicated"
+  fpr_decision:
+    rule: "H2 overall requires FPR non-inferiority PASS; AP-supported but FPR-costly results are ranking-only claims"
+    if_blocked: "H2 overall = BLOCKED_PENDING_OWNER_DECISION; ranking evidence may still be reported separately"
+    cannot_substitute: "non-significant FPR difference is not evidence of non-inferiority"
   groups_capacity:
-    parameter_count_rule: "B2 and A_cap parameter counts within +/-10%; B1 reported separately"
-    training_budget_rule: "same epochs/early stopping/compute budget for paired groups"
-    input_information_rule: "all groups see all variables; A2 models the target only"
+    dimensions:
+      parameter_count: "trainable parameters only; closed-form estimators report 0"
+      effective_dof: "correlation-type: p(p-1)/2; ridge-VAR: coefficient count (upper bound)"
+      compute_budget: "relationship-estimation count, window, and wall-clock (wall-clock pending authorised experiment)"
+      input_information: "variables, history window, observations"
+    matching_rule: "A_cap matches effective dof + compute + input information; parameter count matched only when B2 has trainable parameters"
+    tolerance: "parameter counts within +/-10% when parameter matching applies"
+    a_cap_not_identifiable_rule: "if no defensible matching exists for a B2 estimator, H2-CAP = NOT_IDENTIFIABLE"
+    prohibition: "do not fabricate model parameters to force a parameter-count match"
+    audit_document: "docs/CAPACITY_MATCHING_AUDIT.md"
+    implementation: "src/relationships/capacity.py"
 
 relationships:
   estimators:
@@ -249,7 +349,7 @@ relationships:
     R-S: {type: spearman, kind: undirected, role: "robust sensitivity"}
     R-PC: {type: partial_correlation, kind: undirected, role: "primary undirected"}
     R-RIDGE: {type: ridge_var, kind: directed, role: "primary directed"}
-    R-WINS: {type: winsorized_pearson, kind: undirected, role: "robustness (added in revision)"}
+    R-WINS: {type: winsorized_pearson, kind: undirected, role: "robustness"}
   marginal_contamination_diagnostics:
     D1_standardised_vs_raw: "compare s_rel on raw vs marginal-standardised variables"
     D2_robust_estimator: "compare R-PC/R-P with R-S/R-WINS; method dependence must be reported"
@@ -265,6 +365,7 @@ relationships:
 
 reproducibility:
   random_seeds: {neural: [42, 43, 44, 45, 46], deterministic: [42]}
+  seed_policy: "see research.seed_and_statistical_unit; seeds are not independent replicates"
   deterministic_settings:
     torch_deterministic: true
     cudnn_deterministic: true
@@ -281,10 +382,15 @@ reporting:
   score_q99_ratio: true
   identifiability_flag: true
   realised_test_fpr: true
+  far_per_10k_normal: true
+  time_block_fpr_max: true
+  time_block_fpr_distribution: true
   event_metrics: true
+  event_count_details: true
   unadjusted_ci_labelling: true
   per_dataset_tables_required: true
   cross_protocol_merging_forbidden: true
+  fpr_non_inferiority: true
 
 provenance:
   spec: "docs/PROVENANCE_SPEC.md"
@@ -317,4 +423,7 @@ governance:
     - "W2 full baseline runs"
     - "new formal result generation"
   review_owner: "ChatGPT (independent review) + project owner approval"
-  release_condition: "G0-G14 all pass in the revision audit AND a separate experiment-start request is approved"
+  release_condition: "G0-G27 all pass in the revision audit AND a separate experiment-start request is approved"
+  owner_decisions_required:
+    - "FPR non-inferiority margin (BLOCKED_PENDING_OWNER_DECISION)"
+    - "final_freeze.json disposition (OPEN_EXTERNAL)"

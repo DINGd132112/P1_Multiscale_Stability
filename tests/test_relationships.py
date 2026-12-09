@@ -6,6 +6,8 @@ real dataset.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -17,6 +19,8 @@ from src.relationships import (
     block_slices,
     circular_shift_null,
     evaluate_stability,
+    h1_identifiability,
+    h1_partition,
     jaccard_topk,
     relative_weight_variation,
     stability_report,
@@ -40,14 +44,81 @@ def test_stability_rejects_two_variables():
 
 
 def test_block_slices_contiguous_and_non_overlapping():
-    slices = block_slices(10_000, 10, min_len=500, max_len=20000)
+    slices = block_slices(10_000, 10)
     assert len(slices) == 10
     assert all(b - a == 1000 for a, b in slices)
     assert all(slices[i][1] == slices[i + 1][0] for i in range(len(slices) - 1))
 
 
-def test_block_slices_clamps_block_length():
-    slices = block_slices(1_000_000, 10, min_len=500, max_len=20000)
+# ------------------------------------------------------------------ H1 partition (revision v1.2)
+@pytest.mark.parametrize("n", [100, 101, 103, 107, 999, 1000])
+def test_h1_partition_formula_and_coverage(n):
+    part = h1_partition(n, 10)
+    edges = [int(np.floor(i * n / 10)) for i in range(11)]
+    assert part["edges"] == edges
+    assert part["first_start"] == 0
+    assert part["last_stop"] == n
+    assert len(part["blocks"]) == 10
+    assert part["covers_all_rows"] is True
+    assert part["contiguous"] is True
+    assert part["non_overlapping"] is True
+    assert part["total_length"] == n
+    assert part["lengths"] == [edges[i + 1] - edges[i] for i in range(10)]
+
+
+def test_h1_partition_103_exact_lengths():
+    part = h1_partition(103, 10)
+    assert part["lengths"] == [10, 10, 10, 11, 10, 10, 11, 10, 10, 11]
+    assert part["total_length"] == 103
+    # the remainder is distributed across blocks by the floor formula, NOT dumped into block 10
+    assert part["lengths"].count(11) == 3
+
+
+def test_h1_partition_does_not_assign_remainder_to_last_block():
+    for n, k in ((101, 10), (103, 10), (107, 10), (999, 10)):
+        part = h1_partition(n, k)
+        expected_last = n - int(np.floor((k - 1) * n / k))
+        assert part["lengths"][-1] == expected_last
+        assert part["lengths"][-1] <= int(np.ceil(n / k))
+
+
+def test_h1_identifiability_rules():
+    ok = h1_identifiability(5000, min_mean_len=500, max_mean_len=80000, min_block_rows=3)
+    assert ok["identifiable"] is True
+    small = h1_identifiability(2000, min_mean_len=500, max_mean_len=80000, min_block_rows=3)
+    assert small["identifiable"] is False
+    assert any("outside" in r for r in small["reasons"])
+
+
+def test_no_contradictory_remainder_claim_in_protocol_or_docs():
+    """Guard against re-introducing the v1.1 'remainder goes to the last block' assertion.
+
+    A corrective sentence that explicitly negates the claim (e.g. "it is incorrect ...", "不是")
+    is allowed; an un-negated assertion is not.
+    """
+    root = Path(__file__).resolve().parents[1]
+    files = [root / "configs" / "protocol" / "paper1_prereg_v1.yaml",
+             root / "docs" / "PAPER1_RESEARCH_OBJECTIVES.md",
+             root / "docs" / "EXPERIMENT_DESIGN.md",
+             root / "docs" / "PAPER1_EXPERIMENT_PREREGISTRATION.md"]
+    phrases = ["assigned to the last block", "last block absorbs", "归入最后一块",
+               "余数全部进入最后"]
+    negations = ["not ", "never", "incorrect", "does not", "不是", "并非", "不", "删除",
+                 "remove", "deleted"]
+    hits = []
+    for p in files:
+        if not p.is_file():
+            continue
+        for line in p.read_text(encoding="utf-8").splitlines():
+            low = line.lower()
+            if any(ph.lower() in low for ph in phrases):
+                if not any(neg in low for neg in negations):
+                    hits.append(f"{p.name}: {line.strip()[:80]}")
+    assert hits == [], hits
+
+
+def test_block_slices_legacy_clip_mode_kept_for_sensitivity_only():
+    slices = block_slices(1_000_000, 10, min_len=500, max_len=20000, mode="clip")
     assert slices[0][1] - slices[0][0] == 20000
 
 

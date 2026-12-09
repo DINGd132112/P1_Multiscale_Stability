@@ -75,6 +75,12 @@ python scripts/build_revision_baseline.py           # baseline, 430-run composit
 python scripts/validate_protocol.py                 # revised protocol: 51 checks, revision hash
 python scripts/audit_preregistration_consistency.py # five-file cross-consistency (29 checks)
 python scripts/verify_preregistration.py            # G0-G14 acceptance (15 gates)
+
+# P1-NRS-PREREG-03 — statistical definitions, event matching, FPR/capacity audits (v1.2.0)
+python scripts/build_revision03_baseline.py             # PREREG-03 baseline + old hash record
+python scripts/validate_protocol.py                     # protocol v1.2.0: 78 checks, revision hash
+python scripts/audit_preregistration_03_consistency.py  # four-layer consistency (33 checks)
+python scripts/verify_preregistration_03.py             # G15-G27 acceptance (1 BLOCKED: FPR margin)
 ```
 
 Everything is written under `results/`; raw data is only ever read.
@@ -101,6 +107,7 @@ audits. Changes made after inspecting test results are prohibited.
 | W1.7-R | **PASS_WITH_LIMITATIONS** — independent review of W1.7 | `docs/W1_7_REVIEW_ACCEPTANCE.md`, `docs/W1_7_REVIEW_SUPPLEMENT.md` |
 | P1-NRS-PREREG-01 | **PAPER1_PREREGISTRATION_READY** — preregistration, no experiments authorised | `docs/ACCEPTANCE_REPORT.md`, `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md` |
 | P1-NRS-PREREG-02 | **REVISION_COMPLETE_PENDING_CHATGPT_REVIEW** — directed revision, seal deferred | `docs/PREREGISTRATION_REVISION_AUDIT.md`, `docs/ACCEPTANCE_REPORT.md` |
+| P1-NRS-PREREG-03 | **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW** — H1/seed/event/FPR/capacity revision (v1.2.0); FPR margin blocked | `docs/PREREGISTRATION_REVISION_03_AUDIT.md`, `docs/ACCEPTANCE_REPORT.md` |
 | SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
 | GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
 | baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |

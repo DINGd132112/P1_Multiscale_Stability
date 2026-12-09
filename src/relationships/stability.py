@@ -16,12 +16,71 @@ import numpy as np
 from .base import RelationshipEstimator, RelationshipResult
 
 
-def block_slices(n: int, k: int = 10, min_len: int = 500, max_len: int = 20000) -> List[Tuple[int, int]]:
-    """Contiguous non-overlapping blocks; returns ``[(start, stop), ...]``."""
+def h1_block_edges(n: int, k: int = 10) -> List[int]:
+    """H1 partition edges: ``edges_i = floor(i * n / k)``, ``i = 0..k`` (revision v1.2).
+
+    The edges uniquely determine block lengths; the ``n mod k`` remainder rows are distributed
+    across blocks by the floor formula and are **not** all assigned to the last block.
+    """
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if k < 2:
+        raise ValueError("k must be >= 2")
+    return [int(np.floor(i * n / k)) for i in range(k + 1)]
+
+
+def h1_partition(n: int, k: int = 10) -> Dict[str, object]:
+    """H1 block partition with exact integer-boundary semantics (see YAML v1.2)."""
+    edges = h1_block_edges(n, k)
+    blocks = [(edges[i], edges[i + 1]) for i in range(k)]
+    lengths = [b - a for a, b in blocks]
+    return {
+        "n": int(n), "k": int(k), "edges": edges, "blocks": blocks, "lengths": lengths,
+        "first_start": edges[0], "last_stop": edges[-1],
+        "covers_all_rows": edges[0] == 0 and edges[-1] == n,
+        "contiguous": all(blocks[i][1] == blocks[i + 1][0] for i in range(k - 1)),
+        "non_overlapping": all(b > a for a, b in blocks),
+        "total_length": int(sum(lengths)),
+        "mean_length": float(sum(lengths) / k),
+    }
+
+
+def h1_identifiability(n: int, min_mean_len: int = 500, max_mean_len: int = 80000,
+                       min_block_rows: int = 3, k: int = 10) -> Dict[str, object]:
+    """Preregistered H1 identifiability check (revision v1.2)."""
+    part = h1_partition(n, k)
+    lengths = part["lengths"]
+    mean_len = float(part["mean_length"])
+    reasons = []
+    if mean_len < min_mean_len or mean_len > max_mean_len:
+        reasons.append(f"mean block length {mean_len:.1f} outside [{min_mean_len}, {max_mean_len}]")
+    if any(v < min_block_rows for v in lengths):
+        reasons.append(f"a block has fewer than {min_block_rows} rows")
+    if not part["covers_all_rows"] or not part["contiguous"] or not part["non_overlapping"]:
+        reasons.append("partition does not cover all rows exactly once")
+    return {"identifiable": not reasons, "reasons": reasons,
+            "mean_length": mean_len, "lengths": lengths, "edges": part["edges"]}
+
+
+def block_slices(n: int, k: int = 10, min_len: int = 500, max_len: int = 20000,
+                 mode: str = "h1") -> List[Tuple[int, int]]:
+    """Contiguous non-overlapping blocks.
+
+    ``mode="h1"`` (default, revision v1.2): exactly ``k`` blocks from the integer-boundary formula
+    ``edges_i = floor(i*n/k)``; all rows are covered and the remainder is distributed by the
+    formula.  ``mode="clip"`` keeps the legacy clip-based behaviour for sensitivity analyses only.
+    """
     if n <= 0:
         raise ValueError("n must be positive")
     if k < 2:
         raise ValueError("need at least 2 blocks")
+    if mode == "h1":
+        if n < k:
+            return [(0, n)]
+        part = h1_partition(n, k)
+        return [(a, b) for a, b in part["blocks"]]
+    if mode != "clip":
+        raise ValueError(f"unknown block mode {mode!r}")
     block_len = int(np.clip(round(n / k), min_len, max_len))
     if block_len * 2 > n:
         block_len = max(3, n // 2)

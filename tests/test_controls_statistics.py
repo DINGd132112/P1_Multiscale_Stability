@@ -181,3 +181,37 @@ def test_family_holm_summary_counts_supported():
     assert out["n_supported_datasets"] == 3
     assert out["supported_datasets"] == ["msl", "psm", "smap"]
     assert out["adjusted_p"]["msl"] == pytest.approx(0.005)
+
+
+# ------------------------------------------------------------------ N1 bootstrap contract
+def test_bootstrap_contract_declares_type_and_scope():
+    from src.evaluation.statistics import bootstrap_contract
+
+    c = bootstrap_contract()
+    assert c["bootstrap_type"] == "paired_non_overlapping_block_bootstrap"
+    assert "identical block indices" in c["pairing"]
+    assert c["n_reps_semantics"].startswith("target draws")
+    assert "moving block bootstrap" in c["not_supported"]
+
+
+def test_bootstrap_reports_target_and_effective_reps():
+    y = np.array([0] * 40 + [1] * 40)
+    a = np.linspace(0, 1, 80)
+    b = np.linspace(0, 1, 80) * 0.5
+    out = paired_block_bootstrap_delta(y, a, b, block_len=20, n_reps=200, seed=11)
+    assert out["n_reps"] == 200
+    assert 0 <= out["n_effective_reps"] <= 200
+    assert out["n_invalid_reps"] >= 0
+    assert out["n_effective_reps"] + out["n_invalid_reps"] == 200
+    assert out["bootstrap_type"] == "paired_non_overlapping_block_bootstrap"
+
+
+def test_bootstrap_invalid_when_resample_has_one_class():
+    # every block is all-normal -> any resample is invalid -> not estimable
+    y = np.zeros(80, dtype=int)
+    a = np.linspace(0, 1, 80)
+    b = np.linspace(1, 0, 80)
+    out = paired_block_bootstrap_delta(y, a, b, block_len=20, n_reps=50, seed=3)
+    assert out["estimable"] is False
+    assert out["n_effective_reps"] == 0
+    assert out["n_invalid_reps"] == 50

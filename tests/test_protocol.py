@@ -21,10 +21,10 @@ def test_protocol_file_exists():
 
 
 def test_revision_version_and_status(doc):
-    assert doc["protocol"]["protocol_version"].startswith("p1-nrs-prereg-v1.1")
+    assert doc["protocol"]["protocol_version"].startswith("p1-nrs-prereg-v1.2")
     assert doc["protocol"]["status"].startswith("REVISION")
     assert doc["protocol"]["seal_status"] == "DEFERRED_PENDING_REVIEW"
-    assert doc["protocol"]["supersedes"] == "p1-nrs-prereg-v1.0.0"
+    assert doc["protocol"]["supersedes"] == "p1-nrs-prereg-v1.1.0"
 
 
 def test_required_fields_complete(doc):

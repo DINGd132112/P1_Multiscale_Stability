@@ -1,0 +1,186 @@
+{
+  "phase": "P1-NRS-PREREG-03",
+  "protocol_version": "p1-nrs-prereg-v1.2.0",
+  "protocol_hash": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf",
+  "checks": [
+    {
+      "check": "protocol is v1.2.0",
+      "ok": true,
+      "detail": "p1-nrs-prereg-v1.2.0"
+    },
+    {
+      "check": "supersedes v1.1.0",
+      "ok": true,
+      "detail": "p1-nrs-prereg-v1.1.0"
+    },
+    {
+      "check": "records v1.1.0 hash",
+      "ok": true,
+      "detail": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+    },
+    {
+      "check": "hash verifies and revision record matches",
+      "ok": true,
+      "detail": "paper1_prereg_v1.revision.sha256"
+    },
+    {
+      "check": "seal deferred",
+      "ok": true,
+      "detail": "DEFERRED_PENDING_REVIEW"
+    },
+    {
+      "check": "R1 YAML: remainder distributed by floor formula",
+      "ok": true,
+      "detail": "distributed by the floor formula, never all assigned to the last block"
+    },
+    {
+      "check": "R1 four layers contain no un-negated last-block claim",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R1 docs state the 103-row example",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R1 code matches frozen example",
+      "ok": true,
+      "detail": [
+        10,
+        10,
+        10,
+        11,
+        10,
+        10,
+        11,
+        10,
+        10,
+        11
+      ]
+    },
+    {
+      "check": "R2 primary unit = dataset",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R2 docs describe seed-vs-unit separation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R2 audit document exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R2 deterministic groups exclude D/E",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R3 hit window frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R3 late alarms never counted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R3 maximum-cardinality + min-delay matcher in YAML and code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R3 tests cover hit boundaries and max matching",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4 status BLOCKED_PENDING_OWNER_DECISION",
+      "ok": true,
+      "detail": "BLOCKED_PENDING_OWNER_DECISION"
+    },
+    {
+      "check": "R4 margin null (owner decision)",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "R4 design document exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4 docs state no non-significance substitution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4 code implements decision matrix",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R5 four capacity dimensions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R5 capacity audit doc exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R5 code implements capacity profiles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "N1 bootstrap type frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "N1 docs describe bootstrap contract",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "N2 event counts required in YAML and code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "D1/D2/D3 contain the group and hypothesis identifiers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all layers mention FPR non-inferiority / owner decision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "governance NOT_GRANTED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no formal run records",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "W1.7 protected blobs unchanged",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "n_checks": 33,
+  "n_failed": 0,
+  "all_pass": true
+}

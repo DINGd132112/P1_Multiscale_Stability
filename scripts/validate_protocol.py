@@ -40,7 +40,7 @@ from src.protocol import (  # noqa: E402
     compute_protocol_hash, get, hash_record_path, load_yaml, missing_fields,
 )
 
-OUT = RESULTS / "preregistration" / "protocol_validation_v1_1.json"
+OUT = RESULTS / "preregistration" / "protocol_validation_v1_2.json"
 RESULTS_DIR = RESULTS / "preregistration"
 FINGERPRINTS = RESULTS_DIR / "data_fingerprints.json"
 BASELINE = RESULTS_DIR / "revision_baseline.json"
@@ -180,7 +180,7 @@ def run_checks(doc: dict) -> list:
     checks.append(check("minimum events = 5", int(ev.get("minimum_events", 0)) == 5,
                         ev.get("minimum_events")))
     checks.append(check("event merge/dedup/delay rules present",
-                        all(k in ev for k in ("alarm_merging", "duplicate_rule", "matching_rule",
+                        all(k in ev for k in ("alarm_merging", "duplicate_rule", "hit_definition",
                                               "detection_delay", "event_bootstrap")),
                         sorted(ev.keys())))
     checks.append(check("event bootstrap reps = 5000",
@@ -226,6 +226,118 @@ def run_checks(doc: dict) -> list:
     diag = get(doc, "relationships.marginal_contamination_diagnostics", {}) or {}
     checks.append(check("five marginal-contamination diagnostics present", len(diag) == 5,
                         list(diag)))
+
+    # ---- v1.2 revision checks: R1 partitioning
+    ver = str(get(doc, "protocol.protocol_version", ""))
+    checks.append(check("protocol version is v1.2.x", ver.startswith("p1-nrs-prereg-v1.2"), ver))
+    bp = get(doc, "data.window_definition.rq1_block_partition", {}) or {}
+    checks.append(check("R1: edges formula frozen",
+                        "floor(i * n_fit / 10)" in str(bp.get("boundary_rule", "")),
+                        bp.get("boundary_rule")))
+    checks.append(check("R1: remainder distributed by formula (no last-block claim)",
+                        "never all assigned to the last block"
+                        in str(bp.get("remainder_rule", "")), bp.get("remainder_rule")))
+    checks.append(check("R1: 103-row example matches the formula",
+                        bp.get("example_103_lengths") == [10, 10, 10, 11, 10, 10, 11, 10, 10, 11],
+                        bp.get("example_103_lengths")))
+    try:
+        from src.relationships.stability import h1_identifiability, h1_partition
+        p103 = h1_partition(103, 10)
+        impl_ok = (p103["lengths"] == bp.get("example_103_lengths")
+                   and h1_identifiability(5000)["identifiable"] is True)
+    except Exception:  # pragma: no cover
+        impl_ok = False
+    checks.append(check("R1: implementation matches the frozen partition", impl_ok, ""))
+
+    # ---- R2 seed / statistical unit
+    su = get(doc, "research.seed_and_statistical_unit", {}) or {}
+    checks.append(check("R2: primary unit is the dataset",
+                        su.get("primary_unit") == "dataset", su.get("primary_unit")))
+    checks.append(check("R2: uncertainty unit is paired time-block bootstrap",
+                        su.get("uncertainty_unit") == "paired_time_block_bootstrap",
+                        su.get("uncertainty_unit")))
+    checks.append(check("R2: deterministic groups exclude D/E",
+                        set(su.get("deterministic_groups") or [])
+                        == {"A1", "A2", "A_cap", "B1", "B2", "C1", "C2"},
+                        su.get("deterministic_groups")))
+    checks.append(check("R2: stochastic groups are D and E",
+                        set(su.get("stochastic_groups") or []) == {"D", "E"},
+                        su.get("stochastic_groups")))
+    checks.append(check("R2: seeds are never independent replicates",
+                        "NEVER" in str(su.get("seed_role", "")).upper(), su.get("seed_role")))
+    checks.append(check("R2: pseudo-replication forbidden",
+                        "copying" in str(su.get("prohibition", "")).lower(),
+                        su.get("prohibition")))
+
+    # ---- R3 event matching semantics
+    ev = get(doc, "evaluation.event_evaluation", {}) or {}
+    hit = str(ev.get("hit_definition", ""))
+    checks.append(check("R3: hit window is [event_start, event_start+tol]",
+                        "event_start <= alarm_start <= event_start + delay_tolerance_steps" in hit,
+                        hit))
+    checks.append(check("R3: late alarms never counted as hits",
+                        "not counts as successful detections" in str(ev.get("late_alarms_policy", ""))
+                        or "not counted" in str(ev.get("late_alarms_policy", "")).lower(),
+                        ev.get("late_alarms_policy")))
+    checks.append(check("R3: maximum-cardinality matching with min-delay tie-break",
+                        "maximum-cardinality" in str(ev.get("matching_algorithm", "")).lower()
+                        and "minimum total delay" in str(ev.get("matching_algorithm", "")).lower(),
+                        ev.get("matching_algorithm")))
+    checks.append(check("R3: event bootstrap scope is recall only",
+                        "recall_only" in str((ev.get("event_bootstrap") or {}).get("scope", "")),
+                        (ev.get("event_bootstrap") or {}).get("scope")))
+    checks.append(check("N2: required event counts and details present",
+                        len(ev.get("required_counts") or []) >= 7
+                        and len(ev.get("required_details") or []) >= 8, ""))
+
+    # ---- R4 FPR non-inferiority
+    fpr = get(doc, "evaluation.fpr_non_inferiority", {}) or {}
+    checks.append(check("R4: non-inferiority marked BLOCKED_PENDING_OWNER_DECISION",
+                        fpr.get("status") == "BLOCKED_PENDING_OWNER_DECISION", fpr.get("status")))
+    checks.append(check("R4: margin is null until owner decides", fpr.get("margin") is None,
+                        fpr.get("margin")))
+    checks.append(check("R4: margin must be frozen before test inspection",
+                        "before any test result" in str(fpr.get("freeze_policy", "")),
+                        fpr.get("freeze_policy")))
+    checks.append(check("R4: non-significance cannot be used as evidence",
+                        fpr.get("cannot_use_nonsignificance") is True, ""))
+    checks.append(check("R4: decision matrix A-E present",
+                        set((fpr.get("decision_matrix") or {}).keys()) == {"A", "B", "C", "D", "E"},
+                        list((fpr.get("decision_matrix") or {}).keys())))
+    checks.append(check("R4: four candidate margin schemes present",
+                        set((fpr.get("candidate_schemes") or {}).keys())
+                        == {"absolute_delta", "relative_ratio", "burden_per_10k", "block_max"},
+                        list((fpr.get("candidate_schemes") or {}).keys())))
+
+    # ---- R5 capacity matching
+    cap = get(doc, "research.groups_capacity", {}) or {}
+    checks.append(check("R5: four capacity dimensions separated",
+                        set((cap.get("dimensions") or {}).keys())
+                        == {"parameter_count", "effective_dof", "compute_budget",
+                            "input_information"}, list((cap.get("dimensions") or {}).keys())))
+    checks.append(check("R5: A_cap not-identifiable rule present",
+                        "NOT_IDENTIFIABLE" in str(cap.get("a_cap_not_identifiable_rule", "")),
+                        cap.get("a_cap_not_identifiable_rule")))
+    checks.append(check("R5: fabrication of parameters forbidden",
+                        "fabricate" in str(cap.get("prohibition", "")).lower(),
+                        cap.get("prohibition")))
+
+    # ---- N1 bootstrap contract
+    st = get(doc, "research.statistics", {}) or {}
+    bc = st.get("bootstrap_contract", {}) or {}
+    checks.append(check("N1: bootstrap type named exactly",
+                        st.get("bootstrap_type") == "paired_non_overlapping_block_bootstrap",
+                        st.get("bootstrap_type")))
+    checks.append(check("N1: contract states pairing / invalid / reps semantics",
+                        all(k in bc for k in ("pairing", "invalid_sample_policy",
+                                              "n_reps_semantics", "not_supported")),
+                        sorted(bc)))
+    try:
+        from src.evaluation.statistics import bootstrap_contract
+        checks.append(check("N1: code contract matches YAML",
+                            bootstrap_contract()["bootstrap_type"] == st.get("bootstrap_type"), ""))
+    except Exception:  # pragma: no cover
+        checks.append(check("N1: code contract matches YAML", False, "import failed"))
 
     # ---- split & loader
     split = get(doc, "data.split_definition", {}) or {}

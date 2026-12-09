@@ -429,6 +429,58 @@ Baseline、未生成正式结果**。最终状态 **REVISION_COMPLETE_PENDING_CH
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-03：统计定义修订、事件匹配与 FPR/容量审计（协议 v1.2.0）
+
+定向修订五项 P0 与两项 P1 执行定义问题。**未训练模型、未启动 H1–H4、未重跑 Baseline、未生成正式结果。**
+最终状态 **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW**；协议封印暂缓。
+
+### R1 — H1 块划分数学定义
+* v1.1 的 `edges_i = floor(i*n_fit/10)` 与"余数归最后一块"互相矛盾。v1.2 冻结为纯 floor 边界：
+  `block_i = [edges_i, edges_{i+1})`，10 块、全覆盖、不重叠；余数按公式分布在多个块中
+  （n=103 → [10,10,10,11,10,10,11,10,10,11]）。平均块长 [500,80000] 且每块 ≥3 行，否则
+  `NOT_IDENTIFIABLE`。新增 `h1_partition`/`h1_identifiability`，测试覆盖 100/101/103/107/999/1000，
+  并增加防止重新引入旧矛盾表述的守卫测试。
+
+### R2 — Seed 与统计单位
+* 逐组审计：A1/A2/A_cap/B1/B2/C1/C2 均为确定性闭式方法（单 seed 42，不复制、不伪重复）；
+  D/E 对照生成含随机性（seed 42–46，仅报告跨 seed 稳定性）。
+* 冻结四类单位：时间块（配对 non-overlapping block bootstrap 的不确定性单位）、Seed（随机性来源，
+  非独立样本）、数据集（跨场景单位、Holm 层级）、比较组（四个检验族）。
+* 新增 `docs/SEED_AND_STATISTICAL_UNIT_AUDIT.md`；YAML `research.seed_and_statistical_unit`。
+
+### R3 — 事件匹配语义
+* 命中窗口改为 `event_start <= alarm_start <= event_start + delay_tolerance_steps`（含端点）；
+  事件开始前报警不计；事件结束后的迟到报警单独报告、**不计**为成功检出。
+* 匹配改为最大基数二分匹配 + 最小总延迟（min-cost max-flow），一对一可追溯；保留贪心版本仅用于对照。
+* Event Bootstrap 明确仅覆盖 Recall。
+
+### R4 — FPR 非劣性与联合决策
+* 新增 FPR 非劣性框架（绝对 ΔFPR / 相对比值 / 每万步额外误报 / 时间块最大 FPR）与 A–E 决策矩阵；
+  明确"AP 排序显著 ≠ FPR 可接受 ≠ 可部署"，禁止用"差异不显著"证明非劣性。
+* 非劣界必须由项目负责人依据应用容忍度预先冻结；当前 `BLOCKED_PENDING_OWNER_DECISION`（`margin=null`）。
+* 新增 `docs/FPR_NONINFERIORITY_DESIGN.md`、`src/evaluation/noninferiority.py`、测试。
+
+### R5 — A_cap 容量匹配
+* 容量拆为四维：可训练参数量（闭式估计器=0）、有效自由度、计算预算、输入信息；闭式关系估计器
+  只能做自由度/计算/输入匹配，无法参数匹配时 `H2-CAP = NOT_IDENTIFIABLE`；禁止虚构参数。
+* 新增 `docs/CAPACITY_MATCHING_AUDIT.md`、`src/relationships/capacity.py`、测试。
+
+### N1/N2 — Bootstrap 类型与事件报告
+* Bootstrap 明确为 **paired non-overlapping block bootstrap**：末块可短、有放回抽块、标签与两组分数
+  同一时间索引、单类标签样本作废、5000 为目标次数且有效次数单独报告；新增 `bootstrap_contract`。
+* 事件报告必须给出原始/合并/匹配/未匹配报警段计数、匹配事件/漏检事件、Recall/Precision/Mean/Median
+  Delay 与逐条匹配明细。
+
+### 协议与验收
+* `configs/protocol/paper1_prereg_v1.yaml` 升级为 `p1-nrs-prereg-v1.2.0`
+  （hash `6ac5c0fe…ffdf`；v1.1.0 hash `574df167…a9fe` 保留为 `.v1.1.0.revision.sha256.retired`）。
+* 验证：协议 **78/78**；四层一致性 **33/33**；单元测试 **284 passed / 1 skipped**；
+  G15–G27 **12 PASS + 1 BLOCKED（G18 FPR 界值待负责人）+ 0 FAIL**；无正式运行；W1.7 blob 未变。
+* 新增 `docs/PREREGISTRATION_REVISION_03_AUDIT.md`、`docs/PREREGISTRATION_REVISION_03_CHANGELOG.md`；
+  重写 `docs/ACCEPTANCE_REPORT.md`。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

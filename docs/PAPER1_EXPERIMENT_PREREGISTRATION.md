@@ -304,11 +304,30 @@ delay → 事件级 bootstrap（5000）。**point_adjust = false**；事件数 <
 |---|---|---|
 | p1-nrs-prereg-v1.0.0 | 2026-12-09 | 初始预注册（PREREG-01） |
 | **p1-nrs-prereg-v1.1.0** | **2026-12-09** | **定向修订（RV-1…RV-9）；科学预注册修改后通过；封印暂缓** |
+| **p1-nrs-prereg-v1.2.0** | **2026-12-09** | **PREREG-03 执行定义修订（RV-10…RV-16）；仍待 ChatGPT 复审；封印暂缓** |
+
+### RV-10…RV-16（v1.2.0 修订）
+
+| 编号 | 修订 | 位置 |
+|---|---|---|
+| RV-10 | H1 块划分改为纯 floor 边界公式；明确余数由公式分配，删除"归入最后一块" | 协议 data.window_definition.rq1_block_partition；D1 §12.1；D2 §17.1；代码 h1_partition |
+| RV-11 | Seed 与统计单位分离：主单位=数据集；不确定性=时间块 bootstrap；Seed 非独立样本 | 协议 research.seed_and_statistical_unit；D1 §12.2；D2 §17.2 |
+| RV-12 | 事件命中窗口改为 `[event_start, event_start+tol]`；事件后报警不计命中；最大基数+最小总延迟匹配 | 协议 evaluation.event_evaluation；`src/evaluation/event_eval.py`；测试 |
+| RV-13 | 新增 FPR 非劣性框架与 A–E 联合决策；界值待负责人冻结（`BLOCKED_PENDING_OWNER_DECISION`） | 协议 evaluation.fpr_non_inferiority；D1 §12.4；D2 §17.4；`noninferiority.py` |
+| RV-14 | A_cap 容量匹配拆为四维；闭式估计器仅做自由度/计算/输入匹配；不可匹配时 H2-CAP = NOT_IDENTIFIABLE | 协议 research.groups_capacity；`capacity.py`；`CAPACITY_MATCHING_AUDIT.md` |
+| RV-15 | Bootstrap 类型明确为 paired non-overlapping block bootstrap；目标次数与有效次数分开 | 协议 research.statistics.bootstrap_*；`statistics.py::bootstrap_contract` |
+| RV-16 | 事件报告必须给出原始/合并/匹配/未匹配计数与明细（N2） | 协议 evaluation.event_evaluation.required_*；`event_metrics` |
 
 **待 ChatGPT 复审：**
-1. 三层定义与 B1/B2 边界；
-2. H2 四条件与四个检验族；
-3. H1 块划分/置换/唯一主指标；
-4. RQ3/RQ4 分工与禁止 CI 重叠判定；
-5. 事件级评价配置与最低事件数规则；
-6. 协议是否可以进入最终封印（当前 `seal_status = DEFERRED_PENDING_REVIEW`）。
+1. 三层定义与 B1/B2 边界（v1.1 已修订）；
+2. H2 四条件与四个检验族（v1.1 已修订）；
+3. H1 块划分/置换/唯一主指标（v1.2 修正块划分公式）；
+4. RQ3/RQ4 分工与禁止 CI 重叠判定（v1.1 已修订）；
+5. 事件级评价配置、命中窗口与匹配算法（v1.2 修订）；
+6. Seed 与统计单位设计（v1.2 新增）；
+7. FPR 非劣性框架与联合决策（v1.2 新增，界值待负责人）；
+8. A_cap 四维容量匹配（v1.2 新增）；
+9. 协议是否可以进入最终封印（当前 `seal_status = DEFERRED_PENDING_REVIEW`）。
+
+**本轮不授权任何正式实验**：`governance.experiment_authorisation = NOT_GRANTED`。
+FPR 非劣界未冻结前，H2 总体判定状态为 `BLOCKED_PENDING_OWNER_DECISION`。

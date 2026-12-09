@@ -1,0 +1,157 @@
+{
+  "phase": "P1-NRS-PREREG-03",
+  "protocol_version": "p1-nrs-prereg-v1.2.0",
+  "protocol_hash": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "gates": [
+    {
+      "gate": "G15",
+      "name": "H1 block partition",
+      "status": "PASS",
+      "evidence": {
+        "example_103": [
+          10,
+          10,
+          10,
+          11,
+          10,
+          10,
+          11,
+          10,
+          10,
+          11
+        ],
+        "code_tests": "tests/test_relationships.py::test_h1_partition_*"
+      }
+    },
+    {
+      "gate": "G16",
+      "name": "Seed design and statistical units",
+      "status": "PASS",
+      "evidence": {
+        "primary_unit": "dataset",
+        "docs": "docs/SEED_AND_STATISTICAL_UNIT_AUDIT.md"
+      }
+    },
+    {
+      "gate": "G17",
+      "name": "Event matching semantics and algorithm",
+      "status": "PASS",
+      "evidence": {
+        "hit_window": "inclusive [event_start, event_start + delay_tolerance_steps]",
+        "matcher": "maximum-cardinality bipartite matching, ties broken by minimum total delay"
+      }
+    },
+    {
+      "gate": "G18",
+      "name": "FPR non-inferiority margin",
+      "status": "BLOCKED_PENDING_OWNER_DECISION",
+      "evidence": {
+        "status": "BLOCKED_PENDING_OWNER_DECISION",
+        "margin": null,
+        "document": "docs/FPR_NONINFERIORITY_DESIGN.md",
+        "reason": "project owner must freeze the application-tolerance margin"
+      }
+    },
+    {
+      "gate": "G19",
+      "name": "A_cap capacity matching",
+      "status": "PASS",
+      "evidence": {
+        "dimensions": [
+          "compute_budget",
+          "effective_dof",
+          "input_information",
+          "parameter_count"
+        ],
+        "document": "docs/CAPACITY_MATCHING_AUDIT.md"
+      }
+    },
+    {
+      "gate": "G20",
+      "name": "Bootstrap type and statistical object",
+      "status": "PASS",
+      "evidence": {
+        "type": "paired_non_overlapping_block_bootstrap"
+      }
+    },
+    {
+      "gate": "G21",
+      "name": "Event precision full reporting",
+      "status": "PASS",
+      "evidence": {
+        "required_counts": [
+          "n_events",
+          "n_matched_events",
+          "n_missed_events",
+          "n_raw_alarm_segments",
+          "n_merged_alarm_segments",
+          "n_matched_alarm_segments",
+          "n_unmatched_alarm_segments"
+        ]
+      }
+    },
+    {
+      "gate": "G22",
+      "name": "Four-layer consistency (objectives/design/YAML/code)",
+      "status": "PASS",
+      "evidence": {
+        "audit_checks": 33,
+        "audit_failed": 0
+      }
+    },
+    {
+      "gate": "G23",
+      "name": "All automated tests",
+      "status": "PASS",
+      "evidence": {
+        "passed": 284,
+        "returncode": 0,
+        "tail": "284 passed, 1 skipped in 5.09s"
+      }
+    },
+    {
+      "gate": "G24",
+      "name": "Protocol validation",
+      "status": "PASS",
+      "evidence": {
+        "checks": 78,
+        "failed": 0
+      }
+    },
+    {
+      "gate": "G25",
+      "name": "Version and hash governance",
+      "status": "PASS",
+      "evidence": {
+        "version": "p1-nrs-prereg-v1.2.0",
+        "hash": "6ac5c0feaee3b870...",
+        "v1.1.0_hash_retained": true
+      }
+    },
+    {
+      "gate": "G26",
+      "name": "Governance protection",
+      "status": "PASS",
+      "evidence": {
+        "authorisation": "NOT_GRANTED",
+        "guard_refuses": true,
+        "formal_runs": false
+      }
+    },
+    {
+      "gate": "G27",
+      "name": "Git scope and revision branch",
+      "status": "PASS",
+      "evidence": {
+        "branch": "p1-nrs-prereg-03",
+        "unexpected_paths": []
+      }
+    }
+  ],
+  "n_gates": 13,
+  "n_failed": 0,
+  "n_blocked": 1,
+  "all_non_blocked_pass": true,
+  "final_status": "REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW"
+}
