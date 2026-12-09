@@ -1,11 +1,11 @@
-# Paper 1 实验预注册（EXPERIMENT PREREGISTRATION）— 修订版 v1.1
+# Paper 1 实验预注册（EXPERIMENT PREREGISTRATION）— 修订版 v1.3
 
 **文件编号：** D3 · `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md`
 **协议真源：** `configs/protocol/paper1_prereg_v1.yaml`
 **协议版本：** `p1-nrs-prereg-v1.3.0`（revision hash：见 YAML `protocol.protocol_hash`）
-**前置版本：** `p1-nrs-prereg-v1.0.0`（已被本版取代）
-**修订基线：** `fdc78c67a5d6a844b933fce5c9d29561650f1431`
-**阶段：** P1-NRS-PREREG-02（定向修订）
+**前置版本：** `p1-nrs-prereg-v1.2.0`（已被本版取代）
+**修订基线：** `314d060`（PREREG-04）
+**阶段：** P1-NRS-PREREG-05（Acceptance Patch；修订基线 PREREG-04）
 **状态：** **REVISION_PENDING_CHATGPT_REVIEW**（科学预注册修改后通过；**封印暂缓**）
 **日期：** 2026-12-09
 

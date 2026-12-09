@@ -1,7 +1,7 @@
 # Seed 与统计单位审计（SEED AND STATISTICAL UNIT AUDIT）
 
 **编号：** R2 交付物 · `docs/SEED_AND_STATISTICAL_UNIT_AUDIT.md`
-**阶段：** P1-NRS-PREREG-03（协议 v1.2.0）
+**阶段：** P1-NRS-PREREG-05 Acceptance Patch（协议 v1.3.0）
 **范围：** H2 及全部实验组的随机性来源、Seed 角色、统计单位与配对设计
 **状态：** 完成；等待 ChatGPT 复审
 **日期：** 2026-12-09

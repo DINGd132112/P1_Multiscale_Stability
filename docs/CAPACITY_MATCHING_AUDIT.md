@@ -1,7 +1,7 @@
 # A_cap 容量匹配审计（CAPACITY MATCHING AUDIT）
 
 **编号：** R5 交付物 · `docs/CAPACITY_MATCHING_AUDIT.md`
-**阶段：** P1-NRS-PREREG-03（协议 v1.2.0）
+**阶段：** P1-NRS-PREREG-05 Acceptance Patch（协议 v1.3.0）
 **状态：** 静态审计完成；wall-clock 数值标记为待授权实验
 **日期：** 2026-12-09
 

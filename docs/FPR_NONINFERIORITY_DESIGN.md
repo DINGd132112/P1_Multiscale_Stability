@@ -1,7 +1,7 @@
 # FPR 非劣性设计（FPR NON-INFERIORITY DESIGN）
 
 **编号：** R4 交付物 · `docs/FPR_NONINFERIORITY_DESIGN.md`
-**阶段：** P1-NRS-PREREG-03（协议 v1.2.0）
+**阶段：** P1-NRS-PREREG-05 Acceptance Patch（协议 v1.3.0）
 **状态：** 框架完成；**非劣界 BLOCKED_PENDING_OWNER_DECISION**（不得由 DeepSeek 自行设定）
 **日期：** 2026-12-09
 

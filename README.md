@@ -86,6 +86,10 @@ python scripts/verify_preregistration_03.py             # G15-G27 acceptance (1 
 python scripts/validate_protocol.py                     # protocol v1.3.0: 95 checks, revision hash
 python scripts/audit_preregistration_04_semantics.py    # semantic consistency S01-S17 (17 items)
 python scripts/verify_preregistration_04.py             # G28-G35 acceptance (G18 BLOCKED)
+
+# P1-NRS-PREREG-05 — acceptance patch (H1 p-value denominator, FPR guards, exact seeds)
+python scripts/validate_protocol.py --record-hash          # revision hash only (NOT a seal)
+python scripts/verify_acceptance_patch_05.py               # S01-S30 + G36-G47 acceptance evidence
 ```
 
 Everything is written under `results/`; raw data is only ever read.

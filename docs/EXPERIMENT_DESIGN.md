@@ -1,7 +1,7 @@
-# Paper 1 实验设计（EXPERIMENT DESIGN）— 修订版 v1.1
+# Paper 1 实验设计（EXPERIMENT DESIGN）— 修订版 v1.3
 
 **文档编号：** D2 · `docs/EXPERIMENT_DESIGN.md`
-**阶段：** P1-NRS-PREREG-04（执行定义整改；正式实验 **NOT GRANTED**）
+**阶段：** P1-NRS-PREREG-05（Acceptance Patch；正式实验 **NOT GRANTED**）
 **协议真源：** `configs/protocol/paper1_prereg_v1.yaml`（`p1-nrs-prereg-v1.3.0`）
 **研究问题与假设：** `docs/PAPER1_RESEARCH_OBJECTIVES.md`（三层定义、H1/H2-A/H2-D/H2-E/H2-CAP/H3/H4）
 **修订基线：** `fdc78c67a5d6a844b933fce5c9d29561650f1431`

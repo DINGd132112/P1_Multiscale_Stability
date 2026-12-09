@@ -524,6 +524,35 @@ Baseline、未生成正式结果**。最终状态 **REVISION_COMPLETE_PENDING_CH
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-05：Acceptance Patch（v1.3.0，未升级版本）
+
+对 ChatGPT 独立复审发现的技术缺陷做有限修补；**未训练、未启动 H1–H4/W2、未重跑 Baseline**。
+最终状态 **REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW**；未封印；G18 保持 BLOCKED。
+
+### 修复
+* **H1 p 值分母**：要求 5000 次置换全部有效；任一失败 → `NOT_IDENTIFIABLE`、`empirical_p=null`；
+  分母固定为 5001；记录 requested/effective/failed/seed/block_len/shift_min/shift_max。
+* **FPR 非劣性**：四项指标（abs/rel/burden/block_max）全部必需；空/缺项/未知/NaN/Inf/负值/
+  abs-burden 单位不一致 → `INVALID_CONFIGURATION`；`all([])` 路径已消除；仅 U95 全部 ≤ margin
+  才 PASS；`margin=null` 仍 `BLOCKED_PENDING_OWNER_DECISION`。
+* **H1 正式入口**：`evaluate_stability` 签名不再接受 `n_permutations`/`seed`，从 YAML 读取 5000/2027
+  并校验；测试用 `evaluate_stability_testonly`。
+* **D/E 五 Seed**：`REQUIRED_SEEDS=(42..46)`；`validate_seed_set` 拒绝缺失/重复/额外 →
+  `INCOMPLETE_SEED_SET`；正式入口为 `*_by_seed` 映射接口。
+* **版本元数据**：YAML/D1/D2/D3/FPR/SEED/CAPACITY/protocol.py/validate_protocol.py 头部统一
+  v1.3.0 / PREREG-05；新增 `--record-hash`（只记录 revision hash，不封印）。
+* **语义审计**：S01–S30（30/30），含 H1 分母、失败置换、FPR 空/缺项/单位、D/E 精确 Seed、
+  版本元数据与治理状态的实际断言。
+
+### 协议与验收
+* 新 revision hash `1a877df9…e55e6`；旧 v1.3.0 hash `62bdf4c2…` 保留为 `.retired`。
+* 协议验证 103/103；pytest 355 passed / 1 skipped；G36–G47 = 12 PASS + G18 BLOCKED + 0 FAIL。
+* 新增 `docs/PREREG_05_ACCEPTANCE_PATCH_REPORT.md`、
+  `results/preregistration/preregistration_acceptance_patch_v1_3.json`。
+* 分支 `p1-nrs-acceptance-patch-05` 已推送；**未合并 master**，等待最终复审。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

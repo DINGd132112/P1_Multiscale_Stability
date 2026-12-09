@@ -1,8 +1,8 @@
-# Paper 1 研究目标与科学问题（RESEARCH OBJECTIVES）— 修订版 v1.1
+# Paper 1 研究目标与科学问题（RESEARCH OBJECTIVES）— 修订版 v1.3
 
 **文档编号：** D1 · `docs/PAPER1_RESEARCH_OBJECTIVES.md`
-**阶段：** P1-NRS-PREREG-02（定向修订；正式实验 **NOT GRANTED**）
-**协议真源：** `configs/protocol/paper1_prereg_v1.yaml`（`p1-nrs-prereg-v1.1.0`，revision hash 见 YAML）
+**阶段：** P1-NRS-PREREG-05（Acceptance Patch；正式实验 **NOT GRANTED**）
+**协议真源：** `configs/protocol/paper1_prereg_v1.yaml`（`p1-nrs-prereg-v1.3.0`，Acceptance Patch，revision hash 见 YAML）
 **修订基线：** `fdc78c67a5d6a844b933fce5c9d29561650f1431`
 **状态：** REVISION_PENDING_CHATGPT_REVIEW（科学预注册：修改后通过；封印暂缓）
 **日期：** 2026-12-09
