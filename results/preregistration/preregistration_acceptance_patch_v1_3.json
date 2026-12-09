@@ -3,7 +3,7 @@
   "protocol_version": "p1-nrs-prereg-v1.3.0",
   "protocol_hash": "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6",
   "base_commit": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
-  "current_commit": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+  "current_commit": "c2db59868183615261bdac254a353d977b7e8ea7",
   "branch": "p1-nrs-acceptance-patch-05",
   "seal_status": "DEFERRED_PENDING_REVIEW",
   "experiment_authorisation": "NOT_GRANTED",
@@ -284,18 +284,18 @@
         "passed": 355,
         "skipped": 1,
         "returncode": 0,
-        "tail": "355 passed, 1 skipped in 8.61s"
+        "tail": "355 passed, 1 skipped in 9.05s"
       }
     },
     {
       "gate": "G46",
       "name": "Git delivery",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": {
         "branch": "p1-nrs-acceptance-patch-05",
-        "local_head": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
-        "remote_head": "",
-        "clean": false
+        "local_head": "c2db59868183615261bdac254a353d977b7e8ea7",
+        "remote_head": "c2db59868183615261bdac254a353d977b7e8ea7",
+        "clean": true
       }
     },
     {
@@ -332,15 +332,15 @@
     }
   ],
   "n_gates": 13,
-  "n_failed": 1,
+  "n_failed": 0,
   "n_blocked": 1,
   "tests": {
     "passed": 355,
     "skipped": 1,
     "returncode": 0,
-    "tail": "355 passed, 1 skipped in 8.61s"
+    "tail": "355 passed, 1 skipped in 9.05s"
   },
-  "final_status": "REVISION_PARTIAL_BLOCKED",
+  "final_status": "REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW",
   "known_blocked": [
     "G18 FPR non-inferiority margin (owner decision)",
     "final_freeze.json OPEN_EXTERNAL"
