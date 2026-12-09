@@ -39,16 +39,13 @@ class ConditionalResidualScorer(ScoreProvider):
         self._n_variables = X.shape[1]
         Z = _lagged_all(X, self.lags)
         Y = X[self.lags:]
-        coef = np.zeros((Z.shape[1], Y.shape[1]), dtype=np.float64)
-        scale = np.zeros(Y.shape[1], dtype=np.float64)
+        # Gram matrix is shared by all targets; solve all right-hand sides at once (identical math).
         A = Z.T @ Z + self.alpha * np.eye(Z.shape[1])
-        for j in range(Y.shape[1]):
-            coef[:, j] = np.linalg.solve(A, Z.T @ Y[:, j])
-            resid = Y[:, j] - Z @ coef[:, j]
-            s = float(np.std(resid))
-            scale[j] = s if s > 0 else 1.0
-        self._coef = coef
-        self._scale = scale
+        coef = np.linalg.solve(A, Z.T @ Y)
+        resid = Y - Z @ coef
+        scale = np.std(resid, axis=0)
+        self._coef = np.asarray(coef, dtype=np.float64)
+        self._scale = np.where(scale > 0, scale, 1.0)
         return self
 
     def score(self, X: np.ndarray) -> np.ndarray:

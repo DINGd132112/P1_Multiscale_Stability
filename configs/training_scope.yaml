@@ -1,0 +1,24 @@
+training_authorisation:
+  task: "P1-NRS-PREREG-06"
+  status: "GRANTED_FOR_TRAINING_VALIDATION"
+  granted_utc: "2026-12-09T18:48:41+08:00"
+  base_commit: "0f0497df09f2dee8cc49b4b10533d5b80c03a531"
+  protocol_version: "p1-nrs-prereg-v1.3.0"
+  protocol_hash: "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6"
+  allowed_scopes:
+    - MODEL_DEVELOPMENT
+    - TRAINING_VALIDATION
+  forbidden_scopes:
+    - FORMAL_EXPERIMENT
+  allowed_datasets: [swat, psm, msl]
+  stage2_datasets_pending: [smap, wadi]
+  allowed_splits: [fit, val, calib]
+  test_access: false
+  formal_experiment_authorisation: "NOT_GRANTED"
+  fpr_non_inferiority_status: "BLOCKED_PENDING_OWNER_DECISION"
+  fpr_non_inferiority_margin: null
+  seal_status: "DEFERRED_PENDING_REVIEW"
+  notes: >
+    This file grants only model development and training/validation work on Fit/Val/Calib.
+    It does NOT authorise H1-H4 formal hypothesis tests, formal Test evaluation, or the
+    interpretation of Test results. protocol.experiment_authorisation stays NOT_GRANTED.

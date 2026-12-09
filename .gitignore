@@ -30,3 +30,7 @@ __pycache__/
 .idea/
 Thumbs.db
 desktop.ini
+
+# PREREG-06: large per-run score/checkpoint arrays stay local; metadata/diagnostics ARE tracked
+results/runs/*/*.npz
+results/prereg06_*.log
