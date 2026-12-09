@@ -129,3 +129,17 @@ PREREG-04 的技术整改已完成：H1 实现、FPR 统计检验、Seed 聚合�
 复审**；在负责人冻结 FPR 非劣界并处置 `final_freeze.json` 之前，不得封印、不得启动任何正式实验。
 
 **最终状态：`REVISION_COMPLETE_PENDING_OWNER_DECISION_AND_CHATGPT_REVIEW`。**
+
+---
+
+## 15. Git 交付
+
+| 项目 | 值 |
+|---|---|
+| 修订分支 | `p1-nrs-prereg-04` |
+| 修订提交 | `a545c146d6739a8e8cac811afb45bd687b805432`（代码＋协议＋测试＋文档） |
+| 基线 | `bc6e3c4`（PREREG-03） |
+| 推送 | `master` 与 `p1-nrs-prereg-04` 同步到 `origin`（本文件补记提交后） |
+| 工作区 | 干净 |
+| 新协议 hash | `62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d` |
+| 验证文件 | `results/preregistration/preregistration_verification_v1_3.json`（含 branch / base commit / modified files / gates） |
