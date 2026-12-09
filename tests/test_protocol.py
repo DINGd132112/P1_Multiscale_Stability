@@ -1,10 +1,7 @@
-"""Tests for the Paper 1 protocol source of truth (`src/protocol.py`)."""
+"""Tests for the revised Paper 1 protocol source of truth (`src/protocol.py`)."""
 from __future__ import annotations
 
 import copy
-import json
-import shutil
-from pathlib import Path
 
 import pytest
 import yaml
@@ -23,16 +20,28 @@ def test_protocol_file_exists():
     assert PROTOCOL.is_file()
 
 
+def test_revision_version_and_status(doc):
+    assert doc["protocol"]["protocol_version"].startswith("p1-nrs-prereg-v1.1")
+    assert doc["protocol"]["status"].startswith("REVISION")
+    assert doc["protocol"]["seal_status"] == "DEFERRED_PENDING_REVIEW"
+    assert doc["protocol"]["supersedes"] == "p1-nrs-prereg-v1.0.0"
+
+
 def test_required_fields_complete(doc):
     assert proto.missing_fields(doc) == []
 
 
-def test_protocol_hash_matches_seal(doc):
-    computed = proto.compute_protocol_hash(doc)
-    assert doc["protocol"]["protocol_hash"] == computed
-    sidecar = proto.seal_path(PROTOCOL)
-    assert sidecar.is_file()
-    assert sidecar.read_text(encoding="utf-8").strip() == computed
+def test_hash_record_uses_revision_path_for_revision_status(doc):
+    path = proto.hash_record_path(doc, PROTOCOL)
+    assert path == proto.revision_path(PROTOCOL)
+    assert path.is_file()
+    assert path.read_text(encoding="utf-8").strip() == proto.compute_protocol_hash(doc)
+
+
+def test_seal_path_used_when_frozen():
+    a = proto.load_yaml(PROTOCOL)
+    a["protocol"]["status"] = "FROZEN_PENDING_REVIEW"
+    assert proto.hash_record_path(a, PROTOCOL) == proto.seal_path(PROTOCOL)
 
 
 def test_masked_doc_ignores_its_own_hash():
@@ -54,11 +63,6 @@ def test_missing_field_is_detected():
     a = proto.load_yaml(PROTOCOL)
     del a["evaluation"]["primary_protocol"]
     assert "evaluation.primary_protocol" in proto.missing_fields(a)
-    with pytest.raises(proto.ProtocolError):
-        # writing it back would fail validation
-        checked = a
-        if proto.missing_fields(checked):
-            raise proto.ProtocolError("missing")
 
 
 def test_governance_guard_refuses_experiments(doc):
@@ -77,14 +81,27 @@ def test_accessors(doc):
     assert proto.datasets(doc) == ["msl", "smap", "psm", "swat", "wadi"]
     assert proto.primary_fpr(doc) == 0.01
     assert proto.primary_metric(doc) == "auprc_ap"
-    assert proto.relationship_spans(doc) == [32, 128, 512]
+    assert proto.span_grid(doc) == [32, 128, 512]
+    assert proto.rq2_window(doc) == 128
     assert proto.rq_ids(doc) == ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5"]
+    assert set(proto.groups(doc)) == {"A1", "A2", "A_cap", "B1", "B2", "C1", "C2", "D", "E"}
+    assert proto.h2_conditions(doc) == ["H2-A", "H2-D", "H2-E", "H2-CAP"]
+    assert len(proto.primary_comparisons(doc)) == 4
+    assert set(proto.block_lengths(doc)) == set(proto.datasets(doc))
+    assert proto.event_config(doc)["point_adjust"] is False
     assert "protocol_hash" in proto.required_run_fields(doc)
+
+
+def test_three_anomaly_layers_are_distinct(doc):
+    layers = doc["research"]["anomaly_layers"]
+    assert set(layers) == {"marginal", "conditional_response", "relational"}
+    assert "NOT RELATIONAL" in layers["conditional_response"]["explicit_warning"].upper()
+    assert "must not use" in layers["relational"]["input_scope"].lower()
 
 
 def test_unsealed_protocol_is_rejected(tmp_path):
     src = yaml.safe_load(PROTOCOL.read_text(encoding="utf-8"))
-    src["protocol"]["protocol_hash"] = "SEAL_PENDING"
+    src["protocol"]["protocol_hash"] = "REVISION_HASH_PENDING"
     p = tmp_path / "unsealed.yaml"
     p.write_text(yaml.safe_dump(src, allow_unicode=True, sort_keys=False), encoding="utf-8")
     with pytest.raises(proto.ProtocolError):
@@ -98,3 +115,11 @@ def test_bad_hash_is_rejected(tmp_path):
     p.write_text(yaml.safe_dump(src, allow_unicode=True, sort_keys=False), encoding="utf-8")
     with pytest.raises(proto.ProtocolError):
         proto.load_protocol(p, verify=True)
+
+
+def test_verify_false_skips_record_check(tmp_path):
+    src = yaml.safe_load(PROTOCOL.read_text(encoding="utf-8"))
+    src["protocol"]["protocol_hash"] = "0" * 64
+    p = tmp_path / "noverify.yaml"
+    p.write_text(yaml.safe_dump(src, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    assert proto.load_protocol(p, verify=False)["protocol"]["protocol_hash"] == "0" * 64

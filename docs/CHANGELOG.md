@@ -378,6 +378,57 @@ W2/H1–H4、未修改 W1.7/W1.7-R 原始证据。** 最终状态 `PAPER1_PREREG
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-02：科学预注册定向修订与协议一致性审计
+
+ChatGPT 复审指出 P0 级科学设计问题：研究目标中的关系异常定义与实验实现不一致（B1 是条件响应，
+不是关系结构）。本轮定向修订解决该问题及其相关协议一致性，**未训练模型、未启动 H1–H4、未重跑
+Baseline、未生成正式结果**。最终状态 **REVISION_COMPLETE_PENDING_CHATGPT_REVIEW**，协议封印暂缓。
+
+### R1 — 三层定义与 B1/B2 评分逻辑
+* `docs/PAPER1_RESEARCH_OBJECTIVES.md`（D1）与 `docs/EXPERIMENT_DESIGN.md`（D2）重写：
+  marginal / conditional-response / relational 三层数学式冻结；B1 固定为 conditional，
+  B2 固定为 relational；给出"平移型 vs 斜率型"异常的三层判别示例；明确"B1 增益不得支持 H2"。
+* 实验组改为 A1 / A2（唯一主要单变量对照）/ A_cap（容量匹配）/ B1 / B2 / C1 / C2 / D / E；
+  RQ2 核心比较为 **B2 vs A2 + A_cap + D + E**，四项不得互相替代。
+* B2 新增五项边际污染诊断（标准化前后 / 稳健估计器 / 控制边际评分 / 固定边际破坏关系 /
+  条件关系分析），新增 `WinsorizedPearson`（R-WINS）稳健估计器。
+
+### R2 — H1–H4 与统计
+* H2 拆为 **H2-A / H2-D / H2-E / H2-CAP** 四个必要条件与四个检验族。
+* H1 冻结：整数边界 10 块覆盖全部 Fit 行（余数归末块；平均块长 [500,80000]，否则
+  NOT_IDENTIFIABLE）；循环移位 [block_len, n_fit−block_len]、5000 次、种子 2027；
+  唯一主指标 $S_{H1}$ = 块间关系矩阵 Spearman。
+* H3 只研究长短互补（32 vs 512），H4 只研究中间跨度额外价值（128 vs 端点）；
+  直接对配对 AP 差值做 bootstrap，**禁止以 CI 重叠判断差异**。
+* 统计：配对时间块 bootstrap 5000；块长按数据集冻结（msl/smap/psm 10、swat 32、wadi 28）；
+  Holm 族内校正；未调整 CI 明确标注；Cliff's δ + win/tie/loss；门禁与停止条件写入 D3/YAML。
+
+### R3 — 事件、Baseline、分位数与协议
+* 事件级评价在正式实验前完成：`src/evaluation/event_eval.py`（提取/合并/一对一匹配/延迟/
+  recall/precision/事件级 bootstrap；`point_adjust=false`；事件<5 仅描述性）＋
+  `tests/test_event_eval.py` 覆盖全部要求场景。
+* 分位数审计：430/430 历史阈值与 `method="linear"` 精确一致、higher 仅 20/430；
+  Paper 1 只用 linear，旧 P1 `higher` 模块不混用。
+* 历史运行构成更正：430 = 55 个确定性组合×1 seed + 75 个神经/深度组合×5 seed（130 组合），
+  **不是** 26×5×5。
+* B2 窗口：RQ2 固定 128；RQ3/RQ4 使用 32/128/512 网格并在 YAML 中区分。
+* Bootstrap 依赖：校准分数 ACF 中位去相关长度 msl/smap/psm 1、swat 32、wadi 28；
+  测试期 ACF 显著更长（披露为限制）。
+* 低 FPR 可识别性：`α×ESS ≥ 10` 为报告门槛而非达标保证。
+
+### 协议与验收
+* `configs/protocol/paper1_prereg_v1.yaml` 升级为 `p1-nrs-prereg-v1.1.0`：三层定义、组体系、
+  四个比较族、统计参数、事件配置、关系配置、溯源字段；revision hash
+  `574df167…a9fe`；封印状态 `DEFERRED_PENDING_REVIEW`。
+* 新增脚本：`build_revision_baseline.py`（基线、运行构成、分位数审计、ACF）、
+  `audit_preregistration_consistency.py`（29 项一致性审计）。
+* 验证：协议 51/51；一致性审计 29/29；单元测试 **251 passed / 1 skipped**；
+  G0–G14 验收 **15/15 PASS**；无正式运行记录；W1.7/W1.7-R blob 未变。
+* `docs/PREREGISTRATION_REVISION_AUDIT.md`（D6）逐项记录 11 项一致性审查与遗留问题；
+  `docs/ACCEPTANCE_REPORT.md`（D5）给出 15 门证据矩阵与未解决事项。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

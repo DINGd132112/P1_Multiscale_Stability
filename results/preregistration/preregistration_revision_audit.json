@@ -1,0 +1,195 @@
+{
+  "phase": "P1-NRS-PREREG-02",
+  "protocol_version": "p1-nrs-prereg-v1.1.0",
+  "protocol_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+  "checks": [
+    {
+      "check": "D1 and D2 both define B1 as conditional and B2 as relational",
+      "ok": true,
+      "detail": {
+        "d1_relational": true,
+        "d2_b2": true
+      }
+    },
+    {
+      "check": "D1 and D2 list the full group system",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "both docs state 'B1 gain is not evidence for H2'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "D2 and D3 both state the four H2 comparisons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "D2 and D3 both freeze RQ2 window = 128",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "D2 and D3 both disable point adjustment",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "YAML: RQ2 window = 128 and span grid [32,128,512]",
+      "ok": true,
+      "detail": [
+        32,
+        128,
+        512
+      ]
+    },
+    {
+      "check": "YAML: block lengths match datasets",
+      "ok": true,
+      "detail": {
+        "msl": 10,
+        "smap": 10,
+        "psm": 10,
+        "swat": 32,
+        "wadi": 28
+      }
+    },
+    {
+      "check": "YAML: event config point_adjust false / min 5 / reps 5000",
+      "ok": true,
+      "detail": {
+        "point_adjust": false,
+        "minimum_events": 5
+      }
+    },
+    {
+      "check": "YAML: four primary comparisons",
+      "ok": true,
+      "detail": 4
+    },
+    {
+      "check": "YAML: group set A1..E",
+      "ok": true,
+      "detail": [
+        "A1",
+        "A2",
+        "A_cap",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "protocol YAML has exactly one reader module",
+      "ok": true,
+      "detail": [
+        "src\\protocol.py"
+      ]
+    },
+    {
+      "check": "protocol hash verifies and the revision hash record exists",
+      "ok": true,
+      "detail": {
+        "declared": "574df16703a0",
+        "record": "paper1_prereg_v1.revision.sha256"
+      }
+    },
+    {
+      "check": "seal deferred (not finally sealed)",
+      "ok": true,
+      "detail": "DEFERRED_PENDING_REVIEW"
+    },
+    {
+      "check": "scorer levels: A=marginal, B1=conditional, B2=relational",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "B2 implementation does not import marginal/conditional scorers",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "B2 default window is 128 (RQ2 fixed)",
+      "ok": true,
+      "detail": "window default in relational.py"
+    },
+    {
+      "check": "YAML has support rules for all hypotheses",
+      "ok": true,
+      "detail": [
+        "H1",
+        "H2-A",
+        "H2-CAP",
+        "H2-D",
+        "H2-E",
+        "H2_overall",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "check": "D1 states falsifiable support/non-support/undetermined for H1/H2/H3/H4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "event evaluation module exists",
+      "ok": true,
+      "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\src\\evaluation\\event_eval.py"
+    },
+    {
+      "check": "event evaluation has dedicated tests",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "statistics module implements paired bootstrap / Holm / Cliff's delta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "bootstrap reps 5000 in YAML and code default",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "CI labelled unadjusted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "identifiability is a reporting gate, not a guarantee",
+      "ok": true,
+      "detail": "target_fpr * calibration_ESS >= 10"
+    },
+    {
+      "check": "mandatory diagnostics present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "scoring APIs never accept labels",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "no formal run records",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "governance NOT_GRANTED",
+      "ok": true,
+      "detail": "NOT_GRANTED"
+    }
+  ],
+  "n_checks": 29,
+  "n_failed": 0,
+  "all_pass": true
+}

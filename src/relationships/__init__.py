@@ -1,6 +1,11 @@
 """Relationship estimators and stability analysis for Paper 1 (no training)."""
 from .base import RelationshipEstimator, RelationshipResult
-from .correlation import PartialCorrelation, PearsonCorrelation, SpearmanCorrelation
+from .correlation import (
+    PartialCorrelation,
+    PearsonCorrelation,
+    SpearmanCorrelation,
+    WinsorizedPearson,
+)
 from .ridge_var import RidgeVAR
 from .stability import (
     block_slices,
@@ -18,6 +23,7 @@ __all__ = [
     "PearsonCorrelation",
     "SpearmanCorrelation",
     "PartialCorrelation",
+    "WinsorizedPearson",
     "RidgeVAR",
     "block_slices",
     "upper_tri_spearman",

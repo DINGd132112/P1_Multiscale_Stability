@@ -1,0 +1,177 @@
+{
+  "phase": "P1-NRS-PREREG-02",
+  "baseline_commit": "fdc78c67a5d6a844b933fce5c9d29561650f1431",
+  "branch": "master",
+  "worktree_clean_at_start": false,
+  "worktree_status": [
+    "?? scripts/build_revision_baseline.py"
+  ],
+  "protocol_before_revision": {
+    "version": "p1-nrs-prereg-v1.0.0",
+    "hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+    "status": "FROZEN_PENDING_REVIEW"
+  },
+  "governance_authorisation": "NOT_GRANTED",
+  "target_files": {
+    "docs/PAPER1_RESEARCH_OBJECTIVES.md": {
+      "exists": true,
+      "size": 21520,
+      "git_blob": "39967e9cd60d75e8292e5dce0a350a1a8bcba2fd",
+      "sha256": "e43bb2e3618018a9502c4022b397614f5a74972e8165711bff22da7438231a39"
+    },
+    "docs/EXPERIMENT_DESIGN.md": {
+      "exists": true,
+      "size": 14842,
+      "git_blob": "7136e4089de0f790b3a80a5a0a1130cb7e57df3e",
+      "sha256": "9ab647e7d1da4839e4455b7289edc6fa54f916441ed17f1edc1bdfc4bf6f9509"
+    },
+    "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md": {
+      "exists": true,
+      "size": 13926,
+      "git_blob": "70d4af6fcdb3a0ed7527dc03a327e1eb0c735b0e",
+      "sha256": "ecc2d356aff1799aa11d8afe8544085e1b8d39e54cbe3dc93216e53a6152b737"
+    },
+    "configs/protocol/paper1_prereg_v1.yaml": {
+      "exists": true,
+      "size": 10277,
+      "git_blob": "4598309e08914881ad1f9a311212aacafb6f5398",
+      "sha256": "f2e31b96abfd074fbf68701cec197edce9fe008104b22fe0dbdd857aee017663"
+    },
+    "docs/ACCEPTANCE_REPORT.md": {
+      "exists": true,
+      "size": 10849,
+      "git_blob": "dc356a47a70016ba2e11a58761f23e6208454fdc",
+      "sha256": "892d06f63d131b01c813c004517217780a8cd960643bb355ac497b76500da062"
+    }
+  },
+  "protected_evidence": {
+    "docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md": {
+      "git_blob": "aad80b2649778066efd677ffc7655ea67cce5b83",
+      "sha256": "8adb20b6961f5eed10e462c03730cbd0d8e20da1ed2d93013ac11b01c976a935"
+    },
+    "docs/W1.7_PROTOCOL_RECOMMENDATION.md": {
+      "git_blob": "bc1ff43b5e4690ed04d56e23d97d18efc2ff7811",
+      "sha256": "ac00a8c7e635811a2207a53eff334d9ce7cabac954e9223a07c382b35b0796e2"
+    },
+    "docs/W1.7_ACCEPTANCE.md": {
+      "git_blob": "b492683e30389c34c76b420b21d1852e0dc6134b",
+      "sha256": "2294aac251f0ccec00a4aaf25b77b992deda41d76df04a0dbfbd9e3415aee6a4"
+    },
+    "results/audit/w17_g_synthesis.json": {
+      "git_blob": "219e2b1fa7e7d6edc71cb28ed72074c2c4138580",
+      "sha256": "279bd59ade53190d99f6e0ba8aa166747d6556e2afa0f539a0c698a484c9541e"
+    }
+  },
+  "formal_run_records_present": 0,
+  "historical_run_composition": {
+    "n_runs": 430,
+    "n_datasets": 5,
+    "n_detectors": 26,
+    "n_dataset_detector_pairs": 130,
+    "n_seeds": 5,
+    "runs_per_dataset": {
+      "msl": 86,
+      "psm": 86,
+      "smap": 86,
+      "swat": 86,
+      "wadi": 86
+    },
+    "runs_per_detector": {
+      "B01a_global_zscore": 5,
+      "B01b_rolling_zscore": 5,
+      "B02a_ewma": 5,
+      "B02b_cusum": 5,
+      "B03a_PCA_SPE": 5,
+      "B03b_PCA_T2": 5,
+      "B04_IsolationForest": 5,
+      "B05_OneClassSVM": 5,
+      "B06_AR_Ridge": 5,
+      "B07_VAR_Ridge": 5,
+      "B08_VAR_Lasso": 5,
+      "M_AnomalyTransformer": 25,
+      "M_DCdetector": 25,
+      "M_GDN": 25,
+      "M_MTADGAT": 25,
+      "M_OmniAnomaly": 25,
+      "M_TranAD": 25,
+      "M_USAD": 25,
+      "P_DLinear": 25,
+      "P_ImputeFormer": 25,
+      "P_PatchTST": 25,
+      "P_SAITS": 25,
+      "P_TEFN": 25,
+      "P_TimeMixer": 25,
+      "P_TimesNet": 25,
+      "P_iTransformer": 25
+    },
+    "runs_per_pair_distribution": {
+      "1": 55,
+      "5": 75
+    },
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "full_grid_26x5x5_would_be": 650,
+    "is_full_grid": false,
+    "note": "430 completed runs are not the full 26 detectors x 5 datasets x 5 seeds grid; the exact composition above comes from the stored score files"
+  },
+  "quantile_audit": {
+    "n_runs": 430,
+    "linear_exact": 430,
+    "higher_exact": 20,
+    "linear_mismatches": [],
+    "conclusion": "stored thresholds were produced with numpy linear interpolation"
+  },
+  "acf_decorrelation_lengths": {
+    "msl": {
+      "calibration_n": 86,
+      "calibration_median": 1.0,
+      "calibration_p90": 14.0,
+      "test_n": 86,
+      "test_median": 1.0,
+      "test_p90": 73.0
+    },
+    "psm": {
+      "calibration_n": 86,
+      "calibration_median": 1.0,
+      "calibration_p90": 183.0,
+      "test_n": 86,
+      "test_median": 1010.5,
+      "test_p90": 5000.0
+    },
+    "smap": {
+      "calibration_n": 86,
+      "calibration_median": 1.0,
+      "calibration_p90": 9.5,
+      "test_n": 86,
+      "test_median": 1.0,
+      "test_p90": 8.0
+    },
+    "swat": {
+      "calibration_n": 86,
+      "calibration_median": 32.0,
+      "calibration_p90": 110.0,
+      "test_n": 86,
+      "test_median": 5000.0,
+      "test_p90": 5000.0
+    },
+    "wadi": {
+      "calibration_n": 86,
+      "calibration_median": 28.0,
+      "calibration_p90": 223.5,
+      "test_n": 86,
+      "test_median": 5000.0,
+      "test_p90": 5000.0
+    }
+  },
+  "protected_files_unchanged": null,
+  "worktree_note": "the only dirty entries were the newly created audit script itself (untracked); all tracked files were clean at the start",
+  "untracked_at_start": [
+    "?? scripts/build_revision_baseline.py"
+  ],
+  "tracked_modified_at_start": []
+}

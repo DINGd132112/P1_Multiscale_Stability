@@ -1,57 +1,46 @@
 # =============================================================================
-# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH）
+# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH） — REVISION v1.1.0
 # 文件：configs/protocol/paper1_prereg_v1.yaml
-# 状态：PREREGISTRATION FROZEN（等待 ChatGPT 审核；未授权正式实验）
-# 说明：
-#   * 本文件是下一阶段唯一被代码读取的协议定义（由 src/protocol.py 加载并校验）。
-#   * 全量基线项目中未被任何代码读取的 eval.yaml 不再作为执行协议依据。
-#   * 所有数值必须可追溯到已冻结协议或本阶段预注册决定；不得事后为改善指标而修改。
-#   * 任何修改必须提升 protocol_version、重新封印 protocol_hash，并在
-#     docs/PAPER1_EXPERIMENT_PREREGISTRATION.md 的偏离记录中登记。
+# 状态：REVISION_PENDING_CHATGPT_REVIEW（定向修订完成，等待 ChatGPT 复审；未授权正式实验）
+#
+# 修订要点（P1-NRS-PREREG-02）：
+#   1. 三层异常定义冻结：marginal / conditional-response / relational，B1 只属 conditional，
+#      B2 才是 relational；RQ2 的核心比较是 B2 vs A2，且必须同时对比 D / E / A_cap。
+#   2. H2 拆分为 H2-A / H2-D / H2-E / H2-CAP 四个必要条件，分别设检验族。
+#   3. H1 的块划分、循环移位置换、唯一主指标、不可识别条件全部显式冻结。
+#   4. 事件级评价、B2 窗口、分位数口径、Bootstrap 块长、低 FPR 可识别性写入协议。
+#   5. 协议封印暂缓：本版只计算并记录 revision hash，最终封印待 ChatGPT 复审通过后执行。
+#
+# 读取者：src/protocol.py（唯一）。任何内容变更必须递增版本并重新记录 revision hash。
 # =============================================================================
 
 protocol:
-  protocol_version: "p1-nrs-prereg-v1.0.0"
-  # sha256 over the canonical JSON of this document with this field masked (see PROVENANCE_SPEC §3)
-  # sealed by: python scripts/validate_protocol.py --seal
-  protocol_hash: "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf"
-  status: "FROZEN_PENDING_REVIEW"
-  supersedes: null
-  created_utc: "2026-12-09T13:00:00Z"
+  protocol_version: "p1-nrs-prereg-v1.1.0"
+  # sha256 over canonical JSON of this document with this field masked (see docs/PROVENANCE_SPEC.md)
+  # written by: python scripts/validate_protocol.py --seal   (sets revision hash; final seal deferred)
+  protocol_hash: "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+  status: "REVISION_PENDING_CHATGPT_REVIEW"
+  seal_status: "DEFERRED_PENDING_REVIEW"
+  supersedes: "p1-nrs-prereg-v1.0.0"
+  created_utc: "2026-12-09T15:00:00Z"
   parent_protocols:
-    # every parent keeps its own split/definition; they are never mixed
     full_baseline: "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference"
     p1_data_protocol: "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
 
 project:
   paper: "Paper 1 — Normal multivariate relational stability and relational anomaly evidence"
-  research_phase: "P1-NRS-PREREG-01 (preregistration; formal experiments NOT authorised)"
+  research_phase: "P1-NRS-PREREG-02 (directed revision; formal experiments NOT authorised)"
   objective_document: "docs/PAPER1_RESEARCH_OBJECTIVES.md"
   preregistration_document: "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md"
   design_document: "docs/EXPERIMENT_DESIGN.md"
 
 data:
   datasets:
-    - name: msl
-      display: MSL
-      role: "aerospace telemetry; relationship stability and detection"
-      canonical_dir: "D:/第三篇论文/data/canonical/msl"
-    - name: smap
-      display: SMAP
-      role: "aerospace telemetry; relationship stability and detection"
-      canonical_dir: "D:/第三篇论文/data/canonical/smap"
-    - name: psm
-      display: PSM
-      role: "server monitoring; multivariate relations"
-      canonical_dir: "D:/第三篇论文/data/canonical/psm"
-    - name: swat
-      display: SWaT
-      role: "industrial water treatment; industrial relations"
-      canonical_dir: "D:/第三篇论文/data/canonical/swat"
-    - name: wadi
-      display: WADI
-      role: "industrial water distribution; industrial relations"
-      canonical_dir: "D:/第三篇论文/data/canonical/wadi"
+    - {name: msl,  display: MSL,  role: "aerospace telemetry", canonical_dir: "D:/第三篇论文/data/canonical/msl"}
+    - {name: smap, display: SMAP, role: "aerospace telemetry", canonical_dir: "D:/第三篇论文/data/canonical/smap"}
+    - {name: psm,  display: PSM,  role: "server monitoring",   canonical_dir: "D:/第三篇论文/data/canonical/psm"}
+    - {name: swat, display: SWaT, role: "industrial water treatment", canonical_dir: "D:/第三篇论文/data/canonical/swat"}
+    - {name: wadi, display: WADI, role: "industrial water distribution", canonical_dir: "D:/第三篇论文/data/canonical/wadi"}
   dataset_fingerprint:
     scheme: "sha256 of canonical arrays (dtype+shape+bytes) per split, plus sha256 of raw CSV files"
     manifest: "results/preregistration/data_fingerprints.json"
@@ -62,38 +51,61 @@ data:
     fit_definition: "first int(round(0.9 * T_train)) rows of the canonical official train"
     calibration_definition: "remaining rows of the canonical official train"
     test_definition: "official test split, evaluated once"
-    swat_warmup_trim_rows: 21600   # documented plant start-up trim, applied before the 90/10 split
+    swat_warmup_trim_rows: 21600
     mixing_policy: >
-      The P1 project's 60/20/20 split and the full-baseline 90/10 split must never be mixed.
-      This phase uses 90/10 exclusively because all 430 completed baseline runs and the whole
-      W1.7 calibration diagnosis were produced under it.
-    allowed_uses:
-      fit: "relationship estimation, model fitting, feature/scaler statistics"
-      calibration: "normal-score threshold calibration ONLY"
-      test: "final evaluation only, once per frozen configuration"
+      The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses
+      90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.
+    allowed_uses: {fit: "relationship estimation, model fitting, scaler statistics",
+                   calibration: "normal-score threshold calibration ONLY",
+                   test: "final evaluation only, once per frozen configuration"}
     forbidden_uses:
       - "fitting or selecting any relationship, model, feature or hyper-parameter on calibration"
       - "fitting or selecting anything on test"
       - "using calibration to estimate relationships that are then scored on calibration"
   window_definition:
     span_unit: "timesteps of the canonical series (wall-clock equivalence reported, not used)"
-    relationship_spans_steps: [32, 128, 512]   # RQ3/RQ4 pre-registered span grid
-    rq1_block_rule: "block_len = clip(round(n_fit / 10), 500, 20000); 10 contiguous blocks"
-    rq1_min_block_len: 500
-    rq1_max_block_len: 20000
+    rq2_relation_window_steps: 128
+    span_grid_steps: [32, 128, 512]
+    rq3_short_steps: 32
+    rq3_long_steps: 512
+    rq1_block_partition:
+      rule: |
+        Fit rows are split into exactly 10 contiguous non-overlapping blocks using integer
+        boundaries edges_i = floor(i * n_fit / 10), i = 0..10. The remainder (n_fit mod 10 rows)
+        is assigned to the last block. All Fit rows are used.
+      n_blocks: 10
+      boundary_rule: "edges_i = floor(i * n_fit / 10), contiguous, non-overlapping, exhaustive"
+      remainder_rule: "last block absorbs n_fit mod 10 rows (<= 9)"
+      mean_block_len_min: 500
+      mean_block_len_max: 80000
+      not_identifiable_rule: >
+        If the mean block length falls outside [500, 80000], or any block has fewer than 3 rows,
+        the dataset is reported NOT_IDENTIFIABLE for H1. The block count and limits must not be
+        changed after seeing results.
+    rq1_circular_shift:
+      operation: "each variable independently circularly shifted; cross-variable time alignment broken"
+      shift_distribution: "uniform integer in [block_len, n_fit - block_len]"
+      min_shift_steps: "one mean block length"
+      boundary_handling: "np.roll (wrap-around); no padding, no truncation"
+      n_permutations: 5000
+      random_seed: 2027
+      null_statistic: "mean pairwise block-to-block S_H1 under the shifted data"
+      p_value_rule: "(1 + #{null >= observed}) / (1 + n_permutations)"
+      forbidden: "i.i.d. shuffling of individual points; any test-label involvement"
     lag_policy: "lagged dependence uses lags 1..L with L = min(16, span//8); reported explicitly"
-    overlap_policy: >-
-      relationship estimation uses non-overlapping blocks; scoring may use a causal trailing
-      window only
 
 evaluation:
   primary_protocol: "P-CAL"
-  calibration_protocol: "empirical (1-alpha) quantile of calibration scores, numpy linear interpolation"
+  calibration_protocol: "np.quantile(calib_scores, 1 - alpha, method='linear')"
+  quantile_audit:
+    historical_method_verified: "linear (430/430 stored thresholds reproduce exactly)"
+    higher_method_match: "20/430 (rejected)"
+    mixing_rule: "Paper 1 uses linear only; the legacy P1 'higher' module is never mixed in"
   primary_fpr: 0.01
   target_fprs: [0.001, 0.005, 0.01, 0.02, 0.05]
   primary_metric: "auprc_ap"
-  secondary_metrics: [auroc, pr_auc_trapz, precision, recall, f1, event_recall,
-                      mean_first_detection_delay, far_per_10k_normal]
+  secondary_metrics: [auroc, precision, recall, f1, event_recall, event_precision,
+                      mean_detection_delay, far_per_10k_normal]
   diagnostics_required: [realised_test_fpr, time_block_fpr, calibration_ess,
                          effective_tail_points, threshold_bootstrap_ci, threshold_gap_over_se,
                          score_q99_ratio, identifiability_flag]
@@ -101,76 +113,163 @@ evaluation:
     n_blocks: 10
     boundary_rule: "equal-width contiguous blocks of the official test split by row order"
     label_free: true
+  event_evaluation:
+    enabled: true
+    extraction: "maximal contiguous runs of label==1 in the official test split"
+    alarm_merging: "alarms separated by <= merge_gap steps are one alarm segment"
+    merge_gap_steps: 5
+    duplicate_rule: "one label event can be matched by at most one alarm segment (no double count)"
+    matching_rule: "alarm segment matches an event if it overlaps the event or starts within delay_tolerance after it"
+    delay_tolerance_steps: 100
+    detection_delay: "first alarm step inside the event minus event start (>=0); misses are censored"
+    event_recall: "matched events / labelled events"
+    event_precision: "alarm segments matched to an event / alarm segments (unmatched = false alarm)"
+    event_bootstrap: {unit: label_events, n_reps: 5000, seed: 2026}
+    point_adjust: false
+    minimum_events: 5
+    minimum_events_rule: "datasets with < 5 labelled events report descriptive event metrics only"
   identifiability:
     rule: "target_fpr * calibration_ESS >= 10"
-    below_rule_action: "report NOT_IDENTIFIABLE; do not claim the operating point"
+    status: "reporting gate, NOT a guarantee that the realised FPR reaches the target"
+    below_rule_action: "report NOT_IDENTIFIABLE for that operating point; no performance claim"
   protocol_tiers:
     P-CAL: {role: primary, causal: true, label_free: true}
-    P-ADAPT: {role: "secondary (must be pre-registered before evaluation)", causal: true,
+    P-ADAPT: {role: "secondary (must be preregistered before evaluation)", causal: true,
               label_free: true, status: not_adopted_in_this_version}
     P-BUDGET: {role: diagnostic, causal: false, label_free: true, primary_allowed: false}
   forbidden:
     - "selecting or changing the protocol because it gives a realised FPR closer to the target"
     - "choosing thresholds, relations, features or models on test labels"
     - "promoting P-BUDGET to the primary protocol"
+    - "reporting a low-FPR operating point when the identifiability flag is false"
 
 research:
-  rqs:
-    - id: RQ1
-      title: "stability of normal cross-variable relationship estimates"
-      hypotheses: [H1]
-      primary_metric: "within-dataset stability of estimated relations across contiguous time blocks"
-      status: "candidate, pending ChatGPT freeze"
-    - id: RQ2
-      title: "incremental detection value of relational information over marginal scores"
-      hypotheses: [H2]
-      primary_metric: "auprc_ap difference vs univariate baseline (paired block bootstrap)"
-      status: "candidate, pending ChatGPT freeze"
-    - id: RQ3
-      title: "complementarity of short- and long-span relational evidence"
-      hypotheses: [H3]
-      primary_metric: "auprc_ap of short+long vs max(short, long)"
-      status: "candidate, pending ChatGPT freeze"
-    - id: RQ4
-      title: "value of multi-span relational modelling"
-      hypotheses: [H4]
-      primary_metric: "auprc_ap across the frozen span grid"
-      status: "candidate, pending ChatGPT freeze"
-    - id: RQ5
-      title: "probabilistic conditional scoring versus deterministic relational violation scores"
-      hypotheses: []
-      primary_metric: "auprc_ap and conditional NLL, only after RQ2-H2 is supported"
-      status: "not a primary hypothesis; sequenced after H2"
-  hypothesis_ids:
-    candidates: [H1, H2, H3, H4]
-    freeze_policy: "H ids become final only after ChatGPT review; no reordering after results"
+  anomaly_layers:
+    marginal:
+      definition: "s_marg(t,j) = -log p(x_tj | H_tj) or standardised own-history residual"
+      input_scope: "target variable own history only"
+      group: A
+    conditional_response:
+      definition: "s_cond(t,j) = -log p(x_tj | x_t,-j, H_t) or standardised conditional residual"
+      input_scope: "other variables current values + joint history"
+      group: B1
+      explicit_warning: "CONDITIONAL RESPONSE IS NOT RELATIONAL ANOMALY; a level shift with an unchanged slope is conditional but not relational"
+    relational:
+      definition: "s_rel(t) = d(G_hat_t, G_ref) with G_ref estimated on Fit only"
+      input_scope: "relationship structure only; must not use marginal or conditional scores"
+      group: B2
+      reference_window: "G_ref estimated once on the Fit split"
+      distance_metrics: [frobenius_normalised, topk_l1_normalised, jaccard_distance]
+      primary_distance: frobenius_normalised
   groups:
-    A: "univariate-only baseline score"
-    B: "cross-variable relational score"
-    C: "fusion of A and B"
-    D: "relational-structure destruction negative control (permutation / wrong edges / time-shift)"
-    E: "random-relations control with matched edge count and capacity"
+    A1: {role: "simple marginal baseline", level: marginal, model: "z-score on Fit statistics",
+         capacity: "0 free parameters", comparator: A2, purpose: "descriptive baseline"}
+    A2: {role: "PRIMARY univariate comparator", level: marginal,
+         model: "univariate ridge AR on own lags (L=16)", capacity: "matched to A_cap where needed",
+         comparator: "B2 (primary)", purpose: "the only univariate reference used in H2"}
+    A_cap: {role: "capacity-matched univariate control", level: marginal,
+            model: "A2 widened (hidden/lags) to match B2 parameter count within +/-10%",
+            capacity: "matched to B2", comparator: B2, purpose: "rule out capacity explanation"}
+    B1: {role: "conditional-response model", level: conditional,
+         model: "ridge/VAR residual conditioned on other variables + joint history",
+         capacity: "reported", comparator: "A2 and A_cap", purpose: "conditional-information increment ONLY"}
+    B2: {role: "RELATIONAL STRUCTURE model (RQ2 core)", level: relational,
+         model: "distance between rolling relationship estimate and G_ref",
+         capacity: "reported; matched against A_cap", comparator: "A2, A_cap, D, E",
+         purpose: "test whether relationship structure has independent incremental value"}
+    C1: {role: "fusion of A2 + B1", level: fusion, model: "rank fusion frozen on calibration",
+         comparator: "A2, B1", purpose: "does conditional information add to marginal"}
+    C2: {role: "fusion of A2 + B2", level: fusion, model: "rank fusion frozen on calibration",
+         comparator: "A2, B2", purpose: "does relational information add to marginal"}
+    D: {role: "relationship-destruction negative control", level: relational,
+        methods: [column_permutation_within_block, wrong_edge_graph, time_shift,
+                  random_edge_rewiring, fixed_margin_break_relation],
+        comparator: "B2", purpose: "same pipeline, destroyed relationship content"}
+    E: {role: "random-relationship control (matched edges + capacity)", level: relational,
+        model: "Erdos-Renyi graph with the same edge count/degree as G_ref",
+        capacity: "matched to B2", comparator: "B2",
+        purpose: "exclude random structure and capacity explanations"}
+  rqs:
+    - {id: RQ1, title: "stability of normal cross-variable relationship estimates",
+       hypotheses: [H1], status: "core prerequisite", gate: "H1 pass -> H2 may start"}
+    - {id: RQ2, title: "independent incremental detection value of relationship structure",
+       hypotheses: [H2-A, H2-D, H2-E, H2-CAP], status: "core", primary_metric: auprc_ap}
+    - {id: RQ3, title: "short vs long relationship complementarity",
+       hypotheses: [H3], status: "conditional on H2", gate: "H2 pass"}
+    - {id: RQ4, title: "extra value of the intermediate span",
+       hypotheses: [H4], status: "conditional on H2", gate: "H2 pass"}
+    - {id: RQ5, title: "probabilistic conditional scoring",
+       hypotheses: [], status: "deferred; not part of H1-H4 authorisation"}
+  hypothesis_ids:
+    candidates: [H1, H2-A, H2-D, H2-E, H2-CAP, H3, H4]
+    h2_necessary_conditions: [H2-A, H2-D, H2-E, H2-CAP]
+    freeze_policy: "H ids freeze only after ChatGPT review; no reordering after results"
+  primary_comparisons:
+    - {id: CMP-H2A, left: B2, right: A2, metric: auprc_ap, family: F-H2A,
+       direction: "left > right", unit: dataset_seed_pair}
+    - {id: CMP-H2D, left: B2, right: D, metric: auprc_ap, family: F-H2D,
+       direction: "left > right", unit: dataset_seed_pair}
+    - {id: CMP-H2E, left: B2, right: E, metric: auprc_ap, family: F-H2E,
+       direction: "left > right", unit: dataset_seed_pair}
+    - {id: CMP-H2CAP, left: B2, right: A_cap, metric: auprc_ap, family: F-H2CAP,
+       direction: "left > right", unit: dataset_seed_pair}
   statistics:
     bootstrap_reps: 5000
-    resampling_unit: "time blocks (and event-level resampling for event metrics)"
-    block_length_source: "ACF of calibration scores (first lag < 1/e), clamped [10, 2000]"
-    correction: "Holm within each hypothesis family"
-    effect_size: "Cliffs delta"
-    report: [point_estimate, ci_low, ci_high, effect_size, win_tie_loss, per_dataset]
-    p_value_policy: "p-values are reported as secondary; cluster dependence must be handled;
-                     no significance claim from correlated windows"
-  primary_comparison: "B vs A (paired, same dataset/splits/seed), Holm-corrected across datasets"
+    paired: true
+    resampling_unit: "contiguous test blocks; event-level resampling for event metrics"
+    block_lengths_steps: {msl: 10, smap: 10, psm: 10, swat: 32, wadi: 28}
+    block_length_source: "ACF of stored calibration scores (first lag < 1/e), median across runs, clamped [10, 2000]"
+    block_length_sensitivity: "p90 ACF length reported as sensitivity; not used for selection"
+    confidence_interval: "95% percentile paired bootstrap (unadjusted), reported as unadjusted"
+    null_construction: "paired bootstrap of the difference; H0 centred bootstrap for p-values"
+    multiplicity: "Holm within each comparison family over the five datasets"
+    effect_size: "Cliffs delta over seed-level paired differences"
+    win_tie_loss: true
+    p_value_policy: "secondary to CI and effect size; never pooled across datasets as false independence"
+    event_level_bootstrap: true
+  support_rules:
+    H1: ">=3/5 datasets: empirical permutation p < 0.05 AND null q95 < observed AND Cliffs delta >= 0.33"
+    H2-A: ">=3/5 datasets: B2 > A2 with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
+    H2-D: ">=3/5 datasets: B2 > D with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
+    H2-E: ">=3/5 datasets: B2 > E with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
+    H2-CAP: ">=3/5 datasets: B2 > A_cap with Holm-adjusted p < 0.05 and unadjusted CI lower > 0"
+    H2_overall: "all four necessary conditions pass, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible across seeds"
+    H3: ">=3/5 datasets: AP(short+long) - max(AP(short), AP(long)) paired CI lower > 0"
+    H4: ">=3/5 datasets: AP(32+128+512) - AP(32+512) paired CI lower > 0"
+  non_support_rules:
+    H2: "if B2 vs random relationship (E) shows no difference -> relationship content does not matter; if B2 vs A_cap shows no difference -> capacity confounding (cannot adjudicate); if only B1 beats baselines -> conditional information only, H2 NOT supported"
+  groups_capacity:
+    parameter_count_rule: "B2 and A_cap parameter counts within +/-10%; B1 reported separately"
+    training_budget_rule: "same epochs/early stopping/compute budget for paired groups"
+    input_information_rule: "all groups see all variables; A2 models the target only"
+
+relationships:
+  estimators:
+    R-P: {type: pearson, kind: undirected, role: "sensitivity"}
+    R-S: {type: spearman, kind: undirected, role: "robust sensitivity"}
+    R-PC: {type: partial_correlation, kind: undirected, role: "primary undirected"}
+    R-RIDGE: {type: ridge_var, kind: directed, role: "primary directed"}
+    R-WINS: {type: winsorized_pearson, kind: undirected, role: "robustness (added in revision)"}
+  marginal_contamination_diagnostics:
+    D1_standardised_vs_raw: "compare s_rel on raw vs marginal-standardised variables"
+    D2_robust_estimator: "compare R-PC/R-P with R-S/R-WINS; method dependence must be reported"
+    D3_control_marginal: "report AP(B2 | s_marg) via conditional ranking / residualised score"
+    D4_fixed_margin_break: "control with preserved marginals and single-variable autocorrelation, destroyed cross-variable synchrony"
+    D5_conditional_relation: "report Pearson/Spearman and partial correlation between B2 and marginal scores; diagnostics only, never a hard independence test"
+  fixed_margin_break_relation:
+    method: "each variable independently circularly shifted; per-variable marginal values and within-variable autocorrelation preserved; cross-variable alignment destroyed"
+    shift_distribution: "uniform integer in [block_len, n_fit - block_len]"
+    seed: 2028
+    capacity: "identical inputs, identical number of relationship estimates"
+  rq2_window_is_fixed: true
 
 reproducibility:
-  random_seeds:
-    neural: [42, 43, 44, 45, 46]
-    deterministic: [42]
+  random_seeds: {neural: [42, 43, 44, 45, 46], deterministic: [42]}
   deterministic_settings:
     torch_deterministic: true
     cudnn_deterministic: true
     cudnn_benchmark: false
     cublas_workspace_config: ":4096:8"
-    pythonhashseed: from_seed
   environment_audit: "results/preregistration/environment_prereg.json"
 
 reporting:
@@ -182,6 +281,8 @@ reporting:
   score_q99_ratio: true
   identifiability_flag: true
   realised_test_fpr: true
+  event_metrics: true
+  unadjusted_ci_labelling: true
   per_dataset_tables_required: true
   cross_protocol_merging_forbidden: true
 
@@ -205,12 +306,6 @@ provenance:
     - started_utc
     - finished_utc
     - status
-  recommended_run_fields:
-    - model_version
-    - model_weight_sha256
-    - score_file_sha256
-    - failure_reason
-    - protocol_yaml_sha256
   incomplete_record_policy: "a run missing any required field cannot be marked formally completed"
 
 governance:
@@ -222,4 +317,4 @@ governance:
     - "W2 full baseline runs"
     - "new formal result generation"
   review_owner: "ChatGPT (independent review) + project owner approval"
-  release_condition: "G0-G5 all pass AND an experiment-start request is separately approved"
+  release_condition: "G0-G14 all pass in the revision audit AND a separate experiment-start request is approved"

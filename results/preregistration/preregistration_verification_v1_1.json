@@ -1,0 +1,489 @@
+{
+  "phase": "P1-NRS-PREREG-02",
+  "protocol_version": "p1-nrs-prereg-v1.1.0",
+  "protocol_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+  "protocol_status": "REVISION_PENDING_CHATGPT_REVIEW",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "deliverables_missing": [],
+  "n_deliverables_missing": 0,
+  "gates": [
+    {
+      "gate": "G0",
+      "name": "original evidence protection",
+      "checks": [
+        {
+          "check": "W1.7 original blobs unchanged",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "revision_baseline recorded before the revision",
+          "ok": true,
+          "detail": "fdc78c67a5d6a844b933fce5c9d29561650f1431"
+        },
+        {
+          "check": "no formal run records at baseline",
+          "ok": true,
+          "detail": 0
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G1",
+      "name": "three-layer scientific definition",
+      "checks": [
+        {
+          "check": "D1 defines marginal/conditional-response/relational",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "D1 gives the formal relational definition d(G_hat,G_ref)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "D1 states conditional-response is NOT relational",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "YAML defines all three layers",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G2",
+      "name": "B1/B2 strict distinction",
+      "checks": [
+        {
+          "check": "YAML group set complete",
+          "ok": true,
+          "detail": [
+            "A1",
+            "A2",
+            "A_cap",
+            "B1",
+            "B2",
+            "C1",
+            "C2",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "check": "B1 level = conditional, B2 level = relational",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "B2 compared against A2/A_cap/D/E",
+          "ok": true,
+          "detail": "A2, A_cap, D, E"
+        },
+        {
+          "check": "D1/D2/D3 forbid using B1 gain as relational evidence",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G3",
+      "name": "B2 marginal-contamination diagnostics",
+      "checks": [
+        {
+          "check": "five diagnostics frozen in YAML",
+          "ok": true,
+          "detail": [
+            "D1_standardised_vs_raw",
+            "D2_robust_estimator",
+            "D3_control_marginal",
+            "D4_fixed_margin_break",
+            "D5_conditional_relation"
+          ]
+        },
+        {
+          "check": "D2 documents all five diagnostics",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "robust estimator implemented",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G4",
+      "name": "H1-H4 executable and falsifiable",
+      "checks": [
+        {
+          "check": "support rules for all hypotheses",
+          "ok": true,
+          "detail": [
+            "H1",
+            "H2-A",
+            "H2-CAP",
+            "H2-D",
+            "H2-E",
+            "H2_overall",
+            "H3",
+            "H4"
+          ]
+        },
+        {
+          "check": "D1 has support / non-support / undetermined statements",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "H1 block partition frozen (integer boundaries, remainder rule)",
+          "ok": true,
+          "detail": "edges_i = floor(i * n_fit / 10), contiguous, non-overlapping, exhaustive"
+        },
+        {
+          "check": "H1 permutation frozen (circular shift, 5000, seed 2027)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "single primary H1 metric S_H1 documented",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G5",
+      "name": "H2 statistical design complete",
+      "checks": [
+        {
+          "check": "four H2 comparisons",
+          "ok": true,
+          "detail": [
+            "CMP-H2A",
+            "CMP-H2D",
+            "CMP-H2E",
+            "CMP-H2CAP"
+          ]
+        },
+        {
+          "check": "four distinct families",
+          "ok": true,
+          "detail": [
+            "F-H2A",
+            "F-H2D",
+            "F-H2E",
+            "F-H2CAP"
+          ]
+        },
+        {
+          "check": "bootstrap 5000 and paired",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "Holm within families",
+          "ok": true,
+          "detail": "Holm within each comparison family over the five datasets"
+        },
+        {
+          "check": "unadjusted CI labelled",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "effect size + win/tie/loss frozen",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "per-dataset frozen block lengths",
+          "ok": true,
+          "detail": {
+            "msl": 10,
+            "smap": 10,
+            "psm": 10,
+            "swat": 32,
+            "wadi": 28
+          }
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G6",
+      "name": "H3/H4 no research-question overlap",
+      "checks": [
+        {
+          "check": "RQ3 short/long complementarity",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "RQ4 intermediate span extra value",
+          "ok": true,
+          "detail": [
+            32,
+            128,
+            512
+          ]
+        },
+        {
+          "check": "paired-difference rule stated (no CI-overlap inference)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "YAML hides no shared hypothesis between RQ3 and RQ4",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G7",
+      "name": "event evaluation interface complete",
+      "checks": [
+        {
+          "check": "event config enabled, point_adjust false, min events 5",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "dedup/merge/matching/delay rules in YAML",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "module implements extract/merge/match/metrics/bootstrap",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "dedicated event tests exist",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G8",
+      "name": "baseline and quantile conventions explicit",
+      "checks": [
+        {
+          "check": "quantile audit linear 430/430",
+          "ok": true,
+          "detail": {
+            "linear": 430,
+            "higher": 20
+          }
+        },
+        {
+          "check": "YAML quantile method linear",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "historical composition corrected (55x1 + 75x5 = 430)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "D2 contains the correction",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "A2 frozen as the only primary univariate comparator",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G9",
+      "name": "protocol and code consistent",
+      "checks": [
+        {
+          "check": "protocol validation all_pass",
+          "ok": true,
+          "detail": {
+            "n_checks": 50
+          }
+        },
+        {
+          "check": "cross-consistency audit all_pass",
+          "ok": true,
+          "detail": {
+            "n_checks": 29
+          }
+        },
+        {
+          "check": "RQ2 window 128 in YAML and relational scorer default",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "span grid [32,128,512]",
+          "ok": true,
+          "detail": [
+            32,
+            128,
+            512
+          ]
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G10",
+      "name": "provenance fields complete",
+      "checks": [
+        {
+          "check": "protocol version/hash + git commit + data fingerprint + config hash + seed present",
+          "ok": true,
+          "detail": [
+            "protocol_version",
+            "protocol_hash",
+            "git_commit",
+            "data_fingerprint",
+            "config_hash",
+            "seed",
+            "dataset",
+            "split_id",
+            "fit_rows",
+            "calibration_rows",
+            "test_rows",
+            "device",
+            "torch_version",
+            "cuda_version",
+            "started_utc",
+            "finished_utc",
+            "status"
+          ]
+        },
+        {
+          "check": "fit/calibration/test rows and device/runtime fields present",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "incomplete-record policy stated",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G11",
+      "name": "all automated tests pass",
+      "checks": [
+        {
+          "check": "test suite passes (>=250 passed, 0 failed)",
+          "ok": true,
+          "detail": {
+            "passed": 251,
+            "returncode": 0,
+            "tail": "251 passed, 1 skipped in 6.09s"
+          }
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G12",
+      "name": "W1.7/W1.7-R protection",
+      "checks": [
+        {
+          "check": "W1.7-R review tree still present",
+          "ok": true,
+          "detail": 54
+        },
+        {
+          "check": "W1.7 blobs unchanged (re-checked)",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "no W1.7-R file modified in this revision",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G13",
+      "name": "no unauthorised experiments",
+      "checks": [
+        {
+          "check": "no formal run records",
+          "ok": true,
+          "detail": 0
+        },
+        {
+          "check": "guard refuses formal experiments",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "governance NOT_GRANTED",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    },
+    {
+      "gate": "G14",
+      "name": "git worktree scope and cleanliness",
+      "checks": [
+        {
+          "check": "only allowed paths modified",
+          "ok": true,
+          "detail": []
+        },
+        {
+          "check": "revision hash recorded and protocol verifies",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "ok": true,
+      "n_failed": 0
+    }
+  ],
+  "n_gates": 15,
+  "n_gates_failed": 0,
+  "all_pass": true,
+  "final_status": "REVISION_COMPLETE_PENDING_CHATGPT_REVIEW",
+  "checked_utc": "2026-12-09T07:25:28Z"
+}

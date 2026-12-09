@@ -1,12 +1,14 @@
-"""Protocol source of truth for Paper 1 (P1-NRS-PREREG-01).
+"""Protocol source of truth for Paper 1 (revision v1.1.0, P1-NRS-PREREG-02).
 
 The protocol is defined in `configs/protocol/paper1_prereg_v1.yaml` and is the **only** protocol
 definition that code in this phase is allowed to read.  This module:
 
 * loads and schema-validates the YAML;
 * computes the protocol hash over the canonical JSON of the document with the `protocol_hash`
-  field masked to null (so the hash is self-consistent and independent of its own storage);
-* verifies a sealed hash when one is present;
+  field masked to null (self-consistent, independent of its own storage);
+* verifies the hash record.  Because the revision is **not finally sealed**, a revision-hash file
+  (`paper1_prereg_v1.revision.sha256`) is used while `protocol.status` starts with `REVISION`;
+  the final seal file (`paper1_prereg_v1.sealed.sha256`) is used only for a frozen protocol;
 * exposes typed accessors and the governance guard (`assert_experiment_authorised`).
 
 No model training happens here.
@@ -23,6 +25,7 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROTOCOL_PATH = PROJECT_ROOT / "configs" / "protocol" / "paper1_prereg_v1.yaml"
 SEAL_SUFFIX = ".sealed.sha256"
+REVISION_SUFFIX = ".revision.sha256"
 
 
 class ProtocolError(RuntimeError):
@@ -47,8 +50,13 @@ REQUIRED_FIELDS: List[str] = [
     "data.split_definition.fit_definition",
     "data.split_definition.calibration_definition",
     "data.split_definition.test_definition",
-    "data.window_definition.relationship_spans_steps",
-    "data.window_definition.rq1_block_rule",
+    "data.window_definition.rq2_relation_window_steps",
+    "data.window_definition.span_grid_steps",
+    "data.window_definition.rq1_block_partition.n_blocks",
+    "data.window_definition.rq1_block_partition.mean_block_len_min",
+    "data.window_definition.rq1_block_partition.mean_block_len_max",
+    "data.window_definition.rq1_circular_shift.n_permutations",
+    "data.window_definition.rq1_circular_shift.random_seed",
     "evaluation.primary_protocol",
     "evaluation.calibration_protocol",
     "evaluation.primary_fpr",
@@ -56,15 +64,28 @@ REQUIRED_FIELDS: List[str] = [
     "evaluation.primary_metric",
     "evaluation.diagnostics_required",
     "evaluation.time_block_fpr.n_blocks",
+    "evaluation.event_evaluation.enabled",
+    "evaluation.event_evaluation.point_adjust",
+    "evaluation.event_evaluation.minimum_events",
     "evaluation.identifiability.rule",
+    "research.anomaly_layers.marginal.definition",
+    "research.anomaly_layers.conditional_response.definition",
+    "research.anomaly_layers.relational.definition",
+    "research.groups",
     "research.rqs",
     "research.hypothesis_ids.candidates",
-    "research.groups",
+    "research.hypothesis_ids.h2_necessary_conditions",
+    "research.primary_comparisons",
     "research.statistics.bootstrap_reps",
+    "research.statistics.block_lengths_steps",
+    "research.support_rules.H2_overall",
+    "relationships.estimators",
+    "relationships.marginal_contamination_diagnostics",
     "reproducibility.random_seeds",
     "reporting.time_block_fpr",
     "reporting.calibration_ess",
     "reporting.effective_tail_points",
+    "reporting.event_metrics",
     "provenance.required_run_fields",
     "governance.experiment_authorisation",
 ]
@@ -104,7 +125,6 @@ def missing_fields(doc: Dict[str, Any]) -> List[str]:
 
 
 def masked_doc(doc: Dict[str, Any]) -> Dict[str, Any]:
-    """Deep copy with the protocol_hash field masked to null."""
     clone = json.loads(json.dumps(doc, ensure_ascii=False))
     if isinstance(clone.get("protocol"), dict):
         clone["protocol"]["protocol_hash"] = None
@@ -112,7 +132,6 @@ def masked_doc(doc: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def compute_protocol_hash(doc: Dict[str, Any]) -> str:
-    """SHA-256 over the canonical JSON of the masked document."""
     return hashlib.sha256(canonical_json(masked_doc(doc)).encode("utf-8")).hexdigest()
 
 
@@ -120,27 +139,40 @@ def seal_path(protocol_path: Path = DEFAULT_PROTOCOL_PATH) -> Path:
     return Path(protocol_path).with_suffix(SEAL_SUFFIX)
 
 
+def revision_path(protocol_path: Path = DEFAULT_PROTOCOL_PATH) -> Path:
+    return Path(protocol_path).with_suffix(REVISION_SUFFIX)
+
+
+def hash_record_path(doc: Dict[str, Any], protocol_path: Path = DEFAULT_PROTOCOL_PATH) -> Path:
+    """Revision hash while the revision is pending review; final seal once frozen."""
+    status = str(get(doc, "protocol.status", "") or "")
+    if status.upper().startswith("REVISION"):
+        return revision_path(protocol_path)
+    return seal_path(protocol_path)
+
+
 def load_protocol(path: Path = DEFAULT_PROTOCOL_PATH, verify: bool = True) -> Dict[str, Any]:
-    """Load, validate and (optionally) verify the sealed protocol hash."""
     doc = load_yaml(path)
     missing = missing_fields(doc)
     if missing:
         raise ProtocolError(f"protocol is missing required fields: {missing}")
     computed = compute_protocol_hash(doc)
     declared = get(doc, "protocol.protocol_hash")
-    if declared in (None, "", "SEAL_PENDING"):
+    record = hash_record_path(doc, Path(path))
+    if declared in (None, "", "SEAL_PENDING", "REVISION_HASH_PENDING"):
         if verify:
             raise ProtocolError(
-                "protocol is not sealed; run `python scripts/validate_protocol.py --seal`")
+                "protocol hash is not recorded; run `python scripts/validate_protocol.py --seal`")
     elif verify and declared != computed:
         raise ProtocolError(
             f"protocol hash mismatch: declared={declared} computed={computed}; "
-            "the file changed after sealing (bump protocol_version and reseal)")
-    sidecar = seal_path(path)
-    if verify and sidecar.is_file():
-        sealed = sidecar.read_text(encoding="utf-8").strip()
-        if sealed != computed:
-            raise ProtocolError("sidecar seal does not match the current protocol content")
+            "the file changed after the hash was recorded")
+    if verify and not record.is_file():
+        raise ProtocolError(f"hash record missing: {record}")
+    if verify and record.is_file():
+        recorded = record.read_text(encoding="utf-8").strip()
+        if recorded != computed:
+            raise ProtocolError(f"hash record does not match the current protocol content: {record}")
     return doc
 
 
@@ -165,8 +197,12 @@ def primary_metric(doc: Dict[str, Any]) -> str:
     return str(get(doc, "evaluation.primary_metric"))
 
 
-def relationship_spans(doc: Dict[str, Any]) -> List[int]:
-    return [int(x) for x in get(doc, "data.window_definition.relationship_spans_steps", [])]
+def span_grid(doc: Dict[str, Any]) -> List[int]:
+    return [int(x) for x in get(doc, "data.window_definition.span_grid_steps", [])]
+
+
+def rq2_window(doc: Dict[str, Any]) -> int:
+    return int(get(doc, "data.window_definition.rq2_relation_window_steps"))
 
 
 def seeds(doc: Dict[str, Any]) -> Dict[str, List[int]]:
@@ -175,6 +211,26 @@ def seeds(doc: Dict[str, Any]) -> Dict[str, List[int]]:
 
 def rq_ids(doc: Dict[str, Any]) -> List[str]:
     return [r["id"] for r in get(doc, "research.rqs", [])]
+
+
+def groups(doc: Dict[str, Any]) -> Dict[str, Any]:
+    return dict(get(doc, "research.groups", {}))
+
+
+def primary_comparisons(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
+    return list(get(doc, "research.primary_comparisons", []))
+
+
+def h2_conditions(doc: Dict[str, Any]) -> List[str]:
+    return list(get(doc, "research.hypothesis_ids.h2_necessary_conditions", []))
+
+
+def block_lengths(doc: Dict[str, Any]) -> Dict[str, int]:
+    return {k: int(v) for k, v in get(doc, "research.statistics.block_lengths_steps", {}).items()}
+
+
+def event_config(doc: Dict[str, Any]) -> Dict[str, Any]:
+    return dict(get(doc, "evaluation.event_evaluation", {}))
 
 
 def required_run_fields(doc: Dict[str, Any]) -> List[str]:

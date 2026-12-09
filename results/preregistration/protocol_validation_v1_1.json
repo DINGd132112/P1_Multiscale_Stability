@@ -1,0 +1,377 @@
+{
+  "protocol_file": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.yaml",
+  "protocol_version": "p1-nrs-prereg-v1.1.0",
+  "protocol_status": "REVISION_PENDING_CHATGPT_REVIEW",
+  "seal_status": "DEFERRED_PENDING_REVIEW",
+  "protocol_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+  "hash_record": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256",
+  "recording": null,
+  "checks": [
+    {
+      "check": "required fields present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "three anomaly layers defined",
+      "ok": true,
+      "detail": [
+        "marginal",
+        "conditional_response",
+        "relational"
+      ]
+    },
+    {
+      "check": "conditional-response explicitly not relational",
+      "ok": true,
+      "detail": "CONDITIONAL RESPONSE IS NOT RELATIONAL ANOMALY; A LEVEL SHIFT WITH AN UNCHANGED SLOPE IS CONDITIONAL BUT NOT RELATIONAL"
+    },
+    {
+      "check": "relational layer forbids using marginal/conditional scores",
+      "ok": true,
+      "detail": "relationship structure only; must not use marginal or conditional scores"
+    },
+    {
+      "check": "group set complete",
+      "ok": true,
+      "detail": [
+        "A1",
+        "A2",
+        "A_cap",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "A2 is the primary univariate comparator",
+      "ok": true,
+      "detail": "PRIMARY univariate comparator"
+    },
+    {
+      "check": "B2 compared against A2, A_cap, D and E",
+      "ok": true,
+      "detail": "A2, A_cap, D, E"
+    },
+    {
+      "check": "B2 is the relational layer",
+      "ok": true,
+      "detail": "relational"
+    },
+    {
+      "check": "B1 is the conditional layer",
+      "ok": true,
+      "detail": "conditional"
+    },
+    {
+      "check": "four H2 primary comparisons",
+      "ok": true,
+      "detail": [
+        "CMP-H2A",
+        "CMP-H2D",
+        "CMP-H2E",
+        "CMP-H2CAP"
+      ]
+    },
+    {
+      "check": "all H2 comparisons use B2 as the left side and {A2,D,E,A_cap} as right",
+      "ok": true,
+      "detail": [
+        "A2",
+        "A_cap",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "check": "H2 families are unique",
+      "ok": true,
+      "detail": [
+        "F-H2A",
+        "F-H2D",
+        "F-H2E",
+        "F-H2CAP"
+      ]
+    },
+    {
+      "check": "H2 necessary conditions = H2-A/D/E/CAP",
+      "ok": true,
+      "detail": [
+        "H2-A",
+        "H2-D",
+        "H2-E",
+        "H2-CAP"
+      ]
+    },
+    {
+      "check": "bootstrap reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "paired bootstrap enabled",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Holm within comparison families",
+      "ok": true,
+      "detail": "Holm within each comparison family over the five datasets"
+    },
+    {
+      "check": "unadjusted CI labelling required",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "Cliffs delta effect size",
+      "ok": true,
+      "detail": "Cliffs delta over seed-level paired differences"
+    },
+    {
+      "check": "win/tie/loss reported",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "block lengths defined for all five datasets",
+      "ok": true,
+      "detail": {
+        "msl": 10,
+        "smap": 10,
+        "psm": 10,
+        "swat": 32,
+        "wadi": 28
+      }
+    },
+    {
+      "check": "block lengths within [10, 2000] clamp",
+      "ok": true,
+      "detail": {
+        "msl": 10,
+        "smap": 10,
+        "psm": 10,
+        "swat": 32,
+        "wadi": 28
+      }
+    },
+    {
+      "check": "H1 permutation reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "H1 permutation seed recorded",
+      "ok": true,
+      "detail": 2027
+    },
+    {
+      "check": "H1 null is circular shift, not iid shuffle",
+      "ok": true,
+      "detail": "each variable independently circularly shifted; cross-variable time alignment broken"
+    },
+    {
+      "check": "H1 block partition uses integer boundaries over all Fit rows",
+      "ok": true,
+      "detail": "edges_i = floor(i * n_fit / 10), contiguous, non-overlapping, exhaustive"
+    },
+    {
+      "check": "mean H1 block length inside the frozen [min,max] range",
+      "ok": true,
+      "detail": {
+        "mean_block_len": {
+          "msl": 5248.5,
+          "smap": 12166.4,
+          "psm": 11923.2,
+          "swat": 42606.0,
+          "wadi": 70611.3
+        },
+        "range": [
+          500,
+          80000
+        ]
+      }
+    },
+    {
+      "check": "RQ2 window fixed at 128",
+      "ok": true,
+      "detail": 128
+    },
+    {
+      "check": "span grid = [32, 128, 512] and 128 is its middle",
+      "ok": true,
+      "detail": [
+        32,
+        128,
+        512
+      ]
+    },
+    {
+      "check": "RQ3 short/long = 32/512",
+      "ok": true,
+      "detail": [
+        32,
+        512
+      ]
+    },
+    {
+      "check": "event evaluation enabled",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "point adjustment disabled",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "check": "minimum events = 5",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "check": "event merge/dedup/delay rules present",
+      "ok": true,
+      "detail": [
+        "alarm_merging",
+        "delay_tolerance_steps",
+        "detection_delay",
+        "duplicate_rule",
+        "enabled",
+        "event_bootstrap",
+        "event_precision",
+        "event_recall",
+        "extraction",
+        "matching_rule",
+        "merge_gap_steps",
+        "minimum_events",
+        "minimum_events_rule",
+        "point_adjust"
+      ]
+    },
+    {
+      "check": "event bootstrap reps = 5000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "quantile method is linear",
+      "ok": true,
+      "detail": "np.quantile(calib_scores, 1 - alpha, method='linear')"
+    },
+    {
+      "check": "historical 430-run quantile audit supports linear",
+      "ok": true,
+      "detail": {
+        "linear_exact": 430,
+        "higher_exact": 20
+      }
+    },
+    {
+      "check": "protocol forbids mixing 'higher'",
+      "ok": true,
+      "detail": "Paper 1 uses linear only; the legacy P1 'higher' module is never mixed in"
+    },
+    {
+      "check": "support rules for H1/H2-A/H2-D/H2-E/H2-CAP/H3/H4 present",
+      "ok": true,
+      "detail": [
+        "H1",
+        "H2-A",
+        "H2-CAP",
+        "H2-D",
+        "H2-E",
+        "H2_overall",
+        "H3",
+        "H4"
+      ]
+    },
+    {
+      "check": "H2 overall rule requires all four conditions",
+      "ok": true,
+      "detail": "all four necessary conditions pass, no hidden FPR burden, no leakage, identifiability satisfied, results reproducible across seeds"
+    },
+    {
+      "check": "non-support rules present (B1-only / capacity / random)",
+      "ok": true,
+      "detail": "if B2 vs random relationship (E) shows no difference -> relationship content does not matter; if B2 vs A_cap shows no difference -> capacity confounding (cannot adjudicate); if only B1 beats baselines -> conditional information only, H2 NOT supported"
+    },
+    {
+      "check": "relationship estimators include robust option",
+      "ok": true,
+      "detail": [
+        "R-P",
+        "R-S",
+        "R-PC",
+        "R-RIDGE",
+        "R-WINS"
+      ]
+    },
+    {
+      "check": "five marginal-contamination diagnostics present",
+      "ok": true,
+      "detail": [
+        "D1_standardised_vs_raw",
+        "D2_robust_estimator",
+        "D3_control_marginal",
+        "D4_fixed_margin_break",
+        "D5_conditional_relation"
+      ]
+    },
+    {
+      "check": "split is FB_v1.1_90_10",
+      "ok": true,
+      "detail": "FB_v1.1_90_10"
+    },
+    {
+      "check": "executing loader uses fit_ratio=0.9",
+      "ok": true,
+      "detail": {
+        "msl": 0.9,
+        "smap": 0.9,
+        "psm": 0.9,
+        "swat": 0.9,
+        "wadi": 0.9
+      }
+    },
+    {
+      "check": "formal experiments not authorised",
+      "ok": true,
+      "detail": "NOT_GRANTED"
+    },
+    {
+      "check": "governance guard refuses formal experiments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "revision status recorded",
+      "ok": true,
+      "detail": "REVISION_PENDING_CHATGPT_REVIEW"
+    },
+    {
+      "check": "final seal deferred",
+      "ok": true,
+      "detail": "DEFERRED_PENDING_REVIEW"
+    },
+    {
+      "check": "declared protocol_hash matches computed hash",
+      "ok": true,
+      "detail": {
+        "declared": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+        "computed": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+      }
+    },
+    {
+      "check": "revision hash file matches computed hash",
+      "ok": true,
+      "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.revision.sha256"
+    }
+  ],
+  "n_checks": 50,
+  "n_failed": 0,
+  "all_pass": true
+}

@@ -104,3 +104,35 @@ class PartialCorrelation(RelationshipEstimator):
         return RelationshipResult(
             matrix=pc, kind="undirected", target_names=names, source_names=names,
             extra={"shrinkage": self.shrinkage, "rank_deficient": bool(np.linalg.matrix_rank(C) < p)})
+
+
+class WinsorizedPearson(RelationshipEstimator):
+    """Robust Pearson: each variable winsorised at [q, 1-q] on the estimation window."""
+
+    name = "R-WINS"
+    kind = "undirected"
+
+    def __init__(self, variable_names=None, tail: float = 0.01) -> None:
+        super().__init__(variable_names)
+        if not 0.0 <= tail < 0.5:
+            raise ValueError("tail must be in [0, 0.5)")
+        self.tail = float(tail)
+
+    def fit(self, X_fit: np.ndarray) -> "WinsorizedPearson":
+        X = self._check_X(X_fit)
+        self._n_variables = X.shape[1]
+        return self
+
+    def clone(self) -> "WinsorizedPearson":
+        return type(self)(variable_names=list(self.variable_names), tail=self.tail)
+
+    def _winsorise(self, X: np.ndarray) -> np.ndarray:
+        lo = np.quantile(X, self.tail, axis=0, method="linear")
+        hi = np.quantile(X, 1.0 - self.tail, axis=0, method="linear")
+        return np.clip(X, lo, hi)
+
+    def estimate(self, X: np.ndarray) -> RelationshipResult:
+        X = self._check_X(X)
+        names = self._names(X.shape[1])
+        return RelationshipResult(matrix=_safe_corr(self._winsorise(X)), kind="undirected",
+                                  target_names=names, source_names=names)
