@@ -1,0 +1,128 @@
+{
+  "phase": "PREREG-08",
+  "document": "docs/PREREG_08_SPLIT_DECISION_RECONCILIATION.md",
+  "generated_utc": "2026-12-09T16:11:15.638770+00:00",
+  "owner_decision": "PENDING",
+  "recommended_option": "A",
+  "options": {
+    "A": {
+      "name": "keep FB_v1.1_90_10 (no protocol change)",
+      "protocol_yaml_change": false,
+      "protocol_version_after": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash_after": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "code_change": "implement a protocol-driven Fit/Calibration-only split; remove the hardcoded 60/20/20 default from every formal path",
+      "retrain": true,
+      "rerun_h1": true,
+      "historical_baseline_rerun": false,
+      "prereg06_07_runs_disposition": "keep append-only, label as non-compliant 60/20/20 training-stage evidence",
+      "approvals_required": [
+        "project owner"
+      ]
+    },
+    "B": {
+      "name": "change the official split to 60/20/20",
+      "protocol_yaml_change": true,
+      "protocol_version_after": "p1-nrs-prereg-v1.4.0 (append-only)",
+      "protocol_hash_after": "must be recomputed",
+      "code_change": "keep 60/20/20 but make it protocol-driven and documented",
+      "retrain": false,
+      "rerun_h1": false,
+      "historical_baseline_rerun": false,
+      "prereg06_07_runs_disposition": "reclassify as the official split only after the v1.4.0 revision",
+      "approvals_required": [
+        "project owner",
+        "ChatGPT review of the protocol revision"
+      ],
+      "risk": "re-introduces the 80-90% drifted training segment into calibration, which FB v1.1 was designed to avoid"
+    }
+  },
+  "recommendation_evidence": [
+    "five independent declarations of FB v1.1 90/10 (protocol YAML, preregistration §7, experiment design, provenance spec split_id, five-dataset fingerprint manifest)",
+    "the protocol YAML explicitly marks the P1 60/20/20 protocol as NOT used here",
+    "the five-dataset 90/10 fingerprint manifest predates every PREREG-06/07 run",
+    "all 430 historical full-baseline runs use FB v1.1 90/10 and match exactly",
+    "no protocol revision ever approved a Paper 1 60/20/20 split",
+    "option B would require owner + ChatGPT approval of a v1.4.0 append-only revision and re-justification of the calibration segment"
+  ],
+  "retraining_scope": {
+    "datasets": [
+      "swat",
+      "psm",
+      "msl",
+      "smap",
+      "wadi"
+    ],
+    "training_runs": "five datasets x one run each, all frozen model groups (A1,A2,A_cap,B1,B2,C1,C2,D1,D2,D3,D4,D4p,E,B2_w32,B2_w128,B2_w512,H3_joint_32_512,H4_joint_32_128_512)",
+    "control_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "h1_runs": [
+      "swat",
+      "psm",
+      "msl",
+      "smap",
+      "wadi"
+    ],
+    "independent_recompute": true
+  },
+  "estimates": {
+    "measured_training_seconds_60_20_20": {
+      "swat": 27.643,
+      "psm": 3.68,
+      "msl": 5.455,
+      "smap": 5.476,
+      "wadi": 130.124
+    },
+    "measured_h1_seconds_60pct_fit": {
+      "swat": 747.835,
+      "psm": 114.65,
+      "msl": 157.927,
+      "smap": 119.934,
+      "wadi": 918.675
+    },
+    "h1_scaling_factor_90_over_60": {
+      "swat": 1.5,
+      "psm": 1.4999937098214848,
+      "msl": 1.5,
+      "smap": 1.5,
+      "wadi": 1.4999989378493148
+    },
+    "estimated_h1_seconds_90pct_fit": {
+      "swat": 1121.8,
+      "psm": 172.0,
+      "msl": 236.9,
+      "smap": 179.9,
+      "wadi": 1378.0
+    },
+    "measured_training_total_seconds": 172.4,
+    "measured_h1_total_seconds": 2059.0,
+    "estimated_h1_total_seconds": 3088.6,
+    "estimated_training_total_seconds": 258.6,
+    "estimate_basis": "fit-bound steps scale with n_fit (x1.5); GPU window scoring shrinks because Calibration is 10% instead of the current Val+Calib 30%; the x1.5 training figure is conservative",
+    "disk": {
+      "current_processed_cache_bytes": 51969854,
+      "current_run_artifacts_bytes": 81675237,
+      "current_prereg07_results_bytes": 478481794,
+      "expected_new_processed_cache_bytes": "≈ current (the same official-train rows are redistributed, not duplicated)",
+      "expected_new_run_artifacts_bytes": "≈ current run artifacts (81.7 MB)",
+      "transient_wadi_fit_matrix_bytes_upper_bound": 717411824,
+      "estimated_extra_disk_needed_bytes": 920536037
+    }
+  },
+  "blocking_conditions": [
+    "owner has not confirmed option A or B",
+    "G89 is FAIL and must be upgraded + passed before any formal retraining",
+    "G18 FPR margin remains BLOCKED_PENDING_OWNER_DECISION",
+    "formal Test remains NOT_GRANTED (H2-H4 not run)"
+  ],
+  "next_action_after_approval": [
+    "implement the protocol-driven 90/10 split and the G89 C1-C10 upgrade",
+    "rebuild five processed caches under 90/10 (new cache keys, old caches kept)",
+    "retrain five datasets and rerun five H1 runs on the 90% Fit",
+    "independent recompute, B2 risk re-audit, multiscale FPR/FAR study"
+  ]
+}
