@@ -1,0 +1,910 @@
+{
+  "module": "W1.7-R2",
+  "data_source": "results/raw_scores/*/*/*.npz + results/metrics/*/*/*.json (+ runs_index for status)",
+  "n_runs": 430,
+  "descriptive": {
+    "n_runs": 430,
+    "n_missing_q99": 0,
+    "n_missing_fpr": 0,
+    "n_tied_q99_values": 4,
+    "rho_in_house": 0.9070395631212634,
+    "p_t_in_house": 0.0,
+    "rho_scipy": 0.9070395631212634,
+    "p_scipy": 6.932705268672487e-163,
+    "p_method_note": "p is the two-sided Student-t approximation that assumes independent observations; it is reported for comparison with W1.7 but is NOT a valid inference here (see cluster analyses)"
+  },
+  "within_dataset_transformed": {
+    "rho_within_dataset_ranks": 0.6938311458326953,
+    "pearson_within_dataset_ranks": 0.693854984943397,
+    "n": 430
+  },
+  "icc": {
+    "test_fpr_by_dataset": {
+      "icc": 0.5947633278229577,
+      "n_groups": 5,
+      "n_total": 430,
+      "ms_between": 2.8180202762912097,
+      "ms_within": 0.022150475288307214,
+      "effective_n": 8.340626068851517
+    },
+    "q99_ratio_by_dataset": {
+      "icc": -0.00028336568557743667,
+      "n_groups": 5,
+      "n_total": 430,
+      "ms_between": 15664980.461593436,
+      "ms_within": 16056149.124392696,
+      "effective_n": 430.0
+    },
+    "test_fpr_by_detector": {
+      "icc": 0.14559348029884353,
+      "n_groups": 26,
+      "n_total": 430,
+      "ms_between": 0.1567885728055441,
+      "ms_within": 0.04150078906573465,
+      "effective_n": 133.2127669784442
+    }
+  },
+  "stratified": [
+    {
+      "grouping": "dataset",
+      "group": "msl",
+      "n": 86,
+      "rho": 0.5110038653794614,
+      "pearson": 0.5072483414926756,
+      "ci_low": 0.2827087547702555,
+      "ci_high": 0.675771659838045,
+      "n_positive_pairs": 66,
+      "note": ""
+    },
+    {
+      "grouping": "dataset",
+      "group": "psm",
+      "n": 86,
+      "rho": 0.8722999778387436,
+      "pearson": 0.9145964201929179,
+      "ci_low": 0.7713027734669675,
+      "ci_high": 0.9363400222847184,
+      "n_positive_pairs": 80,
+      "note": ""
+    },
+    {
+      "grouping": "dataset",
+      "group": "smap",
+      "n": 86,
+      "rho": 0.5271818099801024,
+      "pearson": -0.003216967036829728,
+      "ci_low": 0.3478855430399793,
+      "ci_high": 0.6689446663485199,
+      "n_positive_pairs": 61,
+      "note": ""
+    },
+    {
+      "grouping": "dataset",
+      "group": "swat",
+      "n": 86,
+      "rho": 0.8473458528602831,
+      "pearson": 0.17507240779972713,
+      "ci_low": 0.7650657834989604,
+      "ci_high": 0.9006335112879079,
+      "n_positive_pairs": 70,
+      "note": ""
+    },
+    {
+      "grouping": "dataset",
+      "group": "wadi",
+      "n": 86,
+      "rho": 0.7114209833701028,
+      "pearson": 0.3526688632024831,
+      "ci_low": 0.5214207502722986,
+      "ci_high": 0.846202105552413,
+      "n_positive_pairs": 64,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "classical",
+      "n": 45,
+      "rho": 0.8308898630674765,
+      "pearson": 0.5522845924412577,
+      "ci_low": 0.683360608247434,
+      "ci_high": 0.9126576340573997,
+      "n_positive_pairs": 34,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "contrastive",
+      "n": 25,
+      "rho": 0.9346153846153846,
+      "pearson": 0.8769808300711426,
+      "ci_low": 0.8094455641832472,
+      "ci_high": 0.9775775562215157,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "forecasting_imputation",
+      "n": 100,
+      "rho": 0.9290988464718799,
+      "pearson": 0.7363564742694035,
+      "ci_low": 0.8864616337997631,
+      "ci_high": 0.9559458049465562,
+      "n_positive_pairs": 96,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "graph_forecasting",
+      "n": 25,
+      "rho": 0.9723076923076923,
+      "pearson": 0.974582315030395,
+      "ci_low": 0.9026575792526095,
+      "ci_high": 0.9922515894597723,
+      "n_positive_pairs": 21,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "graph_forecasting_reconstruction",
+      "n": 25,
+      "rho": 0.8693979772287054,
+      "pearson": 0.9915420958012229,
+      "ci_low": 0.6577523431380493,
+      "ci_high": 0.9399073914980085,
+      "n_positive_pairs": 19,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "imputation_reconstruction",
+      "n": 100,
+      "rho": 0.9219349593049575,
+      "pearson": 0.561537111432464,
+      "ci_low": 0.8739053999894414,
+      "ci_high": 0.9467989415174385,
+      "n_positive_pairs": 92,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "ml",
+      "n": 10,
+      "rho": 0.806060606060606,
+      "pearson": -0.18947588313632518,
+      "ci_low": 0.23559468012658735,
+      "ci_high": 1.0,
+      "n_positive_pairs": 8,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "reconstruction",
+      "n": 75,
+      "rho": 0.9063104600993257,
+      "pearson": 0.6024315565391902,
+      "ci_low": 0.8480824274606225,
+      "ci_high": 0.9330999791487935,
+      "n_positive_pairs": 62,
+      "note": ""
+    },
+    {
+      "grouping": "model_family",
+      "group": "reconstruction+adversarial",
+      "n": 25,
+      "rho": 0.98,
+      "pearson": 0.9391147702155522,
+      "ci_low": 0.9281811593769798,
+      "ci_high": 0.993050193050193,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "family_coarse",
+      "group": "neural_forecasting",
+      "n": 100,
+      "rho": 0.9290988464718799,
+      "pearson": 0.7363564742694035,
+      "ci_low": 0.8864616337997631,
+      "ci_high": 0.9559458049465562,
+      "n_positive_pairs": 96,
+      "note": ""
+    },
+    {
+      "grouping": "family_coarse",
+      "group": "neural_graph",
+      "n": 50,
+      "rho": 0.9162765015006359,
+      "pearson": 0.9568065844487471,
+      "ci_low": 0.8070318789968592,
+      "ci_high": 0.9625020681718275,
+      "n_positive_pairs": 40,
+      "note": ""
+    },
+    {
+      "grouping": "family_coarse",
+      "group": "neural_other",
+      "n": 25,
+      "rho": 0.9346153846153846,
+      "pearson": 0.8769808300711426,
+      "ci_low": 0.8094455641832472,
+      "ci_high": 0.9775775562215157,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "family_coarse",
+      "group": "neural_reconstruction",
+      "n": 200,
+      "rho": 0.9253241030744697,
+      "pearson": 0.3714672295328667,
+      "ci_low": 0.8995022085262717,
+      "ci_high": 0.9409102461048194,
+      "n_positive_pairs": 180,
+      "note": ""
+    },
+    {
+      "grouping": "family_coarse",
+      "group": "statistical",
+      "n": 55,
+      "rho": 0.788302996538351,
+      "pearson": -0.06805051913329133,
+      "ci_low": 0.6451406896527591,
+      "ci_high": 0.8808193622976946,
+      "n_positive_pairs": 39,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B01a_global_zscore",
+      "n": 5,
+      "rho": 0.7,
+      "pearson": 0.8903549211461818,
+      "ci_low": -0.6666666666666666,
+      "ci_high": 1.0,
+      "n_positive_pairs": 3,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B01b_rolling_zscore",
+      "n": 5,
+      "rho": 0.8,
+      "pearson": 0.8748722913681576,
+      "ci_low": 0.1111111111111111,
+      "ci_high": 1.0,
+      "n_positive_pairs": 5,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B02a_ewma",
+      "n": 5,
+      "rho": 0.4,
+      "pearson": 0.4156579569278417,
+      "ci_low": -0.875,
+      "ci_high": 1.0,
+      "n_positive_pairs": 2,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B02b_cusum",
+      "n": 5,
+      "rho": 0.9,
+      "pearson": 0.7672872430550014,
+      "ci_low": 0.1111111111111111,
+      "ci_high": 1.0,
+      "n_positive_pairs": 5,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B03a_PCA_SPE",
+      "n": 5,
+      "rho": 0.4,
+      "pearson": -0.09450494735297203,
+      "ci_low": -0.875,
+      "ci_high": 1.0,
+      "n_positive_pairs": 2,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B03b_PCA_T2",
+      "n": 5,
+      "rho": 0.6,
+      "pearson": 0.9402875907087275,
+      "ci_low": -1.0,
+      "ci_high": 1.0,
+      "n_positive_pairs": 3,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B04_IsolationForest",
+      "n": 5,
+      "rho": 1.0,
+      "pearson": 0.9938322419790394,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n_positive_pairs": 5,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B05_OneClassSVM",
+      "n": 5,
+      "rho": 0.3,
+      "pearson": -0.46350911399880523,
+      "ci_low": -1.0,
+      "ci_high": 1.0,
+      "n_positive_pairs": 3,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B06_AR_Ridge",
+      "n": 5,
+      "rho": 0.9,
+      "pearson": 0.9319731204343072,
+      "ci_low": 0.1111111111111111,
+      "ci_high": 1.0,
+      "n_positive_pairs": 3,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B07_VAR_Ridge",
+      "n": 5,
+      "rho": 0.3,
+      "pearson": 0.05485121775222193,
+      "ci_low": -1.0,
+      "ci_high": 1.0,
+      "n_positive_pairs": 2,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "B08_VAR_Lasso",
+      "n": 5,
+      "rho": 0.6,
+      "pearson": 0.7411445033225443,
+      "ci_low": -1.0,
+      "ci_high": 1.0,
+      "n_positive_pairs": 3,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_AnomalyTransformer",
+      "n": 25,
+      "rho": 0.8969230769230769,
+      "pearson": 0.8688381394708626,
+      "ci_low": 0.7471606378840918,
+      "ci_high": 0.9513674127088761,
+      "n_positive_pairs": 19,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_DCdetector",
+      "n": 25,
+      "rho": 0.9346153846153846,
+      "pearson": 0.8769808300711426,
+      "ci_low": 0.8094455641832472,
+      "ci_high": 0.9775775562215157,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_GDN",
+      "n": 25,
+      "rho": 0.9723076923076923,
+      "pearson": 0.974582315030395,
+      "ci_low": 0.9026575792526095,
+      "ci_high": 0.9922515894597723,
+      "n_positive_pairs": 21,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_MTADGAT",
+      "n": 25,
+      "rho": 0.8693979772287054,
+      "pearson": 0.9915420958012229,
+      "ci_low": 0.6577523431380493,
+      "ci_high": 0.9399073914980085,
+      "n_positive_pairs": 19,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_OmniAnomaly",
+      "n": 25,
+      "rho": 0.8866221623397635,
+      "pearson": 0.9978172226791008,
+      "ci_low": 0.7351601124275762,
+      "ci_high": 0.9544921123633605,
+      "n_positive_pairs": 21,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_TranAD",
+      "n": 25,
+      "rho": 0.98,
+      "pearson": 0.9391147702155522,
+      "ci_low": 0.9281811593769798,
+      "ci_high": 0.993050193050193,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "M_USAD",
+      "n": 25,
+      "rho": 0.9476923076923077,
+      "pearson": 0.46655516913302697,
+      "ci_low": 0.8474358853627146,
+      "ci_high": 0.9799177016426573,
+      "n_positive_pairs": 22,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_DLinear",
+      "n": 25,
+      "rho": 0.9561538461538461,
+      "pearson": 0.9174080641670909,
+      "ci_low": 0.863919695000097,
+      "ci_high": 0.9930424022854527,
+      "n_positive_pairs": 21,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_ImputeFormer",
+      "n": 25,
+      "rho": 0.8815384615384615,
+      "pearson": 0.679967517597757,
+      "ci_low": 0.679121413519209,
+      "ci_high": 0.9680461307117582,
+      "n_positive_pairs": 19,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_PatchTST",
+      "n": 25,
+      "rho": 0.8932487181969265,
+      "pearson": 0.9443300689258748,
+      "ci_low": 0.6721494445546422,
+      "ci_high": 0.9805992987434767,
+      "n_positive_pairs": 22,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_SAITS",
+      "n": 25,
+      "rho": 0.8776923076923077,
+      "pearson": 0.7020161274071388,
+      "ci_low": 0.7190402476780186,
+      "ci_high": 0.9435830025466406,
+      "n_positive_pairs": 19,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_TEFN",
+      "n": 25,
+      "rho": 0.9276923076923077,
+      "pearson": 0.8974385886827401,
+      "ci_low": 0.7737640013934228,
+      "ci_high": 0.987616218838141,
+      "n_positive_pairs": 25,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_TimeMixer",
+      "n": 25,
+      "rho": 0.9770938115581067,
+      "pearson": 0.9436144471908645,
+      "ci_low": 0.9152386319098883,
+      "ci_high": 0.9921081950363518,
+      "n_positive_pairs": 22,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_TimesNet",
+      "n": 25,
+      "rho": 0.8607692307692307,
+      "pearson": 0.5768781883191411,
+      "ci_low": 0.6242078256803957,
+      "ci_high": 0.9550957404606538,
+      "n_positive_pairs": 21,
+      "note": ""
+    },
+    {
+      "grouping": "detector",
+      "group": "P_iTransformer",
+      "n": 25,
+      "rho": 0.9238461538461539,
+      "pearson": 0.653153155521927,
+      "ci_low": 0.7644396932574254,
+      "ci_high": 0.9860685153560131,
+      "n_positive_pairs": 23,
+      "note": ""
+    },
+    {
+      "grouping": "seed",
+      "group": 42,
+      "n": 130,
+      "rho": 0.8605580083117969,
+      "pearson": -0.0437442111313686,
+      "ci_low": 0.7921385892667014,
+      "ci_high": 0.9098106738975152,
+      "n_positive_pairs": 116,
+      "note": ""
+    },
+    {
+      "grouping": "seed",
+      "group": 43,
+      "n": 75,
+      "rho": 0.9480721769242424,
+      "pearson": 0.30143046713598637,
+      "ci_low": 0.907542654831799,
+      "ci_high": 0.96691627817722,
+      "n_positive_pairs": 68,
+      "note": ""
+    },
+    {
+      "grouping": "seed",
+      "group": 44,
+      "n": 75,
+      "rho": 0.9039040107199516,
+      "pearson": 0.30421330616105163,
+      "ci_low": 0.839061860970676,
+      "ci_high": 0.9389133094965647,
+      "n_positive_pairs": 65,
+      "note": ""
+    },
+    {
+      "grouping": "seed",
+      "group": 45,
+      "n": 75,
+      "rho": 0.9217135257240651,
+      "pearson": 0.3057287452355739,
+      "ci_low": 0.8704200354769184,
+      "ci_high": 0.9461633296369949,
+      "n_positive_pairs": 67,
+      "note": ""
+    },
+    {
+      "grouping": "seed",
+      "group": 46,
+      "n": 75,
+      "rho": 0.9184921763869133,
+      "pearson": 0.29676610960678673,
+      "ci_low": 0.8659672983791126,
+      "ci_high": 0.9473820394712886,
+      "n_positive_pairs": 65,
+      "note": ""
+    }
+  ],
+  "cluster_bootstrap": [
+    {
+      "resampling_unit": "dataset",
+      "estimable": true,
+      "n_clusters": 5,
+      "point_rho": 0.9070395631212634,
+      "point_p_t": 0.0,
+      "n_runs": 430,
+      "ci_low": 0.7665666586843367,
+      "ci_high": 0.9235367144358688,
+      "std": 0.04414341320182094,
+      "frac_rho_positive": 1.0,
+      "n_reps_used": 2000
+    },
+    {
+      "resampling_unit": "detector",
+      "estimable": true,
+      "n_clusters": 26,
+      "point_rho": 0.9070395631212634,
+      "point_p_t": 0.0,
+      "n_runs": 430,
+      "ci_low": 0.877463584923897,
+      "ci_high": 0.9274819630304587,
+      "std": 0.012849054019364566,
+      "frac_rho_positive": 1.0,
+      "n_reps_used": 2000
+    },
+    {
+      "resampling_unit": "seed",
+      "estimable": true,
+      "n_clusters": 5,
+      "point_rho": 0.9070395631212634,
+      "point_p_t": 0.0,
+      "n_runs": 430,
+      "ci_low": 0.8791408834024317,
+      "ci_high": 0.9345777761135381,
+      "std": 0.01463447951583027,
+      "frac_rho_positive": 1.0,
+      "n_reps_used": 2000
+    },
+    {
+      "resampling_unit": "dataset_x_detector",
+      "estimable": true,
+      "n_clusters": 130,
+      "n_runs": 430,
+      "point_rho": 0.9070395631212634,
+      "ci_low": 0.7319457319386935,
+      "ci_high": 0.9350337197417701,
+      "std": 0.05724037151346073,
+      "frac_rho_positive": 1.0,
+      "n_reps_used": 500
+    }
+  ],
+  "two_way_detail": {
+    "estimable": true,
+    "n_datasets": 5,
+    "n_detectors": 26,
+    "resampling_unit": "dataset and detector independently (pigeonhole bootstrap)",
+    "point_rho": 0.9070395631212634,
+    "ci_low": 0.7319457319386935,
+    "ci_high": 0.9350337197417701,
+    "std": 0.05724037151346073,
+    "frac_positive": 1.0,
+    "n_reps_used": 500,
+    "caveat": "26 detector clusters are not independent of each other either (shared families and shared code); the two-way CI is a sensitivity band, not an asymptotic guarantee"
+  },
+  "leave_one_out": [
+    {
+      "dropped": "dataset=msl",
+      "n_remaining": 344,
+      "rho": 0.8828060002662405,
+      "delta_rho": -0.024233562855022983,
+      "still_positive": true
+    },
+    {
+      "dropped": "dataset=psm",
+      "n_remaining": 344,
+      "rho": 0.8972133415132737,
+      "delta_rho": -0.009826221607989738,
+      "still_positive": true
+    },
+    {
+      "dropped": "dataset=smap",
+      "n_remaining": 344,
+      "rho": 0.916743213382784,
+      "delta_rho": 0.009703650261520536,
+      "still_positive": true
+    },
+    {
+      "dropped": "dataset=swat",
+      "n_remaining": 344,
+      "rho": 0.878311498222653,
+      "delta_rho": -0.02872806489861046,
+      "still_positive": true
+    },
+    {
+      "dropped": "dataset=wadi",
+      "n_remaining": 344,
+      "rho": 0.9142235391751518,
+      "delta_rho": 0.007183976053888319,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B01a_global_zscore",
+      "n_remaining": 425,
+      "rho": 0.906784186709054,
+      "delta_rho": -0.0002553764122094071,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B01b_rolling_zscore",
+      "n_remaining": 425,
+      "rho": 0.9069703650174601,
+      "delta_rho": -6.919810380334734e-05,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B02a_ewma",
+      "n_remaining": 425,
+      "rho": 0.9117495818221469,
+      "delta_rho": 0.0047100187008835,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B02b_cusum",
+      "n_remaining": 425,
+      "rho": 0.9052250542301903,
+      "delta_rho": -0.0018145088910731522,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B03a_PCA_SPE",
+      "n_remaining": 425,
+      "rho": 0.9095946962776762,
+      "delta_rho": 0.002555133156412759,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B03b_PCA_T2",
+      "n_remaining": 425,
+      "rho": 0.9073609894688114,
+      "delta_rho": 0.0003214263475479484,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B04_IsolationForest",
+      "n_remaining": 425,
+      "rho": 0.9081311405351946,
+      "delta_rho": 0.0010915774139311774,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B05_OneClassSVM",
+      "n_remaining": 425,
+      "rho": 0.9126865701394163,
+      "delta_rho": 0.005647007018152905,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B06_AR_Ridge",
+      "n_remaining": 425,
+      "rho": 0.906561286485115,
+      "delta_rho": -0.0004782766361484114,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B07_VAR_Ridge",
+      "n_remaining": 425,
+      "rho": 0.9112076949349575,
+      "delta_rho": 0.00416813181369402,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=B08_VAR_Lasso",
+      "n_remaining": 425,
+      "rho": 0.9065961460771655,
+      "delta_rho": -0.0004434170440978935,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_AnomalyTransformer",
+      "n_remaining": 405,
+      "rho": 0.9070186878483891,
+      "delta_rho": -2.0875272874310014e-05,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_DCdetector",
+      "n_remaining": 405,
+      "rho": 0.9078987929757713,
+      "delta_rho": 0.0008592298545078147,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_GDN",
+      "n_remaining": 405,
+      "rho": 0.9062765346632204,
+      "delta_rho": -0.0007630284580429914,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_MTADGAT",
+      "n_remaining": 405,
+      "rho": 0.9084410894759158,
+      "delta_rho": 0.0014015263546524048,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_OmniAnomaly",
+      "n_remaining": 405,
+      "rho": 0.9053666497180674,
+      "delta_rho": -0.0016729134031960857,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_TranAD",
+      "n_remaining": 405,
+      "rho": 0.9062722486409845,
+      "delta_rho": -0.0007673144802788912,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=M_USAD",
+      "n_remaining": 405,
+      "rho": 0.9067788106209119,
+      "delta_rho": -0.0002607525003515132,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_DLinear",
+      "n_remaining": 405,
+      "rho": 0.9040993926495271,
+      "delta_rho": -0.0029401704717363364,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_ImputeFormer",
+      "n_remaining": 405,
+      "rho": 0.8994169137031796,
+      "delta_rho": -0.007622649418083882,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_PatchTST",
+      "n_remaining": 405,
+      "rho": 0.9035283823166513,
+      "delta_rho": -0.003511180804612102,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_SAITS",
+      "n_remaining": 405,
+      "rho": 0.9079841464697505,
+      "delta_rho": 0.0009445833484870159,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_TEFN",
+      "n_remaining": 405,
+      "rho": 0.9080918092896693,
+      "delta_rho": 0.0010522461684058237,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_TimeMixer",
+      "n_remaining": 405,
+      "rho": 0.9055809970120045,
+      "delta_rho": -0.0014585661092589852,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_TimesNet",
+      "n_remaining": 405,
+      "rho": 0.9060488110784395,
+      "delta_rho": -0.0009907520428239502,
+      "still_positive": true
+    },
+    {
+      "dropped": "detector=P_iTransformer",
+      "n_remaining": 405,
+      "rho": 0.9050112104330739,
+      "delta_rho": -0.002028352688189572,
+      "still_positive": true
+    }
+  ],
+  "mechanical_floor": {
+    "n_pairs": 2580,
+    "delta_grid_in_iqr_units": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "rho_mechanical_floor": 0.8608573278977828,
+    "p_t": 0.0,
+    "note": "This is the correlation obtained when the ONLY difference between calibration and test-normal is a location shift, i.e. when the dose-response has no independent information beyond the shared construction."
+  },
+  "sign_tests": {
+    "dataset_level": {
+      "n_datasets": 5,
+      "n_positive": 5,
+      "sign_test_p_two_sided": 0.0625
+    },
+    "detector_level": {
+      "n_detectors": 26,
+      "n_positive": 26,
+      "sign_test_p_two_sided": 2.9802322387695312e-08
+    }
+  }
+}

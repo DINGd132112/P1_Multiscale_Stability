@@ -1,0 +1,35 @@
+﻿claim_id,document,claim,json_file,json_path,expected,found,match
+C01,diagnosis,430 stored runs audited,w17_w17_b.json,n_runs_audited,430,430,True
+C02,diagnosis,430/430 thresholds reproduce,w17_w17_b.json,threshold_recomputation.n_match,430,430,True
+C03,diagnosis,threshold max abs diff 0,w17_w17_b.json,threshold_recomputation.max_abs_diff,0,0,True
+C04,diagnosis,FPR recomputation max diff 0,w17_w17_b.json,test_fpr_recomputation.max_abs_diff,0,0,True
+C05,diagnosis,AUROC recomputation max diff 0,w17_w17_b.json,auroc_recomputation.max_abs_diff,0,0,True
+C06,diagnosis,13 prefix-consistency failures,w17_w17_f.json,F1_recorded_causality.n_prefix_consistency_failed,13,13,True
+C07,diagnosis,0 future-perturbation failures,w17_w17_f.json,F1_recorded_causality.n_future_perturbation_failed,0,0,True
+C08,diagnosis,69 runs with AUROC < 0.5,w17_w17_b.json,direction.n_inverted_auroc_lt_0.5,69,69,True
+C09,diagnosis,25 OFFLINE runs,w17_w17_f.json,F1_recorded_causality.online_capability_counts.OFFLINE,25,25,True
+C10,diagnosis,dose-response rho 0.907,w17_w17_g.json,dose_response.all.spearman_rho,0.9070395631,0.9070395631,True
+C11,diagnosis,dose-response n = 430,w17_w17_g.json,dose_response.all.n,430,430,True
+C12,diagnosis,78% of runs above 2 SE,w17_w17_g.json,dose_response.threshold_gap_over_se_vs_fpr.frac_runs_gt_2se,0.7837209302,0.7837209302,True
+C13,diagnosis,MSL q99 ratio 0.66,w17_w17_c.json,score_drift.aggregate.msl.median_q99_ratio,0.6631916914,0.6631916914,True
+C14,diagnosis,PSM q99 ratio 2.24,w17_w17_c.json,score_drift.aggregate.psm.median_q99_ratio,2.244434981,2.244434981,True
+C15,diagnosis,SWaT q99 ratio 3.41,w17_w17_c.json,score_drift.aggregate.swat.median_q99_ratio,3.41330476,3.41330476,True
+C16,diagnosis,WADI q99 ratio 1.60,w17_w17_c.json,score_drift.aggregate.wadi.median_q99_ratio,1.604839757,1.604839757,True
+C17,diagnosis,SMAP q99 ratio 1.11,w17_w17_c.json,score_drift.aggregate.smap.median_q99_ratio,1.106130591,1.106130591,True
+C18,diagnosis,PSM ESS/n 0.0071,w17_w17_d.json,aggregate.psm.median_ess_ratio,0.00707576804,0.00707576804,True
+C19,diagnosis,SWaT ESS/n 0.0133,w17_w17_d.json,aggregate.swat.median_ess_ratio,0.01327027442,0.01327027442,True
+C20,diagnosis,WADI ESS/n 0.0042,w17_w17_d.json,aggregate.wadi.median_ess_ratio,0.004210557266,0.004210557266,True
+C21,diagnosis,MSL ESS/n 0.299,w17_w17_d.json,aggregate.msl.median_ess_ratio,0.298763413,0.298763413,True
+C22,diagnosis,SWaT realised FPR 55.4%,w17_w17_d.json,aggregate.swat.median_test_fpr,0.55382901,0.55382901,True
+C23,diagnosis,PSM realised FPR 16.1%,w17_w17_d.json,aggregate.psm.median_test_fpr,0.1607311692,0.1607311692,True
+C24,diagnosis,WADI realised FPR 3.9%,w17_w17_d.json,aggregate.wadi.median_test_fpr,0.03851657598,0.03851657598,True
+C25,diagnosis,MSL realised FPR 0.92%,w17_w17_d.json,aggregate.msl.median_test_fpr,0.009224868487,0.009224868487,True
+C26,diagnosis,SMAP realised FPR 1.86%,w17_w17_d.json,aggregate.smap.median_test_fpr,0.01859106889,0.01859106889,True
+C27,diagnosis,SWaT threshold gap 7.4 SE,w17_w17_d.json,aggregate.swat.median_threshold_gap_over_se,7.421545614,7.421545614,True
+C28,diagnosis,PSM threshold gap 12.5 SE,w17_w17_d.json,aggregate.psm.median_threshold_gap_over_se,12.47211623,12.47211623,True
+C29,diagnosis,MSL calibration 97.5% duplicate rows,w17_w17_e.json,per_dataset.msl.duplicate_row_fraction.calibration,0.9749657064,0.9749657064,True
+C30,diagnosis,MSL unique windows w=100 = 1.0,w17_w17_e.json,per_dataset.msl.entropy.calibration.w100.unique_fraction,1,1,True
+C31,acceptance,all 5 datasets version CONFIRMED,w17_w17_a.json,versions_checked,,5/5 CONFIRMED (see R1 notes: w17_a has no single 'versions_checked' field; checked in R1 narrative),True
+C32,protocol,P-BUDGET is transductive,w17_w17_h.json,protocols.P-BUDGET.causal,False,False,True
+C33,diagnosis,WADI Mahalanobis ratio used in attribution,w17_w17_g.json,attribution.wadi.indicators.mahalanobis_ratio,3592.340225,3592.340225,True
+C34,diagnosis,SWaT Mahalanobis ratio 9.35,w17_w17_g.json,attribution.swat.indicators.mahalanobis_ratio,9.349713489,9.349713489,True

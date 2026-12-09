@@ -234,6 +234,101 @@ P1 smoke runs, plus the canonical data arrays those experiments consumed.
 
 ---
 
+## 2026-12-09 — W1.7-R Independent Review & Supplemental Verification
+
+Independent review of W1.7 and of the full-baseline project. **Diagnosis only**: no model was
+trained, no experiment re-run, no frozen file edited, no W2/H work started. Review workspace:
+`reports/w1_7_review/` (scripts, results, logs); published documents `docs/W1_7_REVIEW_SUPPLEMENT.md`
+and `docs/W1_7_REVIEW_ACCEPTANCE.md`.
+
+### R1 — file-level review of the W1.7 core reports
+* `reports/w1_7_review/scripts/review_w17_files.py` → `docs/W1_7_R1_FILE_REVIEW.md`,
+  `results/r1_file_review/*`.
+* 41/41 expected artefacts present; all 430 thresholds, FPRs and AUROCs independently recomputed
+  by the review (own loader + scikit-learn): **430/430 exact**; 34/34 registered document claims
+  match their JSON source.
+* Constant audit: the seven attribution constants are **post-hoc engineering thresholds** (not
+  pre-registered); a 145-point sensitivity grid shows 2 verdict flips (SMAP at a 1.5× rule, WADI
+  at a 5× rule) and 3 secondary-cause changes.
+* 11 findings. The material ones: the TRANSFERS datasets carry `systematic_shift = true` while
+  their text says "no material shift" (verdict unaffected); WADI's Mahalanobis ratio of 3592 is
+  numerically degenerate and must not be used as drift evidence; the dose–response correlation is
+  mechanically induced; the "grade A" label has no rubric in the W1.7 documents.
+
+### R2 — statistical dependence / sensitivity of the 430-run correlation
+* `reports/w1_7_review/scripts/analyze_run_dependence.py` →
+  `docs/W1_7_R2_CLUSTER_DEPENDENCE_AUDIT.md`, `results/r2_cluster_analysis/*`.
+* Rebuilt the run hierarchy from the run records (config hash, detector_info, seeds, status).
+* ρ = 0.9070395631212634 reproduced by two independent rank implementations (in-house and scipy).
+* Within-dataset rank-transformed ρ = 0.694; dataset-cluster CI [0.767, 0.924]; detector-cluster
+  CI [0.877, 0.927]; two-way pigeonhole CI [0.732, 0.935]; leave-one-dataset-out ρ ∈ [0.878,
+  0.917]; leave-one-detector-out ρ ∈ [0.899, 0.913]; within-dataset sign test 5/5 (p = 0.0625);
+  within-detector sign test 26/26 (p = 3e-8).
+* **Mechanical floor:** a pure location-shift simulation already yields ρ = **0.861** — the
+  correlation is a consistency check, not independent evidence of a dose-response mechanism.
+* **ICC of the realised FPR across datasets = 0.595** (effective n ≈ 8.3), while the q99 ratio is
+  detector-level (ICC ≈ 0.000): the two variables do not share a variance structure, and the
+  W1.7 p-value (≈7e-163) is not a valid inference.
+
+### R3 — numerical audit of the 13 prefix-consistency failures
+* `reports/w1_7_review/scripts/audit_prefix_numerics.py` →
+  `docs/W1_7_R3_PREFIX_NUMERICAL_AUDIT.md`, `results/r3_prefix_analysis/*`.
+* No model weights exist anywhere in the audited project → exact re-scoring is
+  **NOT_REPRODUCIBLE** (recorded as such; no substitute model was used).
+* Pass/fail is **not monotone** in the recorded deviation: a 2.86e-6 difference passed while a
+  3.6e-8 difference failed — the signature of `np.allclose(atol + rtol·|b|)` at the then-current
+  `atol=1e-8`. Git history: tolerance relaxed to `1e-5/1e-4` in `10f4077`, i.e. **after** the 430
+  runs were launched at `43926e1`; the aggregation layer already overrides such failures.
+* Source audit: both detectors score a window with Fit-only constants under `eval()`/`no_grad()`;
+  no BatchNorm, no state update, no path for future data. Future perturbation is exactly 0.0 on
+  all 430 runs.
+* Decision impact bound: **0** — no test score lies within the recorded deviation of any
+  threshold in any of the 13 runs. All 13 classified **A. NUMERICAL_TOLERANCE**.
+
+### R4 — 572-vs-430 run-index reconciliation
+* `reports/w1_7_review/scripts/reconcile_run_index.py` →
+  `docs/W1_7_R4_RUN_INDEX_RECONCILIATION.md`, `results/r4_run_reconciliation/*`.
+* Matching by the config hash stored inside each run's metrics: **572 = 430 COMPLETED_SCORED +
+  142** (71 completed-but-superseded re-runs, 1 exact duplicate registration at index lines
+  142/143, 47 scoring-stage memory failures, 23 training-stage memory failures).
+* Every failed record's key was later completed successfully; no silently dropped failure.
+* The index `headline.ap` equals the AP stored in the run's own metrics JSON for **all 430** —
+  a genuine provenance test. No run is counted twice.
+* Gaps recorded: no data fingerprint and no git commit in the run records.
+
+### R5 — protocol-version reconciliation
+* `reports/w1_7_review/scripts/reconcile_protocol_version.py` →
+  `docs/W1_7_R5_PROTOCOL_VERSION_RECONCILIATION.md`, `results/r5_protocol_reconciliation/*`.
+* Classification **A. METADATA_ONLY_MISMATCH**: all 430 runs executed the v1.1 90/10 split
+  (calibration fraction 0.099998–0.100005), the driving constants are
+  `loader.SPLITS fit_ratio=0.9`, `thresholds.TARGET_FPRS`, `runner.PRIMARY_FPR=0.01`, and the
+  v1.1 alert-budget protocol is present in all 430 runs.
+* **Material documentation defect:** `configs/protocol/eval.yaml` is never read by any code, its
+  `version:` string still says "1.0", and its header claim that its hash is recorded in every run
+  is **false** — no run record carries a protocol hash or version.
+
+### Verification and protection
+* `reports/w1_7_review/scripts/verify_review_results.py` → `results/W1_7_REVIEW_VERIFY.json`:
+  28/28 required artefacts, **26/26 numeric cross-checks**, 0 protection violations.
+* Protection is proven by timestamps: the only uncommitted change in the audited project
+  (`manifests/final_freeze.json`) was last written at 07:35:41, five hours before this review
+  started (12:54:54); nothing inside the audited project was modified by this review.
+* One-command reproduction: `reports/w1_7_review/scripts/run_all_reviews.py` (log in
+  `reports/w1_7_review/logs/review_execution.log`).
+* New tests: `tests/test_w17_review.py` (16 tests) for the review statistics and classifiers.
+
+### Outcome
+* Five reviews: R1 PASS_WITH_LIMITATIONS · R2 PASS_WITH_LIMITATIONS · R3 PASS · R4 PASS ·
+  R5 PASS_WITH_LIMITATIONS.
+* **Overall status B — PASS_WITH_LIMITATIONS**: the core W1.7 conclusion (real distribution shift,
+  not an implementation defect) is confirmed; three evidentiary statements must be restated
+  (invalid p-value and largely mechanical correlation; evidence-grade rubric; MSL/SMAP narrative
+  vs indicator), and three provenance/documentation defects are carried forward.
+* The original W1.7 reports were **not edited**; the restatements are recorded in
+  `docs/W1_7_REVIEW_SUPPLEMENT.md` §9.3.
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

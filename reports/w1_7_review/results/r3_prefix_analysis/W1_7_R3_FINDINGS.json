@@ -1,0 +1,107 @@
+{
+  "module": "W1.7-R3",
+  "checkpoint_availability": {
+    "n_checkpoint_files_found": 0,
+    "consequence": "exact re-scoring is NOT_REPRODUCIBLE; no weight file exists"
+  },
+  "records": {
+    "n_m_gdn_records": 25,
+    "n_mtadgat_records": 25,
+    "n_raw_prefix_failures": 13,
+    "n_future_failures": 0
+  },
+  "tolerance_history": {
+    "at_run_time": {
+      "atol": 1e-08,
+      "rtol": 1e-06,
+      "git": "7c708d3"
+    },
+    "current": {
+      "prefix_atol": 1e-05,
+      "prefix_rtol": 0.0001,
+      "git": "10f4077",
+      "aggregation_override": "src/statistics/aggregate.py::_prefix_verdict"
+    }
+  },
+  "pattern": {
+    "max_recorded_diff_among_passing": 2.86102294921875e-06,
+    "min_recorded_diff_among_failing": 3.5986886359751225e-08,
+    "pass_fail_not_monotone_in_magnitude": true,
+    "interpretation": "np.allclose accepts when |a-b| <= atol + rtol*|b|; with atol=1e-8 a 3.6e-8 deviation fails at a near-zero score while a 2.9e-6 deviation passes at a large score. The flag depends on the score magnitude at the offending point, not on the maximum deviation."
+  },
+  "decision_impact": {
+    "any_decision_change_possible": false,
+    "worst_fpr_change_upper_bound": 0.0,
+    "n_runs_with_zero_near_threshold_points": 13
+  },
+  "fp_fixture": {
+    "cpu": {
+      "available": true,
+      "max_abs_diff_prefix_vs_full": 2.5331974029541016e-07,
+      "max_abs_diff_batch_partition": 2.980232238769531e-07,
+      "n_points": 1001
+    },
+    "cuda": {
+      "available": true,
+      "max_abs_diff_prefix_vs_full": 0.0,
+      "max_abs_diff_batch_partition": 2.980232238769531e-07,
+      "n_points": 1001
+    },
+    "note": "random 3-layer MLP on a 51-feature input; only the order of magnitude of shape-dependent floating-point differences is relevant, not any model value"
+  },
+  "all_future_perturbation_zero": true,
+  "classification": [
+    {
+      "run_id": "M_GDN/msl/seed42",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/msl/seed43",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/msl/seed44",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/msl/seed45",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/msl/seed46",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/psm/seed44",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/smap/seed42",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/smap/seed43",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/smap/seed44",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/smap/seed45",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_GDN/smap/seed46",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed42",
+      "class": "A. NUMERICAL_TOLERANCE"
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed45",
+      "class": "A. NUMERICAL_TOLERANCE"
+    }
+  ]
+}

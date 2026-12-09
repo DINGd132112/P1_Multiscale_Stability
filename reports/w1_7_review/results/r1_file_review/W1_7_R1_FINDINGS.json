@@ -1,0 +1,117 @@
+{
+  "module": "W1.7-R1",
+  "n_expected_artefacts": 41,
+  "n_missing": 0,
+  "missing": [],
+  "independent_recompute": {
+    "n_runs": 430,
+    "n_thresholds_exact_1e-12": 430,
+    "threshold_max_abs_diff": 0.0
+  },
+  "claim_checks": {
+    "n_claims": 34,
+    "n_failed": 0,
+    "failed_ids": []
+  },
+  "dose_response_independent": {
+    "rho_in_house": 0.9070395631212634,
+    "p_t_in_house": 0.0,
+    "rho_scipy": 0.9070395631212634,
+    "p_scipy": 6.932705268672487e-163,
+    "n": 430,
+    "note": "recomputed from the W1.7 per-run table with this review's own code; see R2 for the cluster-aware analysis"
+  },
+  "attribution_constants": {
+    "transfer_ok_multiplier": 2.0,
+    "systematic_shift_se_threshold": 2.0,
+    "ess_low": 0.05,
+    "tail_points_low": 10.0,
+    "corr_delta_high": 0.05,
+    "mahalanobis_ratio_high": 2.0,
+    "marginal_shift_high": 0.05
+  },
+  "sensitivity": {
+    "n_grid_points": 145,
+    "n_verdict_changes": 2,
+    "n_secondary_changes": 3
+  },
+  "findings": [
+    {
+      "id": "R1-F01",
+      "severity": "info",
+      "finding": "All 41 expected W1.7 artefacts exist; none is missing.",
+      "evidence": "41/41 present.",
+      "affects_w17_conclusion": "no"
+    },
+    {
+      "id": "R1-F02",
+      "severity": "info",
+      "finding": "Threshold, FPR and AUROC are independently reproducible from the stored score files.",
+      "evidence": "430/430 thresholds match to 1e-12 (max |diff| 0); recomputation by this review's own loader + scikit-learn, i.e. a different code path from both the full-baseline project and the W1.7 audit.",
+      "affects_w17_conclusion": "no (confirms W1.7-B)"
+    },
+    {
+      "id": "R1-F03",
+      "severity": "info",
+      "finding": "Independence caveat: both W1.7-B and the FB project call numpy.quantile for the threshold.",
+      "evidence": "The independence is at code-path level (different scripts, different call sites), not at numerical-primitive level. This is adequate for an arithmetic check but should be stated.",
+      "affects_w17_conclusion": "no (disclosure only)"
+    },
+    {
+      "id": "R1-F04",
+      "severity": "major",
+      "finding": "Attribution text and indicators disagree for the two TRANSFERS datasets: both have systematic_shift = true, yet their primary_cause string says 'no material score shift'.",
+      "evidence": "MSL threshold_gap_over_se = 2.040 (> 2 SE threshold) and SMAP = 3.441; the classifier sets the TRANSFERS text in an earlier branch and never consults the indicator.",
+      "affects_w17_conclusion": "no on the verdict (TRANSFERS is decided by the FPR rule first); yes on the wording"
+    },
+    {
+      "id": "R1-F05",
+      "severity": "major",
+      "finding": "The WADI attribution relies on a numerically unstable Mahalanobis ratio.",
+      "evidence": "attribution.wadi.indicators.mahalanobis_ratio = 3592.3, i.e. the calibration block's Mahalanobis distance is essentially zero after the 4 all-NaN columns are dropped; the diagnosis report's table deliberately prints '—' for this cell, but the classifier uses the ratio.",
+      "affects_w17_conclusion": "no on the WADI verdict (FAILS is driven by FPR + threshold gap), yes on the 'feature drift' secondary-cause wording"
+    },
+    {
+      "id": "R1-F06",
+      "severity": "major",
+      "finding": "The dose-response correlation is partly mechanically induced and its p-value is not a valid independence-based significance statement.",
+      "evidence": "q99(test-normal)/q99(calib) and FPR = P(test-normal >= calib quantile) are both functions of the same test score distribution relative to the same calibration quantile; a test-period upward shift raises both by construction. Reported as 'p ~ 7e-163' from 430 runs that are not independent (86 runs per dataset share data, calibration block and, across seeds, model family).",
+      "affects_w17_conclusion": "direction of the W1.7 conclusion is unaffected; the strength of the stated evidence is overstated (see R2)"
+    },
+    {
+      "id": "R1-F07",
+      "severity": "major",
+      "finding": "The seven attribution constants were not pre-frozen before the data were seen.",
+      "evidence": "W1.7 was delivered as two commits (ac9f6a0, 5bbfce7); the constants live in scripts/w17_g_synthesis.py, which was written after the C and D results already existed. No protocol document defines them beforehand.",
+      "affects_w17_conclusion": "no if the sensitivity is reported; the report presents them as 'fixed in the script before the outcome table', which is not the same as pre-registered"
+    },
+    {
+      "id": "R1-F08",
+      "severity": "minor",
+      "finding": "Evidence grade 'A' used throughout W1.7 has no rubric in the W1.7 documents.",
+      "evidence": "No definition of A/B/C appears in the diagnosis, acceptance or protocol-recommendation files; this review therefore re-grades with the E0–E3 scheme required by the W1.7-R brief.",
+      "affects_w17_conclusion": "no on conclusions; yes on their formal grading"
+    },
+    {
+      "id": "R1-F09",
+      "severity": "minor",
+      "finding": "W1.7-G says 'ten alternative hypotheses ruled out' but one of the ten is recorded as NOT VERIFIABLE.",
+      "evidence": "rule_out[9] 'calibration segment is itself anomalous' has status 'NOT VERIFIABLE (no labels)'.",
+      "affects_w17_conclusion": "no (wording)"
+    },
+    {
+      "id": "R1-F10",
+      "severity": "info",
+      "finding": "Claim cross-check against the JSON artefacts.",
+      "evidence": "34/34 registered claims match their source JSON (failures: []).",
+      "affects_w17_conclusion": "no"
+    },
+    {
+      "id": "R1-F11",
+      "severity": "info",
+      "finding": "Attribution sensitivity over the plausible range of every constant.",
+      "evidence": "Verdict changes in 2 of 145 grid points; secondary-cause changes in 3. Verdict-flipping grid points: [('smap', 'transfer_ok_multiplier', 1.5), ('wadi', 'transfer_ok_multiplier', 5.0)]",
+      "affects_w17_conclusion": "no (robust at verdict level)"
+    }
+  ]
+}

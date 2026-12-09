@@ -1,0 +1,41 @@
+{
+  "module": "W1.7-R5",
+  "classification": "A. METADATA_ONLY_MISMATCH",
+  "why": "every one of the 430 stored runs has a calibration array that is 10% of the canonical official train (v1.1), the code constant that drives the split is 0.9, the threshold rule and target FPRs are identical to the v1.1 definition, and the alert-budget protocol is present in all runs; only the version *label* in eval.yaml (and the PROTOCOL.md title) was never updated",
+  "eval_yaml_version_string": "\"1.0\"",
+  "executed_calibration_fractions": [
+    0.099998,
+    0.099999,
+    0.1,
+    0.100005
+  ],
+  "n_runs": 430,
+  "n_runs_with_budget_keys": 430,
+  "n_runs_threshold_from_calibration_only": 430,
+  "n_runs_standardisation_fit_only": 430,
+  "n_runs_with_window_causality_record": 405,
+  "n_runs_recording_protocol_version": 0,
+  "code_reads_eval_yaml": false,
+  "eval_yaml_header_claim": "'The hash of this file is recorded in every run' - this is FALSE: no code reads the file and no run record contains a protocol hash",
+  "supplementary_findings": [
+    {
+      "id": "R5-F1",
+      "severity": "major",
+      "finding": "configs/protocol/eval.yaml is documentation-only: no module in src/ or scripts/ reads it, and no run records a protocol hash",
+      "impact": "the declared protocol version cannot be verified from a run record; it must be reconstructed from the stored array lengths and code constants"
+    },
+    {
+      "id": "R5-F2",
+      "severity": "minor",
+      "finding": "the version string was not bumped when the split changed (v1.0 -> v1.1)",
+      "impact": "documentation ambiguity only; execution is v1.1 on all 430 runs"
+    },
+    {
+      "id": "R5-F3",
+      "severity": "minor",
+      "finding": "PROTOCOL.md is titled v1.0 while its body defines v1.1",
+      "impact": "documentation ambiguity only"
+    }
+  ],
+  "affected_runs_if_C": []
+}

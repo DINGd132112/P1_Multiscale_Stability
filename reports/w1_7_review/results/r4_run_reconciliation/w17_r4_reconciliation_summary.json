@@ -1,0 +1,25 @@
+{
+  "module": "W1.7-R4",
+  "n_index_records": 572,
+  "n_stored_runs": 430,
+  "n_scored_hashes": 430,
+  "class_counts": {
+    "COMPLETED_SUPERSEDED_RERUN": 71,
+    "SCORE_FAILED": 47,
+    "TRAIN_FAILED": 23,
+    "COMPLETED_SCORED": 430,
+    "DUPLICATE_RECORD": 1
+  },
+  "n_completed_scored": 430,
+  "n_other": 142,
+  "reconciles_572_equals_430_plus_142": true,
+  "every_status_is_in_the_allowed_set": true,
+  "every_stored_run_has_exactly_one_scored_record": true,
+  "n_stored_runs_with_ambiguous_hash": 0,
+  "n_ap_mismatch_between_index_and_metrics": 0,
+  "ap_mismatch_runs": [],
+  "duplicate_scored_keys": 0,
+  "n_duplicate_config_hashes_among_stored": 0,
+  "data_fingerprint_in_run_record": "NOT_AVAILABLE (no data hash field exists in the run records)",
+  "untracable_records": []
+}

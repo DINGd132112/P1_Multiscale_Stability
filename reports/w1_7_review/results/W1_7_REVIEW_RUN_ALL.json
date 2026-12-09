@@ -1,0 +1,41 @@
+{
+  "modules": [
+    {
+      "module": "R1",
+      "script": "review_w17_files.py",
+      "returncode": 0,
+      "seconds": 19.29
+    },
+    {
+      "module": "R2",
+      "script": "analyze_run_dependence.py",
+      "returncode": 0,
+      "seconds": 16.47
+    },
+    {
+      "module": "R3",
+      "script": "audit_prefix_numerics.py",
+      "returncode": 0,
+      "seconds": 2.29
+    },
+    {
+      "module": "R4",
+      "script": "reconcile_run_index.py",
+      "returncode": 0,
+      "seconds": 0.27
+    },
+    {
+      "module": "R5",
+      "script": "reconcile_protocol_version.py",
+      "returncode": 0,
+      "seconds": 1.46
+    },
+    {
+      "module": "VERIFY",
+      "script": "verify_review_results.py",
+      "returncode": 1,
+      "seconds": 0.18
+    }
+  ],
+  "all_ok": false
+}

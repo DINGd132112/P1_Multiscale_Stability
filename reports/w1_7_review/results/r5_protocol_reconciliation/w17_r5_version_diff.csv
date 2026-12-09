@@ -1,0 +1,14 @@
+﻿field,v1_0,v1_1,executed,read_by_code,evidence
+eval.yaml version string,"""1.0""","""1.0""",not recordable (no run field),False,git diff 7c708d3..92ad3db: only fit_ratio changed
+Fit split,first 80% of official train,first 90% of official train,"calibration fraction [0.099998, 0.099999, 0.1, 0.100005] of the canonical train rows",True,src/datasets/loader.py::SPLITS fit_ratio=0.9 (changed at 92ad3db)
+Calibration split,last 20% of official train,last 10% of official train,"observed calibration arrays: [5832, 13248, 13518, 47340, 78457] rows",True,loader.py + stored calibration_scores length
+Test split,official test,official test,official test (label length == test length in all runs),True,loader.py; verified by W1.7-A and R1
+standardisation,fit-only mean/std,fit-only mean/std,430/430 runs report standardisation_fit_only=True,True,src/preprocessing/scaler.py + per-run leakage flag
+threshold calculation,empirical (1-alpha) quantile,same,np.quantile linear; 430/430 runs threshold_from_calibration_only=True,True,src/calibration/thresholds.py (method=linear); verified in R1
+target FPRs,"[0.001, 0.005, 0.01, 0.02, 0.05]","[0.001, 0.005, 0.01, 0.02, 0.05]",identical threshold keys in every run: ['0.001|0.005|0.01|0.02|0.05'],True,src/calibration/thresholds.py::TARGET_FPRS
+primary FPR,1%,1%,1% (stored primary operating point),True,src/scoring/runner.py::PRIMARY_FPR=0.01
+alert-budget protocol (P-BUDGET),absent,"present (secondary, transductive)",430/430 runs carry budget_thresholds,True,npz budget_keys present in all runs -> the evaluation code that added them was active for every stored run
+event evaluation,event metrics present,event metrics + affiliation range metrics,event metrics stored in every run metrics.json,True,src/metrics/*; stored metrics contain event blocks
+window construction,causal trailing window,same,405/430 runs carry a window causality record,True,src/online/prefix.py; per-run leakage.window_causality
+score direction,higher = more anomalous,same,convention preserved (no run uses a sign flip; see W1.7-B),True,detector interface + W1.7-B direction audit
+protocol version recorded per run,claimed via eval.yaml hash,claimed via eval.yaml hash,0/430 runs record a protocol version or hash,False,no code reads eval.yaml; no run record contains protocol_hash/version

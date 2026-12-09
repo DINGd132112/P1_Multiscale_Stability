@@ -1,0 +1,16 @@
+# W1.7-R review execution log  2026-12-09T13:02:23.153231
+
+[R1] review_w17_files.py  exit=0  19.3s
+  stdout: {"artefacts": 41, "missing": 0, "thresholds_exact": "430/430", "claims_failed": 0, "rho_in_house": 0.9070395631212634, "rho_scipy": 0.9070395631212634, "verdict_changes": 2, "n_findings": 11}
+[R2] analyze_run_dependence.py  exit=0  16.5s
+  stdout: {"n_runs": 430, "rho": 0.9070395631212634, "within_dataset_rho": 0.6938311458326953, "mechanical_floor_rho": 0.8608573278977828, "icc_fpr_dataset": 0.5947633278229577, "sign_test_dataset_p": 0.0625, "two_way": {"estimable": true, "ci_low": 0.7319457319386935, "ci_high": 0.9350337197417701}}
+[R3] audit_prefix_numerics.py  exit=0  2.3s
+  stdout: {"n_records": 50, "n_failing": 13, "checkpoints_found": 0, "max_pass": 2.86102294921875e-06, "min_fail": 3.5986886359751225e-08, "non_monotone": true, "decision_change_possible": false, "worst_impact": 0.0, "fp_fixture": {"cpu": {"available": true, "max_abs_diff_prefix_vs_full": 2.5331974029541016e-07, "max_abs_diff_batch_partition": 2.980232238769531e-07, "n_points": 1001}, "cuda": {"available": 
+[R4] reconcile_run_index.py  exit=0  0.3s
+  stdout: {"module": "W1.7-R4", "n_index_records": 572, "n_stored_runs": 430, "n_scored_hashes": 430, "class_counts": {"COMPLETED_SUPERSEDED_RERUN": 71, "SCORE_FAILED": 47, "TRAIN_FAILED": 23, "COMPLETED_SCORED": 430, "DUPLICATE_RECORD": 1}, "n_completed_scored": 430, "n_other": 142, "reconciles_572_equals_430_plus_142": true, "every_status_is_in_the_allowed_set": true, "every_stored_run_has_exactly_one_sco
+[R5] reconcile_protocol_version.py  exit=0  1.5s
+  stdout: {"classification": "A. METADATA_ONLY_MISMATCH", "calib_fracs": [0.099998, 0.099999, 0.1, 0.100005], "budget_present": 430, "thr_cal_only": 430, "std_fit_only": 430, "reads_eval_yaml": false, "version_recorded": 0, "fit_ratio_constants": {"msl": 0.9, "smap": 0.9, "psm": 0.9, "swat": 0.9, "wadi": 0.9}}
+[VERIFY] verify_review_results.py  exit=1  0.2s
+  stdout: PROTECTION: [{'check': 'no unexpected modification inside the P1 project', 'ok': False, 'detail': ['?? tests/test_w17_review.py']}]
+
+all_ok = False

@@ -1,0 +1,386 @@
+{
+  "required_files": [
+    {
+      "path": "docs/W1_7_R1_FILE_REVIEW.md",
+      "exists": true,
+      "size": 8484,
+      "kind": "review"
+    },
+    {
+      "path": "docs/W1_7_R2_CLUSTER_DEPENDENCE_AUDIT.md",
+      "exists": true,
+      "size": 9501,
+      "kind": "review"
+    },
+    {
+      "path": "docs/W1_7_R3_PREFIX_NUMERICAL_AUDIT.md",
+      "exists": true,
+      "size": 7409,
+      "kind": "review"
+    },
+    {
+      "path": "docs/W1_7_R4_RUN_INDEX_RECONCILIATION.md",
+      "exists": true,
+      "size": 4185,
+      "kind": "review"
+    },
+    {
+      "path": "docs/W1_7_R5_PROTOCOL_VERSION_RECONCILIATION.md",
+      "exists": true,
+      "size": 5011,
+      "kind": "review"
+    },
+    {
+      "path": "results/r1_file_review/W1_7_R1_FINDINGS.json",
+      "exists": true,
+      "size": 6119,
+      "kind": "review"
+    },
+    {
+      "path": "results/r1_file_review/w17_r1_artifact_inventory.csv",
+      "exists": true,
+      "size": 2246,
+      "kind": "review"
+    },
+    {
+      "path": "results/r1_file_review/w17_r1_claim_checks.csv",
+      "exists": true,
+      "size": 4096,
+      "kind": "review"
+    },
+    {
+      "path": "results/r1_file_review/w17_r1_constant_sensitivity.csv",
+      "exists": true,
+      "size": 10798,
+      "kind": "review"
+    },
+    {
+      "path": "results/r1_file_review/w17_r1_independent_recompute.csv",
+      "exists": true,
+      "size": 37128,
+      "kind": "review"
+    },
+    {
+      "path": "results/r2_cluster_analysis/w17_r2_run_hierarchy.csv",
+      "exists": true,
+      "size": 96005,
+      "kind": "review"
+    },
+    {
+      "path": "results/r2_cluster_analysis/w17_r2_stratified_correlation.csv",
+      "exists": true,
+      "size": 3842,
+      "kind": "review"
+    },
+    {
+      "path": "results/r2_cluster_analysis/w17_r2_cluster_bootstrap.csv",
+      "exists": true,
+      "size": 436,
+      "kind": "review"
+    },
+    {
+      "path": "results/r2_cluster_analysis/w17_r2_leave_one_out.csv",
+      "exists": true,
+      "size": 1882,
+      "kind": "review"
+    },
+    {
+      "path": "results/r2_cluster_analysis/W1_7_R2_DEPENDENCE.json",
+      "exists": true,
+      "size": 24222,
+      "kind": "review"
+    },
+    {
+      "path": "results/r3_prefix_analysis/w17_r3_13_run_details.csv",
+      "exists": true,
+      "size": 13437,
+      "kind": "review"
+    },
+    {
+      "path": "results/r3_prefix_analysis/w17_r3_numeric_comparison.csv",
+      "exists": true,
+      "size": 2160,
+      "kind": "review"
+    },
+    {
+      "path": "results/r3_prefix_analysis/w17_r3_decision_impact.csv",
+      "exists": true,
+      "size": 9620,
+      "kind": "review"
+    },
+    {
+      "path": "results/r3_prefix_analysis/W1_7_R3_FINDINGS.json",
+      "exists": true,
+      "size": 3143,
+      "kind": "review"
+    },
+    {
+      "path": "results/r4_run_reconciliation/w17_r4_all_572_runs.csv",
+      "exists": true,
+      "size": 137972,
+      "kind": "review"
+    },
+    {
+      "path": "results/r4_run_reconciliation/w17_r4_430_completed_crosscheck.csv",
+      "exists": true,
+      "size": 48639,
+      "kind": "review"
+    },
+    {
+      "path": "results/r4_run_reconciliation/w17_r4_142_difference_classification.csv",
+      "exists": true,
+      "size": 37896,
+      "kind": "review"
+    },
+    {
+      "path": "results/r4_run_reconciliation/w17_r4_reconciliation_summary.json",
+      "exists": true,
+      "size": 809,
+      "kind": "review"
+    },
+    {
+      "path": "results/r5_protocol_reconciliation/w17_r5_version_diff.csv",
+      "exists": true,
+      "size": 2323,
+      "kind": "review"
+    },
+    {
+      "path": "results/r5_protocol_reconciliation/w17_r5_run_protocol_mapping.csv",
+      "exists": true,
+      "size": 51125,
+      "kind": "review"
+    },
+    {
+      "path": "results/r5_protocol_reconciliation/W1_7_R5_FINDINGS.json",
+      "exists": true,
+      "size": 1900,
+      "kind": "review"
+    },
+    {
+      "path": "docs/W1_7_REVIEW_SUPPLEMENT.md",
+      "exists": true,
+      "size": 15287,
+      "kind": "published"
+    },
+    {
+      "path": "docs/W1_7_REVIEW_ACCEPTANCE.md",
+      "exists": true,
+      "size": 7943,
+      "kind": "published"
+    }
+  ],
+  "n_required": 28,
+  "n_missing": 0,
+  "missing": [],
+  "numeric_checks": [
+    {
+      "check": "R1: all expected artefacts present",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "R1: 430/430 thresholds independent exact",
+      "ok": true,
+      "detail": {
+        "n_runs": 430,
+        "n_thresholds_exact_1e-12": 430,
+        "threshold_max_abs_diff": 0.0
+      }
+    },
+    {
+      "check": "R1: all registered claims match their JSON source",
+      "ok": true,
+      "detail": {
+        "n_claims": 34,
+        "n_failed": 0,
+        "failed_ids": []
+      }
+    },
+    {
+      "check": "R1: in-house and scipy rho agree",
+      "ok": true,
+      "detail": 0.9070395631212634
+    },
+    {
+      "check": "R1 vs R2: same Spearman rho from two independent builds",
+      "ok": true,
+      "detail": {
+        "r1": 0.9070395631212634,
+        "r2": 0.9070395631212634
+      }
+    },
+    {
+      "check": "R2: 430-run hierarchy rebuilt from run records",
+      "ok": true,
+      "detail": 430
+    },
+    {
+      "check": "R2: dataset-level and detector-level stratification present",
+      "ok": true,
+      "detail": 50
+    },
+    {
+      "check": "R2: mechanical-floor correlation reported and >= 0.8",
+      "ok": true,
+      "detail": 0.8608573278977828
+    },
+    {
+      "check": "R2: within-dataset correlation reported",
+      "ok": true,
+      "detail": {
+        "rho_within_dataset_ranks": 0.6938311458326953,
+        "pearson_within_dataset_ranks": 0.693854984943397,
+        "n": 430
+      }
+    },
+    {
+      "check": "R2: two-way cluster bootstrap estimable or explicitly not",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "R2: five datasets in the hierarchy",
+      "ok": true,
+      "detail": [
+        "msl",
+        "psm",
+        "smap",
+        "swat",
+        "wadi"
+      ]
+    },
+    {
+      "check": "R3: 13 raw failures audited",
+      "ok": true,
+      "detail": {
+        "n_m_gdn_records": 25,
+        "n_mtadgat_records": 25,
+        "n_raw_prefix_failures": 13,
+        "n_future_failures": 0
+      }
+    },
+    {
+      "check": "R3: future-perturbation exactly zero on all audited records",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "check": "R3: pass/fail not monotone in recorded magnitude (mechanism signature)",
+      "ok": true,
+      "detail": {
+        "max_recorded_diff_among_passing": 2.86102294921875e-06,
+        "min_recorded_diff_among_failing": 3.5986886359751225e-08,
+        "pass_fail_not_monotone_in_magnitude": true,
+        "interpretation": "np.allclose accepts when |a-b| <= atol + rtol*|b|; with atol=1e-8 a 3.6e-8 deviation fails at a near-zero score while a 2.9e-6 deviation passes at a large score. The flag depends on the score magnitude at the offending point, not on the maximum deviation."
+      }
+    },
+    {
+      "check": "R3: checkpoint absence recorded",
+      "ok": true,
+      "detail": {
+        "n_checkpoint_files_found": 0,
+        "consequence": "exact re-scoring is NOT_REPRODUCIBLE; no weight file exists"
+      }
+    },
+    {
+      "check": "R3: decision impact bounded and zero",
+      "ok": true,
+      "detail": {
+        "any_decision_change_possible": false,
+        "worst_fpr_change_upper_bound": 0.0,
+        "n_runs_with_zero_near_threshold_points": 13
+      }
+    },
+    {
+      "check": "R3: all 13 classified",
+      "ok": true,
+      "detail": 13
+    },
+    {
+      "check": "R4: identity 572 = 430 + 142",
+      "ok": true,
+      "detail": {
+        "scored": 430,
+        "other": 142
+      }
+    },
+    {
+      "check": "R4: every status in the allowed set",
+      "ok": true,
+      "detail": {
+        "COMPLETED_SUPERSEDED_RERUN": 71,
+        "SCORE_FAILED": 47,
+        "TRAIN_FAILED": 23,
+        "COMPLETED_SCORED": 430,
+        "DUPLICATE_RECORD": 1
+      }
+    },
+    {
+      "check": "R4: every stored run has exactly one scored record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "R4: index headline AP equals stored metrics AP for all 430",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "R4: no untraceable record",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "R5: classification is metadata-only",
+      "ok": true,
+      "detail": "A. METADATA_ONLY_MISMATCH"
+    },
+    {
+      "check": "R5: all 430 runs show the v1.1 calibration fraction",
+      "ok": true,
+      "detail": [
+        0.099998,
+        0.099999,
+        0.1,
+        0.100005
+      ]
+    },
+    {
+      "check": "R5: eval.yaml is not read by any code",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "check": "R5: no run records a protocol version (gap reported)",
+      "ok": true,
+      "detail": 0
+    }
+  ],
+  "n_numeric": 26,
+  "n_numeric_failed": 0,
+  "numeric_failed": [],
+  "protection_checks": [
+    {
+      "check": "no unexpected modification inside the P1 project",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "no full-baseline file modified after this review started",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "pre-existing uncommitted changes in the audited project are documented",
+      "ok": true,
+      "detail": [
+        {
+          "path": "manifests/final_freeze.json",
+          "mtime": "2026-12-09T07:35:41.197073"
+        }
+      ]
+    }
+  ],
+  "protection_failed": [],
+  "all_pass": true
+}
