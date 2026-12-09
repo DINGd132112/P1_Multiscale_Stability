@@ -1,0 +1,127 @@
+{
+  "run_id": "prereg07_h1_wadi__20261209T222633_927767_0000",
+  "run_scope": "TRAINING_VALIDATION",
+  "dataset": "wadi",
+  "test_accessed": false,
+  "estimator": "R-P",
+  "n_fit": 470743,
+  "n_features": 127,
+  "result": {
+    "status": "OK",
+    "identifiable": true,
+    "observed": {
+      "mean_spearman": 0.5467710180357438,
+      "mean_jaccard_topk": null,
+      "n_pairs": 45,
+      "weight_variation": 9.021862696565274,
+      "blocks": [
+        [
+          0,
+          47074
+        ],
+        [
+          47074,
+          94148
+        ],
+        [
+          94148,
+          141222
+        ],
+        [
+          141222,
+          188297
+        ],
+        [
+          188297,
+          235371
+        ],
+        [
+          235371,
+          282445
+        ],
+        [
+          282445,
+          329520
+        ],
+        [
+          329520,
+          376594
+        ],
+        [
+          376594,
+          423668
+        ],
+        [
+          423668,
+          470743
+        ]
+      ],
+      "block_len": 47074,
+      "n_variables": 127
+    },
+    "null": {
+      "mean": 0.04893240440224388,
+      "q95": 0.05601105343105963
+    },
+    "empirical_p": 0.0001999600079984003,
+    "p_value_denominator": 5001,
+    "cliffs_delta_descriptive": 1.0,
+    "n_permutations_requested": 5000,
+    "n_permutations_effective": 5000,
+    "n_permutations_failed": 0,
+    "seed": 2027,
+    "block_len": 47074,
+    "shift_min": 47074,
+    "shift_max": 423669,
+    "slices": [
+      [
+        0,
+        47074
+      ],
+      [
+        47074,
+        94148
+      ],
+      [
+        94148,
+        141222
+      ],
+      [
+        141222,
+        188297
+      ],
+      [
+        188297,
+        235371
+      ],
+      [
+        235371,
+        282445
+      ],
+      [
+        282445,
+        329520
+      ],
+      [
+        329520,
+        376594
+      ],
+      [
+        376594,
+        423668
+      ],
+      [
+        423668,
+        470743
+      ]
+    ],
+    "execution": {
+      "mode": "thread_pool",
+      "workers": 8,
+      "shift_table_matches_serial": true
+    }
+  },
+  "seconds": 918.675,
+  "end_time": "2026-12-09T14:41:52.608211+00:00",
+  "warning": "Threaded execution computes the same frozen statistic (same shift table, blocks, estimator, seed); it is not a different test."
+}

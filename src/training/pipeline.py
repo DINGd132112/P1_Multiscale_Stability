@@ -192,6 +192,7 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
         "B1": ConditionalResidualScorer(variable_names=list(bundle.columns), lags=16, alpha=1.0),
     }
     for name, scorer in cpu_groups.items():
+        print(f"[{dataset}] fitting {name} ...", flush=True)
         t_g = time.time()
         scorer.fit(X_fit)
         scores[name] = {"val": scorer.score(X_val), "calib": scorer.score(X_calib)}
@@ -208,6 +209,7 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     # ---- B2 at the primary window and at the multiscale windows (GPU cuBLAS)
     b2_device = dev
     for w in (window, *[x for x in MULTISCALE_WINDOWS if x != window]):
+        print(f"[{dataset}] GPU B2 window={w} ...", flush=True)
         t_g = time.time()
         v = gpu_relational.relational_scores(X_val, g_ref, w, device=dev, batch_size=batch_size,
                                              estimator="R-P")
@@ -280,6 +282,7 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     meta["controls"]["D4"]["reference"] = "G_rewired"
     meta["controls"]["E"]["reference"] = "G_random"
     for seed_i in CONTROL_SEEDS:
+        print(f"[{dataset}] D/E controls seed={seed_i} ...", flush=True)
         for cname in ("D1", "D2", "D3", "D4", "D4p", "E"):
             if cname == "D1":
                 xv, m = column_shuffle_within_blocks(X_val, block_len=max(2, window), seed=2029 + seed_i)
@@ -352,6 +355,7 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     diagnostics["_cross_group_rank_corr_val"] = cross
     diagnostics["_diagnostics_seconds"] = round(time.time() - t_diag, 3)
 
+    print(f"[{dataset}] saving checkpoints ...", flush=True)
     # ---- save checkpoints / score series / references
     np.savez_compressed(run_dir / "scores.npz",
                         **{f"{g}__{split}": scores[g][split]

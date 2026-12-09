@@ -37,14 +37,33 @@ class ConditionalResidualScorer(ScoreProvider):
         if X.shape[0] <= self.lags + 2:
             raise ValueError("Fit split too short for the requested lags")
         self._n_variables = X.shape[1]
-        Z = _lagged_all(X, self.lags)
-        Y = X[self.lags:]
-        # Gram matrix is shared by all targets; solve all right-hand sides at once (identical math).
-        A = Z.T @ Z + self.alpha * np.eye(Z.shape[1])
-        coef = np.linalg.solve(A, Z.T @ Y)
-        resid = Y - Z @ coef
-        scale = np.std(resid, axis=0)
+        p = X.shape[1]
+        d = p * self.lags
+        n = X.shape[0]
+        # The full lagged design is (n-lags, p*lags) and can exceed 7 GB for WADI.  Accumulate
+        # the exact Gram matrix in time chunks instead (identical math, bounded memory).
+        G = np.zeros((d, d), dtype=np.float64)
+        R = np.zeros((d, p), dtype=np.float64)
+        chunk = 16384
+        rows_total = n - self.lags
+        for start in range(0, rows_total, chunk):
+            stop = min(rows_total, start + chunk)
+            Zc = _lagged_all(X[start:stop + self.lags], self.lags)
+            Yc = X[self.lags + start: self.lags + stop]
+            G += Zc.T @ Zc
+            R += Zc.T @ Yc
+        A = G + self.alpha * np.eye(d)
+        coef = np.linalg.solve(A, R)
         self._coef = np.asarray(coef, dtype=np.float64)
+        # residual scale, also chunked
+        sse = np.zeros(p, dtype=np.float64)
+        for start in range(0, rows_total, chunk):
+            stop = min(rows_total, start + chunk)
+            Zc = _lagged_all(X[start:stop + self.lags], self.lags)
+            Yc = X[self.lags + start: self.lags + stop]
+            resid = Yc - Zc @ self._coef
+            sse += (resid ** 2).sum(axis=0)
+        scale = np.sqrt(sse / max(1, rows_total))
         self._scale = np.where(scale > 0, scale, 1.0)
         return self
 

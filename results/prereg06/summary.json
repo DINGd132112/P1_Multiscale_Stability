@@ -1,11 +1,13 @@
 {
   "phase": "PREREG-06",
-  "n_training_runs": 3,
-  "n_h1_runs": 2,
+  "n_training_runs": 5,
+  "n_h1_runs": 3,
   "datasets": [
     "msl",
     "psm",
-    "swat"
+    "smap",
+    "swat",
+    "wadi"
   ],
   "devices": [
     "cuda"
@@ -55,6 +57,34 @@
       "training_seconds": 27.643,
       "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
       "experiment_authorisation": "NOT_GRANTED"
+    },
+    {
+      "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+      "dataset": "smap",
+      "device": "cuda",
+      "window": 128,
+      "train_samples": 81110,
+      "val_samples": 27037,
+      "calib_samples": 27036,
+      "n_features": 25,
+      "test_accessed": false,
+      "training_seconds": 5.476,
+      "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+      "experiment_authorisation": "NOT_GRANTED"
+    },
+    {
+      "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+      "dataset": "wadi",
+      "device": "cuda",
+      "window": 128,
+      "train_samples": 470743,
+      "val_samples": 156914,
+      "calib_samples": 156914,
+      "n_features": 127,
+      "test_accessed": false,
+      "training_seconds": 130.124,
+      "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+      "experiment_authorisation": "NOT_GRANTED"
     }
   ],
   "h1_records": [
@@ -71,6 +101,13 @@
       "run_scope": "TRAINING_VALIDATION",
       "test_accessed": false,
       "seconds": 747.835
+    },
+    {
+      "run_id": "prereg06_h1_smap__20261209T214943_094332_0000",
+      "dataset": "smap",
+      "run_scope": "TRAINING_VALIDATION",
+      "test_accessed": false,
+      "seconds": 119.934
     }
   ]
 }
