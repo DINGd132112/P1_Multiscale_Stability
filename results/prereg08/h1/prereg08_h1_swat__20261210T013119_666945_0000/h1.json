@@ -1,0 +1,193 @@
+{
+  "run_id": "prereg08_h1_swat__20261210T013119_666945_0000",
+  "run_scope": "TRAINING_VALIDATION",
+  "dataset": "swat",
+  "test_accessed": false,
+  "estimator": "R-P",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+  "split_id": "FB_v1.1_90_10",
+  "n_fit": 426060,
+  "n_features": 51,
+  "fit_rows": 426060,
+  "calibration_rows": 47340,
+  "val_rows": 0,
+  "test_rows": 449919,
+  "input_fit_sha256": "05e91431ad255ef46f68f55b278a0f166a1388a7283b6af4c7b345cef75814be",
+  "block_len": 42606,
+  "shift_table_sha256": "248dd6184ad05e97518bd6cd54964e204761b5e1fddd3dd0981f77fa698b9dad",
+  "shift_seed": 2027,
+  "result": {
+    "status": "OK",
+    "identifiable": true,
+    "observed": {
+      "mean_spearman": 0.6117480727067529,
+      "mean_jaccard_topk": null,
+      "n_pairs": 45,
+      "weight_variation": 4.0187619172927755,
+      "blocks": [
+        [
+          0,
+          42606
+        ],
+        [
+          42606,
+          85212
+        ],
+        [
+          85212,
+          127818
+        ],
+        [
+          127818,
+          170424
+        ],
+        [
+          170424,
+          213030
+        ],
+        [
+          213030,
+          255636
+        ],
+        [
+          255636,
+          298242
+        ],
+        [
+          298242,
+          340848
+        ],
+        [
+          340848,
+          383454
+        ],
+        [
+          383454,
+          426060
+        ]
+      ],
+      "block_len": 42606,
+      "n_variables": 51
+    },
+    "null": {
+      "mean": 0.053153072506786,
+      "q95": 0.0711041776690608,
+      "values_sha256": "280a6ee889fc7bd5f6a80ac3dd5c53a7fbd26609b78c2e9e97ebe1f061652758"
+    },
+    "empirical_p": 0.0001999600079984003,
+    "p_value_denominator": 5001,
+    "cliffs_delta_descriptive": 1.0,
+    "n_permutations_requested": 5000,
+    "n_permutations_effective": 5000,
+    "n_permutations_failed": 0,
+    "seed": 2027,
+    "block_len": 42606,
+    "shift_min": 42606,
+    "shift_max": 383454,
+    "slices": [
+      [
+        0,
+        42606
+      ],
+      [
+        42606,
+        85212
+      ],
+      [
+        85212,
+        127818
+      ],
+      [
+        127818,
+        170424
+      ],
+      [
+        170424,
+        213030
+      ],
+      [
+        213030,
+        255636
+      ],
+      [
+        255636,
+        298242
+      ],
+      [
+        298242,
+        340848
+      ],
+      [
+        340848,
+        383454
+      ],
+      [
+        383454,
+        426060
+      ]
+    ],
+    "shifts_first_rep": [
+      258088,
+      45334,
+      93220,
+      174133,
+      139707,
+      70733,
+      205396,
+      212315,
+      355555,
+      195560,
+      275489,
+      283050,
+      264648,
+      144106,
+      84942,
+      254363,
+      214876,
+      233789,
+      80185,
+      73230,
+      292804,
+      45653,
+      228041,
+      172905,
+      289143,
+      348333,
+      283248,
+      52466,
+      332565,
+      370332,
+      340826,
+      296608,
+      168417,
+      289228,
+      225337,
+      105223,
+      115255,
+      242731,
+      333438,
+      286775,
+      337388,
+      352464,
+      239074,
+      56643,
+      337102,
+      77322,
+      69608,
+      373164,
+      151473,
+      313955,
+      331966
+    ],
+    "execution": {
+      "mode": "thread_pool",
+      "workers": 8,
+      "shift_table_matches_serial": true
+    }
+  },
+  "seconds": 604.828,
+  "end_time": "2026-12-09T17:41:24.599241+00:00",
+  "warning": "Threaded execution computes the same frozen statistic (same shift table, blocks, estimator, seed); it is not a different test."
+}

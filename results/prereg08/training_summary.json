@@ -1,0 +1,180 @@
+{
+  "phase": "PREREG-08",
+  "generated_utc": "2026-12-09T17:48:36.902424+00:00",
+  "split_id": "FB_v1.1_90_10",
+  "datasets": {
+    "swat": {
+      "run_id": "prereg08_swat_w128__20261210T002614_693281_0000",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "cuda_version": "12.8",
+      "torch_version": "2.7.0.dev20250227+cu128",
+      "split_id": "FB_v1.1_90_10",
+      "fit_rows": 426060,
+      "calibration_rows": 47340,
+      "val_rows": 0,
+      "test_rows": 449919,
+      "test_accessed": false,
+      "training_seconds": 20.257,
+      "gpu_peak_memory_mb": 1487.97,
+      "n_groups": 19,
+      "control_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+          "test_sha256": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+          "label_sha256": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+        },
+        "processed_npz": "swat_0d9e97762d59c0f1.npz",
+        "processed_npz_sha256": "ce838de74b8a1abc080b447ecf750f2190881195cb815e1141a71ea0f60643a0"
+      }
+    },
+    "psm": {
+      "run_id": "prereg08_psm_w128__20261210T002635_101825_0001",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "cuda_version": "12.8",
+      "torch_version": "2.7.0.dev20250227+cu128",
+      "split_id": "FB_v1.1_90_10",
+      "fit_rows": 119233,
+      "calibration_rows": 13248,
+      "val_rows": 0,
+      "test_rows": 87841,
+      "test_accessed": false,
+      "training_seconds": 2.368,
+      "gpu_peak_memory_mb": 1487.97,
+      "n_groups": 19,
+      "control_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+          "test_sha256": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+          "label_sha256": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+        },
+        "processed_npz": "psm_cd864cfe6f55091d.npz",
+        "processed_npz_sha256": "ba8e38aab86b9208264d95903123467e2df6018682efc59ad70b5ddd326135f4"
+      }
+    },
+    "msl": {
+      "run_id": "prereg08_msl_w128__20261210T002637_566877_0002",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "cuda_version": "12.8",
+      "torch_version": "2.7.0.dev20250227+cu128",
+      "split_id": "FB_v1.1_90_10",
+      "fit_rows": 52485,
+      "calibration_rows": 5832,
+      "val_rows": 0,
+      "test_rows": 73729,
+      "test_accessed": false,
+      "training_seconds": 2.664,
+      "gpu_peak_memory_mb": 1598.42,
+      "n_groups": 19,
+      "control_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+          "test_sha256": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+          "label_sha256": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+        },
+        "processed_npz": "msl_da9889a54fa5f933.npz",
+        "processed_npz_sha256": "8b746ff50274d9afc8cd6c09d9065e724ba0c674c983832f4df0c3468498e97c"
+      }
+    },
+    "smap": {
+      "run_id": "prereg08_smap_w128__20261210T002640_345718_0003",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "cuda_version": "12.8",
+      "torch_version": "2.7.0.dev20250227+cu128",
+      "split_id": "FB_v1.1_90_10",
+      "fit_rows": 121665,
+      "calibration_rows": 13518,
+      "val_rows": 0,
+      "test_rows": 427617,
+      "test_accessed": false,
+      "training_seconds": 2.442,
+      "gpu_peak_memory_mb": 1598.42,
+      "n_groups": 19,
+      "control_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+          "test_sha256": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+          "label_sha256": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+        },
+        "processed_npz": "smap_b1d21e74b8f29cee.npz",
+        "processed_npz_sha256": "9baf7eee96036913f80ce8ba2342679e8349ab12dade2c29bd9bf4addd8a2cd0"
+      }
+    },
+    "wadi": {
+      "run_id": "prereg08_wadi_w128__20261210T002643_329502_0004",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "cuda_version": "12.8",
+      "torch_version": "2.7.0.dev20250227+cu128",
+      "split_id": "FB_v1.1_90_10",
+      "fit_rows": 706114,
+      "calibration_rows": 78457,
+      "val_rows": 0,
+      "test_rows": 172803,
+      "test_accessed": false,
+      "training_seconds": 85.352,
+      "gpu_peak_memory_mb": 3859.54,
+      "n_groups": 19,
+      "control_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+          "test_sha256": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6",
+          "label_sha256": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6"
+        },
+        "processed_npz": "wadi_7e9ae71127ef2885.npz",
+        "processed_npz_sha256": "05c68165bf96eb6b2b8c7615845d68d51a4ec66c9bcda853b7d5dda6b480c057"
+      }
+    }
+  },
+  "test_accessed": false,
+  "n_datasets_trained": 5,
+  "all_splits_ok": true
+}

@@ -274,38 +274,93 @@ def timescale_table(n_steps: int, sampling_seconds: Optional[float],
     return out
 
 
-def select_timescale(table: Sequence[Dict[str, object]], n_steps: int,
-                     alpha: float, min_tail_points: float = 10.0,
-                     min_ess: float = 100.0) -> Dict[str, object]:
-    """Research rule: smallest identifiable scale with enough tail points and ESS.
+def multiscale_alarm_blocks(flags: Sequence[bool], steps: int) -> Dict[str, object]:
+    """Aggregate point alarms to a physical block grid and count independent blocks.
 
-    The rule deliberately does NOT pick the scale with the lowest measured FPR; it requires
-    statistical identifiability and a tail large enough for the target rate.
+    A block is alarm-positive when any point in it is flagged; consecutive alarm-positive
+    blocks form one alarm episode **at that time scale**, so ``FAR(Delta)`` is genuinely a
+    function of Delta (long scales merge nearby alarms, short scales separate them).
+    """
+    a = np.asarray(flags, dtype=bool)
+    steps = max(1, int(steps))
+    n = int(a.size)
+    n_blocks = int(math.ceil(n / steps))
+    block_flags = np.zeros(n_blocks, dtype=bool)
+    for i in range(n_blocks):
+        block_flags[i] = bool(a[i * steps:(i + 1) * steps].any())
+    episodes = alarm_episodes(block_flags, merge_gap=0)
+    return {"steps_per_block": steps, "n_blocks": n_blocks,
+            "block_flags": block_flags, "n_alarm_blocks": int(block_flags.sum()),
+            "n_episodes_at_scale": len(episodes),
+            "episodes": episodes}
+
+
+def select_timescale(table: Sequence[Dict[str, object]], n_steps: int,
+                     alpha: float, observed_point_fpr: Optional[float] = None,
+                     min_tail_points: float = 10.0, min_ess: float = 100.0,
+                     min_steps_per_block: int = 10,
+                     min_expected_alarms_per_block: float = 1.0) -> Dict[str, object]:
+    """Research rule: smallest identifiable scale with a resolvable block-level FPR.
+
+    A scale is only selectable when (i) it is identifiable, (ii) a block spans at least
+    ``min_steps_per_block`` samples (so it is not a single point), (iii) there are at least
+    10 blocks, (iv) the expected tail count is >= ``min_tail_points``, and (v) the expected
+    number of alarms per block is >= 1, so the block FPR is not a degenerate 0/1 indicator.
+    The rule never picks the scale with the lowest measured FPR.
     """
     candidate = None
+    rejected = []
     for entry in table:
         if entry.get("status") != "IDENTIFIABLE":
             continue
-        steps = entry.get("steps_per_scale")
-        if not steps:
+        steps = float(entry.get("steps_per_scale") or 0)
+        if steps < float(min_steps_per_block):
+            rejected.append({"timescale": entry["timescale"],
+                             "reason": f"block spans only {steps:g} samples"})
             continue
         blocks = int(n_steps // max(1.0, steps))
+        if blocks < 10:
+            rejected.append({"timescale": entry["timescale"],
+                             "reason": f"only {blocks} blocks (<10)"})
+            continue
         expected_tail = float(n_steps) * float(alpha)
+        if expected_tail < float(min_tail_points):
+            rejected.append({"timescale": entry["timescale"],
+                             "reason": f"expected tail {expected_tail:.1f} < "
+                                       f"{min_tail_points}"})
+            continue
+        if observed_point_fpr is not None:
+            expected_alarms = steps * float(observed_point_fpr)
+            if expected_alarms < float(min_expected_alarms_per_block):
+                rejected.append({"timescale": entry["timescale"],
+                                 "reason": f"expected alarms/block {expected_alarms:.2f} < "
+                                           f"{min_expected_alarms_per_block}"})
+                continue
         ess_floor = float(min(n_steps, blocks * steps))
-        if expected_tail >= min_tail_points and ess_floor >= min_ess:
-            candidate = entry
-            break
+        if ess_floor < float(min_ess):
+            rejected.append({"timescale": entry["timescale"],
+                             "reason": f"ESS floor {ess_floor:.0f} < {min_ess}"})
+            continue
+        candidate = entry
+        break
     if candidate is None:
         return {"status": "NOT_IDENTIFIABLE",
-                "reason": "no scale satisfies tail/ESS identifiability",
-                "alpha": alpha}
+                "reason": "no scale satisfies block resolution / tail / ESS identifiability",
+                "alpha": alpha, "rejected": rejected}
+    steps = float(candidate["steps_per_scale"])
     return {"status": "SELECTED", "timescale": candidate["timescale"],
             "scale_seconds": candidate["scale_seconds"],
-            "steps_per_scale": candidate["steps_per_scale"],
+            "steps_per_scale": steps,
+            "n_blocks": int(n_steps // max(1.0, steps)),
+            "expected_tail": float(n_steps) * float(alpha),
+            "expected_alarms_per_block": (steps * float(observed_point_fpr)
+                                          if observed_point_fpr is not None else None),
             "alpha": alpha,
-            "selection_rule": "smallest identifiable scale with expected tail points >= "
-                              f"{min_tail_points} and ESS floor >= {min_ess}; never the "
-                              "lowest observed FPR"}
+            "selection_rule": "smallest identifiable scale whose block spans >= "
+                              f"{min_steps_per_block} samples, has >=10 blocks, expected "
+                              f"tail >= {min_tail_points} and expected alarms/block >= "
+                              f"{min_expected_alarms_per_block}; never the lowest observed FPR",
+            "rejected": rejected}
 
 
 # --------------------------------------------------------------------- threshold arms

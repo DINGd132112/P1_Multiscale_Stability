@@ -1,0 +1,80 @@
+{
+  "run_id": "prereg08_swat_w128__20261210T002614_693281_0000",
+  "dataset": "swat",
+  "split_id": "FB_v1.1_90_10",
+  "test_accessed": false,
+  "fit_rows": 426060,
+  "calibration_rows": 47340,
+  "checks": {
+    "b2_gpu_cpu_calib": {
+      "status": "OK",
+      "n_compared": 1500,
+      "max_abs_diff": 5.96813374276195e-08,
+      "median_abs_diff": 7.023707504494325e-09
+    },
+    "diagnostics_recompute_calib": {
+      "A2": {
+        "n_finite_match": true,
+        "mean_abs_diff": 0.0,
+        "q99_abs_diff": 0.0
+      },
+      "B2": {
+        "n_finite_match": true,
+        "mean_abs_diff": 0.0,
+        "q99_abs_diff": 0.0
+      },
+      "D1": {
+        "n_finite_match": true,
+        "mean_abs_diff": 0.0,
+        "q99_abs_diff": 0.0
+      },
+      "E": {
+        "n_finite_match": true,
+        "mean_abs_diff": 0.0,
+        "q99_abs_diff": 0.0
+      }
+    },
+    "group_completeness": {
+      "n_groups": 19,
+      "missing": [],
+      "pass": true
+    },
+    "control_seeds": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "pass": true
+    },
+    "multiscale_recompute": {
+      "C1": {
+        "status": "OK",
+        "n_compared": 47324,
+        "max_abs_diff": 0.0,
+        "median_abs_diff": 0.0
+      },
+      "C2": {
+        "status": "OK",
+        "n_compared": 47213,
+        "max_abs_diff": 0.0,
+        "median_abs_diff": 0.0
+      },
+      "H3_joint_32_512": {
+        "status": "OK",
+        "n_compared": 46829,
+        "max_abs_diff": 0.0,
+        "median_abs_diff": 0.0
+      },
+      "H4_joint_32_128_512": {
+        "status": "OK",
+        "n_compared": 46829,
+        "max_abs_diff": 0.0,
+        "median_abs_diff": 0.0
+      }
+    }
+  },
+  "pass": true
+}

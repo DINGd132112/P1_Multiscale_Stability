@@ -115,6 +115,20 @@ python scripts/prereg07_final_split_audit.py    # W1 split provenance audit (rea
 python scripts/verify_prereg07_g89.py           # G89 protocol split consistency (currently FAIL)
 python scripts/prereg07_final_audit_snapshot.py # W0 initial-state snapshot
 python scripts/verify_prereg07_final_audit.py   # G89-G93 final admission acceptance
+
+# P1-NRS-PREREG-08 — split correction, five-dataset formal retraining, H1, multiscale FPR
+python scripts/prereg08_baseline_snapshot.py    # W0 baseline snapshot
+python scripts/prereg08_split_audit.py          # W1 read-only split reconciliation
+python scripts/prereg08_data_prepare.py         # build the five 90/10 processed caches
+python scripts/run_prereg08_training.py         # five-dataset training on the 90/10 split
+python scripts/run_prereg08_h1.py --datasets swat psm msl smap   # frozen H1 (serial)
+python scripts/run_prereg08_h1_parallel.py --dataset wadi --workers 8  # threaded WADI H1
+python scripts/prereg08_independent_recompute.py # GPU/CPU + fusion recomputation
+python scripts/prereg08_b2_risk.py              # B2 negative-control risk re-audit
+python scripts/prereg08_multiscale_fpr_study.py # FPR/FAR time-scale research
+python scripts/prereg08_summary.py              # training/H1 summaries
+python scripts/verify_prereg08_g89.py           # G89 C1-C11 formal execution gate
+python scripts/verify_prereg08.py               # G94-G106 final acceptance
 ```
 
 Everything is written under `results/`; raw data is only ever read.
@@ -147,6 +161,7 @@ audits. Changes made after inspecting test results are prohibited.
 | P1-NRS-PREREG-06 | **TRAINING_STAGE1_COMPLETE_PENDING_CHATGPT_REVIEW** — models + GPU training stage 1 (3 datasets) | `docs/PREREG_06_TRAINING_REPORT.md`, `docs/PREREG_06_ACCEPTANCE_REPORT.md` |
 | P1-NRS-PREREG-07 | **TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION** (as recorded by G71-G88) — five datasets trained, H1 5/5, Test not accessed | `docs/PREREG_07_ACCEPTANCE_REPORT.md`, `results/prereg07/acceptance.json` |
 | P1-NRS-PREREG-07-FINAL-AUDIT | **TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED** — **G89 FAIL**: protocol declares FB v1.1 90/10 but implementation and all training-stage runs used 60/20/20; owner decision pending | `docs/PREREG_07_FINAL_AUDIT_REPORT.md`, `results/prereg07/final_audit_acceptance.json`, `docs/PREREG_07_SPLIT_DECISION_REQUEST.md` |
+| P1-NRS-PREREG-08 | **TRAINING_STAGE_COMPLETE_PENDING_CHATGPT_REVIEW** — split corrected to protocol-driven 90/10, five datasets retrained, H1 recomputed (5/5, p=2.0e-4), recompute 5/5 PASS, G89 PASS, G94–G106 PASS; G18 margin still blocked, Test still NOT_GRANTED | `docs/PREREG_08_ACCEPTANCE_REPORT.md`, `results/prereg08/acceptance.json`, `docs/PREREG_08_TEST_READINESS.md` |
 | SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
 | GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
 | baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |

@@ -1,0 +1,784 @@
+{
+  "A1": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78457,
+      "finite_fraction": 1.0,
+      "mean": 3.90230014968698,
+      "std": 4.527289516774854,
+      "min": 1.4451947210480425,
+      "max": 236.97978215863435,
+      "q50": 3.0138206485302317,
+      "q90": 5.329527851815956,
+      "q99": 20.125754729953837,
+      "q999": 27.837913904411913
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 2256.8420282527795,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 27.837913904411913,
+      "alpha_0.005": 24.705345829478112,
+      "alpha_0.01": 20.125754729953837,
+      "alpha_0.02": 18.32282180124377,
+      "alpha_0.05": 10.309197363939937
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "A2": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78441,
+      "finite_fraction": 0.9997960666352269,
+      "mean": 2.5327968584506624,
+      "std": 8.08006067621149,
+      "min": 0.05974641986670339,
+      "max": 1000.3150120764088,
+      "q50": 0.7517497301933029,
+      "q90": 5.568585145536149,
+      "q99": 25.713156663440213,
+      "q999": 100.41460300936629
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 71610.99378407733,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 100.41460300936629,
+      "alpha_0.005": 39.34011742715392,
+      "alpha_0.01": 25.713156663440213,
+      "alpha_0.02": 13.841960869676223,
+      "alpha_0.05": 8.536229299115146
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "A_cap": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78425,
+      "finite_fraction": 0.9995921332704539,
+      "mean": 2.5427265271667605,
+      "std": 8.044550098580936,
+      "min": 0.043718020775700445,
+      "max": 1057.962112473491,
+      "q50": 0.7626869327516641,
+      "q90": 5.560001218908819,
+      "q99": 25.712094443452084,
+      "q999": 101.32233699555881
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 71599.71226009847,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 101.32233699555881,
+      "alpha_0.005": 39.8147833387668,
+      "alpha_0.01": 25.712094443452084,
+      "alpha_0.02": 13.834622246178341,
+      "alpha_0.05": 8.340552706583638
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "B1": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78441,
+      "finite_fraction": 0.9997960666352269,
+      "mean": 2.724973040305018,
+      "std": 8.041277819720001,
+      "min": 0.08049070553829016,
+      "max": 1004.8731074281652,
+      "q50": 0.9201090846308827,
+      "q90": 5.808507772896421,
+      "q99": 24.525242421464057,
+      "q999": 99.25998693911069
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 64905.85374678317,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 99.25998693911069,
+      "alpha_0.005": 39.1502600679767,
+      "alpha_0.01": 24.525242421464057,
+      "alpha_0.02": 14.44823940728165,
+      "alpha_0.05": 9.086603810314584
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "B2": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2292641344558277,
+      "std": 0.15919565976754638,
+      "min": 1.0089356338896982,
+      "max": 1.9199494047112426,
+      "q50": 1.1997683027305328,
+      "q90": 1.4587181587778266,
+      "q99": 1.6348762366686223,
+      "q999": 1.7628780868823477
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.7628780868823477,
+      "alpha_0.005": 1.669777435850996,
+      "alpha_0.01": 1.6348762366686223,
+      "alpha_0.02": 1.5870542836696917,
+      "alpha_0.05": 1.5096759726222277
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "B2_w32": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78426,
+      "finite_fraction": 0.9996048791057522,
+      "mean": 1.2995219410442136,
+      "std": 0.15315572715429573,
+      "min": 1.0614365705590894,
+      "max": 1.9506580866134389,
+      "q50": 1.2700726784315262,
+      "q90": 1.5314235345074465,
+      "q99": 1.6770908151736168,
+      "q999": 1.8584090643706273
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 242.3836259412136,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.8584090643706273,
+      "alpha_0.005": 1.721565683545644,
+      "alpha_0.01": 1.6770908151736168,
+      "alpha_0.02": 1.6388458707206532,
+      "alpha_0.05": 1.5848132894874556
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "B2_w512": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 77946,
+      "finite_fraction": 0.9934868781625604,
+      "mean": 1.2075712004660297,
+      "std": 0.172398954188623,
+      "min": 0.9786190526625738,
+      "max": 1.7724964196045225,
+      "q50": 1.1662208517280703,
+      "q90": 1.4620964645227053,
+      "q99": 1.6764042377108193,
+      "q999": 1.7426097162326424
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 38.99249624812409,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.7426097162326424,
+      "alpha_0.005": 1.7110230129728394,
+      "alpha_0.01": 1.6764042377108193,
+      "alpha_0.02": 1.6020182474495717,
+      "alpha_0.05": 1.5248022817533107
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "B2_w128": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2292641344558277,
+      "std": 0.15919565976754638,
+      "min": 1.0089356338896982,
+      "max": 1.9199494047112426,
+      "q50": 1.1997683027305328,
+      "q90": 1.4587181587778266,
+      "q99": 1.6348762366686223,
+      "q999": 1.7628780868823477
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.7628780868823477,
+      "alpha_0.005": 1.669777435850996,
+      "alpha_0.01": 1.6348762366686223,
+      "alpha_0.02": 1.5870542836696917,
+      "alpha_0.05": 1.5096759726222277
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "C1": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78441,
+      "finite_fraction": 0.9997960666352269,
+      "mean": 0.5000381937044638,
+      "std": 0.28346482924197364,
+      "min": 0.0004143241417116049,
+      "max": 1.0,
+      "q50": 0.4915924070320368,
+      "q90": 0.8971328769393557,
+      "q99": 0.9897349600336559,
+      "q999": 0.998952588569753
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 40744.67168746829,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 0.998952588569753,
+      "alpha_0.005": 0.9946061370966714,
+      "alpha_0.01": 0.9897349600336559,
+      "alpha_0.02": 0.9777680039775117,
+      "alpha_0.05": 0.9475656863120052
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "C2": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 0.5001447571137719,
+      "std": 0.20485355231348495,
+      "min": 0.0017032981061015588,
+      "max": 0.9978494498283675,
+      "q50": 0.49356836858080344,
+      "q90": 0.7836329699697306,
+      "q99": 0.9341646809331081,
+      "q999": 0.9819794175828831
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 16231.601068197926,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 0.9819794175828831,
+      "alpha_0.005": 0.9539259260196438,
+      "alpha_0.01": 0.9341646809331081,
+      "alpha_0.02": 0.9054597310209088,
+      "alpha_0.05": 0.8490300420145163
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "H3_joint_32_512": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 77946,
+      "finite_fraction": 0.9934868781625604,
+      "mean": 0.498809320572629,
+      "std": 0.2657763529260929,
+      "min": 0.011467044710482766,
+      "max": 0.9921113380905957,
+      "q50": 0.5043196766325888,
+      "q90": 0.8613863747996351,
+      "q99": 0.9543997583700161,
+      "q999": 0.9820964287924707
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 81.63175696713316,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 0.9820964287924707,
+      "alpha_0.005": 0.9664943559506737,
+      "alpha_0.01": 0.9543997583700161,
+      "alpha_0.02": 0.9344412895185332,
+      "alpha_0.05": 0.901297831742191
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "H4_joint_32_128_512": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 77946,
+      "finite_fraction": 0.9934868781625604,
+      "mean": 0.4987007792399389,
+      "std": 0.2654671192961234,
+      "min": 0.010932645602981223,
+      "max": 0.9943910111284788,
+      "q50": 0.4936567417250878,
+      "q90": 0.8620986381069689,
+      "q99": 0.9499732878008791,
+      "q999": 0.9811518255322371
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 45.639929639270896,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 0.9811518255322371,
+      "alpha_0.005": 0.9643410035121982,
+      "alpha_0.01": 0.9499732878008791,
+      "alpha_0.02": 0.9303846322081573,
+      "alpha_0.05": 0.8984378889765776
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "H4_joint_32_512": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 77946,
+      "finite_fraction": 0.9934868781625604,
+      "mean": 0.498809320572629,
+      "std": 0.2657763529260929,
+      "min": 0.011467044710482766,
+      "max": 0.9921113380905957,
+      "q50": 0.5043196766325888,
+      "q90": 0.8613863747996351,
+      "q99": 0.9543997583700161,
+      "q999": 0.9820964287924707
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 81.63175696713316,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 0.9820964287924707,
+      "alpha_0.005": 0.9664943559506737,
+      "alpha_0.01": 0.9543997583700161,
+      "alpha_0.02": 0.9344412895185332,
+      "alpha_0.05": 0.901297831742191
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "D1": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.100250222524314,
+      "std": 0.09421669140572338,
+      "min": 0.959931925149216,
+      "max": 1.6014437812902478,
+      "q50": 1.0696858858383902,
+      "q90": 1.239085714703502,
+      "q99": 1.3723311925916237,
+      "q999": 1.5140011312759023
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 63.192656369355646,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.5140011312759023,
+      "alpha_0.005": 1.4135728952962168,
+      "alpha_0.01": 1.3723311925916237,
+      "alpha_0.02": 1.3404611294353352,
+      "alpha_0.05": 1.2900919709522578
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "D2": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2692864356712334,
+      "std": 0.1786096153669669,
+      "min": 1.0173865105661284,
+      "max": 2.0355216310653903,
+      "q50": 1.2406615268400758,
+      "q90": 1.5237129988520004,
+      "q99": 1.7196535170051186,
+      "q999": 1.865288507821596
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.865288507821596,
+      "alpha_0.005": 1.758534109243367,
+      "alpha_0.01": 1.7196535170051186,
+      "alpha_0.02": 1.6666337665331168,
+      "alpha_0.05": 1.5841154091179266
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "D3": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2248359302059824,
+      "std": 0.15829565549888,
+      "min": 1.005483962903068,
+      "max": 1.8996909270782303,
+      "q50": 1.1954484800146994,
+      "q90": 1.4520154083911685,
+      "q99": 1.6307624119912878,
+      "q999": 1.7613107896331959
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.7613107896331959,
+      "alpha_0.005": 1.6643808082973217,
+      "alpha_0.01": 1.6307624119912878,
+      "alpha_0.02": 1.5854373038350984,
+      "alpha_0.05": 1.5037308377305292
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "D4": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2652613743182157,
+      "std": 0.17186433713535815,
+      "min": 1.0290650173105018,
+      "max": 2.0082195705131225,
+      "q50": 1.2522589816049932,
+      "q90": 1.495626898148091,
+      "q99": 1.7186266324555728,
+      "q999": 1.8550063474645326
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.8550063474645326,
+      "alpha_0.005": 1.7779706460176599,
+      "alpha_0.01": 1.7186266324555728,
+      "alpha_0.02": 1.6567017913395152,
+      "alpha_0.05": 1.5668201486067979
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "D4p": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2100645010698192,
+      "std": 0.02895818709769927,
+      "min": 1.1273622543113524,
+      "max": 1.3357788139521787,
+      "q50": 1.2083194793141523,
+      "q90": 1.2476790431646796,
+      "q99": 1.2835684350029422,
+      "q999": 1.3148303484770298
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.3148303484770298,
+      "alpha_0.005": 1.2916966382393127,
+      "alpha_0.01": 1.2835684350029422,
+      "alpha_0.02": 1.2755850129616384,
+      "alpha_0.05": 1.2603619972312026
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "E": {
+    "val": {
+      "n": 0,
+      "n_finite": 0
+    },
+    "calib": {
+      "n": 78457,
+      "n_finite": 78330,
+      "finite_fraction": 0.9983812789171138,
+      "mean": 1.2747301293848723,
+      "std": 0.1788269397595452,
+      "min": 1.0241038538723832,
+      "max": 2.037500450416215,
+      "q50": 1.2608704418135812,
+      "q90": 1.5128002595384826,
+      "q99": 1.7514208523161305,
+      "q999": 1.8930320029172887
+    },
+    "ks_calib_vs_val": null,
+    "ess_calib": 39.184592296148104,
+    "val_labeled_metrics": {
+      "status": "NOT_AVAILABLE",
+      "reason": "Val is normal-only by the frozen split; labels exist only in the official Test split, which is outside the training scope"
+    },
+    "calib_thresholds": {
+      "alpha_0.001": 1.8930320029172887,
+      "alpha_0.005": 1.8187752131869306,
+      "alpha_0.01": 1.7514208523161305,
+      "alpha_0.02": 1.6856886011445622,
+      "alpha_0.05": 1.5877103697435888
+    },
+    "val_exceedance": {
+      "alpha_0.001": null,
+      "alpha_0.005": null,
+      "alpha_0.01": null,
+      "alpha_0.02": null,
+      "alpha_0.05": null
+    }
+  },
+  "_cross_group_rank_corr_calib": {
+    "A2_vs_B1": 0.9286023225408638,
+    "A2_vs_B2": 0.0075863543947898735,
+    "A2_vs_D1": 0.006658278605003296,
+    "A2_vs_D2": 0.014040519377292227,
+    "A2_vs_D3": 0.004615337081625254,
+    "A2_vs_D4": 0.036588849525400736,
+    "A2_vs_D4p": 0.00424625527608999,
+    "A2_vs_E": 0.03735581271243649,
+    "B1_vs_B2": 0.07775605205077474,
+    "B1_vs_D1": 0.05767658812418796,
+    "B1_vs_D2": 0.08898501603552719,
+    "B1_vs_D3": 0.07137291435852154,
+    "B1_vs_D4": 0.12365777383991934,
+    "B1_vs_D4p": 0.011485570380643352,
+    "B1_vs_E": 0.1251138201219351,
+    "B2_vs_D1": 0.7774977074564826,
+    "B2_vs_D2": 0.9959293459902008,
+    "B2_vs_D3": 0.994719242833399,
+    "B2_vs_D4": 0.9338877537995727,
+    "B2_vs_D4p": 0.13587417742834018,
+    "B2_vs_E": 0.9314983068969279,
+    "D1_vs_D2": 0.7673766193071526,
+    "D1_vs_D3": 0.7826384454781258,
+    "D1_vs_D4": 0.7031878435688325,
+    "D1_vs_D4p": 0.12081325716019191,
+    "D1_vs_E": 0.7003258663157514,
+    "D2_vs_D3": 0.9884092456551223,
+    "D2_vs_D4": 0.9604973525872026,
+    "D2_vs_D4p": 0.13597342731806772,
+    "D2_vs_E": 0.9587126458016885,
+    "D3_vs_D4": 0.9197889739605704,
+    "D3_vs_D4p": 0.13422914170428016,
+    "D3_vs_E": 0.917361010822411,
+    "D4_vs_D4p": 0.12251959799873177,
+    "D4_vs_E": 0.9980385118167056,
+    "D4p_vs_E": 0.1202175225165409
+  },
+  "_diagnostic_score_split": "calib",
+  "_no_development_split": "the frozen protocol has no development split; training-stage diagnostics are computed on Calibration scores and are descriptive only (never used for model selection or threshold choice)",
+  "_diagnostics_seconds": 0.42
+}

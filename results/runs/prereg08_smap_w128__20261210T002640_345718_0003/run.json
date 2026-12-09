@@ -1,0 +1,122 @@
+{
+  "run_id": "prereg08_smap_w128__20261210T002640_345718_0003",
+  "run_scope": "TRAINING_VALIDATION",
+  "dataset": "smap",
+  "display_name": "SMAP",
+  "model": "Paper1-A/B/C/D/E",
+  "experiment_group": "ALL",
+  "seed": 42,
+  "control_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "training_scope_file": "configs/training_scope.yaml",
+  "experiment_authorisation": "NOT_GRANTED",
+  "fpr_non_inferiority_status": "BLOCKED_PENDING_OWNER_DECISION",
+  "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+  "data_fingerprint": "train=1ff0876185e9a046;test=6e9afc439c3b70ce;label=a7d9d6e596bb59fd",
+  "data_sha256": {
+    "raw": {
+      "train_sha256": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+      "test_sha256": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+      "label_sha256": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+    },
+    "processed_npz": "smap_b1d21e74b8f29cee.npz",
+    "processed_npz_sha256": "9baf7eee96036913f80ce8ba2342679e8349ab12dade2c29bd9bf4addd8a2cd0"
+  },
+  "split_id": "FB_v1.1_90_10",
+  "fit_rows": 121665,
+  "calibration_rows": 13518,
+  "val_rows": 0,
+  "test_rows": 427617,
+  "split": {
+    "fit": {
+      "start": 0,
+      "stop": 121665,
+      "n_rows": 121665
+    },
+    "val": {
+      "start": 121665,
+      "stop": 121665,
+      "n_rows": 0
+    },
+    "calib": {
+      "start": 121665,
+      "stop": 135183,
+      "n_rows": 13518
+    },
+    "test": {
+      "start": 0,
+      "stop": 427617,
+      "n_rows": 427617,
+      "official_split": true
+    },
+    "n_train_effective": 135183,
+    "warmup_drop": 0,
+    "ordering": "fit <= val <= calib < test (no development split; strictly time-ordered, no overlap)",
+    "split_id": "FB_v1.1_90_10",
+    "fit_fraction": 0.9,
+    "development_fraction": 0.0,
+    "calibration_fraction": 0.1
+  },
+  "split_definition_source": "protocol",
+  "config_hash": "a35cfae1dfb40945ec490bcaa1e742c500f9c30fb691a075e16234810c35a948",
+  "start_time": "2026-12-09T16:26:40.345718+00:00",
+  "end_time": "2026-12-09T16:26:42.818218+00:00",
+  "device": "cuda",
+  "gpu_model": "NVIDIA GeForce RTX 5080",
+  "cuda_version": "12.8",
+  "torch_version": "2.7.0.dev20250227+cu128",
+  "train_samples": 121665,
+  "val_samples": 0,
+  "calib_samples": 13518,
+  "n_features": 25,
+  "test_accessed": false,
+  "training_status": "COMPLETED",
+  "validation_status": "NO_DEVELOPMENT_SPLIT_BY_PROTOCOL",
+  "val_metrics": "NO_VAL_SPLIT_IN_FROZEN_PROTOCOL",
+  "training_seconds": 2.442,
+  "gpu_peak_memory_mb": 1598.42,
+  "window": 128,
+  "multiscale_windows": [
+    32,
+    128,
+    512
+  ],
+  "checkpoint_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\results\\runs\\prereg08_smap_w128__20261210T002640_345718_0003",
+  "checkpoint_files": [
+    "scores.npz",
+    "references.npz",
+    "fit_coefficients.npz"
+  ],
+  "diagnostics_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\results\\runs\\prereg08_smap_w128__20261210T002640_345718_0003\\diagnostics.json",
+  "n_edges_ref": 276,
+  "reference_norm": 5.0074199628950735,
+  "groups": [
+    "A1",
+    "A2",
+    "A_cap",
+    "B1",
+    "B2",
+    "B2_w32",
+    "B2_w512",
+    "B2_w128",
+    "C1",
+    "C2",
+    "H3_joint_32_512",
+    "H4_joint_32_128_512",
+    "H4_joint_32_512",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D4p",
+    "E"
+  ],
+  "notes": "closed-form Fit (no gradient training); GPU used for batched relational scoring; Test not accessed"
+}

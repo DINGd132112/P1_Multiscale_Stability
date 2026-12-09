@@ -1,0 +1,124 @@
+{
+  "phase": "PREREG-08",
+  "generated_utc": "2026-12-09T17:48:36.902424+00:00",
+  "datasets": {
+    "wadi": {
+      "run_id": "prereg08_h1_wadi__20261210T002814_068278_0000",
+      "split_id": "FB_v1.1_90_10",
+      "n_fit": 706114,
+      "status": "OK",
+      "empirical_p": 0.0001999600079984003,
+      "observed": 0.6649466193996972,
+      "null_q95": 0.11077787663730619,
+      "block_len": 70611,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "p_value_denominator": 5001,
+      "seed": 2027,
+      "seconds": 2904.264,
+      "execution": {
+        "mode": "thread_pool",
+        "workers": 8,
+        "shift_table_matches_serial": true
+      },
+      "input_fit_sha256": "a42f93e2d5f3f075ab77868b4ddd18800effdf3aba43e6f5f7fbcdf8ff492d6f",
+      "shift_table_sha256": "4ad5532440adbf5ac6a8bde4c529521631aa3b6e5bd3ca8fc630a40ab3d78ca5",
+      "test_accessed": false
+    },
+    "swat": {
+      "run_id": "prereg08_h1_swat__20261210T013119_666945_0000",
+      "split_id": "FB_v1.1_90_10",
+      "n_fit": 426060,
+      "status": "OK",
+      "empirical_p": 0.0001999600079984003,
+      "observed": 0.6117480727067529,
+      "null_q95": 0.0711041776690608,
+      "block_len": 42606,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "p_value_denominator": 5001,
+      "seed": 2027,
+      "seconds": 604.828,
+      "execution": {
+        "mode": "thread_pool",
+        "workers": 8,
+        "shift_table_matches_serial": true
+      },
+      "input_fit_sha256": "05e91431ad255ef46f68f55b278a0f166a1388a7283b6af4c7b345cef75814be",
+      "shift_table_sha256": "248dd6184ad05e97518bd6cd54964e204761b5e1fddd3dd0981f77fa698b9dad",
+      "test_accessed": false
+    },
+    "smap": {
+      "run_id": "prereg08_h1_smap__20261210T014611_186618_0000",
+      "split_id": "FB_v1.1_90_10",
+      "n_fit": 121665,
+      "status": "OK",
+      "empirical_p": 0.0001999600079984003,
+      "observed": 0.6514642626888527,
+      "null_q95": 0.20096206877192097,
+      "block_len": 12166,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "p_value_denominator": 5001,
+      "seed": 2027,
+      "seconds": 142.387,
+      "execution": {
+        "mode": "thread_pool",
+        "workers": 8,
+        "shift_table_matches_serial": true
+      },
+      "input_fit_sha256": "cd995e12c0a4204d4bc42ca6eb292dcf2b9457d0cb233babdc53959db9eb369a",
+      "shift_table_sha256": "479e942f25f2b43d44e426e421603346b2146c1ff1e5793516a74a3d6a13533f",
+      "test_accessed": false
+    },
+    "psm": {
+      "run_id": "prereg08_h1_psm__20261210T014125_255068_0000",
+      "split_id": "FB_v1.1_90_10",
+      "n_fit": 119233,
+      "status": "OK",
+      "empirical_p": 0.0001999600079984003,
+      "observed": 0.8186279106804889,
+      "null_q95": 0.527974054032699,
+      "block_len": 11923,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "p_value_denominator": 5001,
+      "seed": 2027,
+      "seconds": 128.589,
+      "execution": {
+        "mode": "thread_pool",
+        "workers": 8,
+        "shift_table_matches_serial": true
+      },
+      "input_fit_sha256": "100575aa6ccdff201bb8d67b304213bd8770a6a45ee09b8502c59e6053bee58a",
+      "shift_table_sha256": "11411cf9cc0d4db13e7a1278083569cdfbac792258ddb545cc110e174c5de7cf",
+      "test_accessed": false
+    },
+    "msl": {
+      "run_id": "prereg08_h1_msl__20261210T014334_604735_0000",
+      "split_id": "FB_v1.1_90_10",
+      "n_fit": 52485,
+      "status": "OK",
+      "empirical_p": 0.0001999600079984003,
+      "observed": 0.5157093711365471,
+      "null_q95": 0.2672147764121113,
+      "block_len": 5248,
+      "n_permutations_effective": 5000,
+      "n_permutations_failed": 0,
+      "p_value_denominator": 5001,
+      "seed": 2027,
+      "seconds": 155.878,
+      "execution": {
+        "mode": "thread_pool",
+        "workers": 8,
+        "shift_table_matches_serial": true
+      },
+      "input_fit_sha256": "eb21d61f506ae818a0f17a8d59d6ff74082257b2309408ff2516b0d8101eb69f",
+      "shift_table_sha256": "aff03ec1059536bf1c52dafa02d17aed838fd5adb3a41b5c5eb238bdb1ef8c3d",
+      "test_accessed": false
+    }
+  },
+  "test_accessed": false,
+  "n_datasets": 5,
+  "all_ok": true
+}

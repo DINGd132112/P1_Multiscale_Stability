@@ -1,0 +1,185 @@
+{
+  "phase": "PREREG-08",
+  "work_package": "W4.1",
+  "generated_utc": "2026-12-09T16:29:37.538712+00:00",
+  "test_accessed": false,
+  "scope": "Calibration scores of the PREREG-08 90/10 runs (normal only); descriptive only",
+  "note": "rank correlations are training-stage diagnostics, NOT H2 evidence; H2-D/H2-E are decided only by the frozen Test comparisons",
+  "datasets": {
+    "swat": {
+      "status": "OK",
+      "run_id": "prereg08_swat_w128__20261210T002614_693281_0000",
+      "n_calib": 47340,
+      "correlations": {
+        "D2": {
+          "label": "wrong_reference",
+          "spearman": 0.9935048572177833,
+          "n_compared": 47213
+        },
+        "D3": {
+          "label": "time_misaligned",
+          "spearman": 0.9598079190743519,
+          "n_compared": 47213
+        },
+        "D4p": {
+          "label": "fixed_margin_break",
+          "spearman": 0.04170079232361006,
+          "n_compared": 47213
+        },
+        "E": {
+          "label": "random_graph",
+          "spearman": 0.718412186983175,
+          "n_compared": 47213
+        }
+      },
+      "risk_flags": {
+        "high_corr_with_wrong_reference": true,
+        "high_corr_with_time_misaligned": true,
+        "high_corr_with_random_graph": false,
+        "near_zero_with_fixed_margin": true,
+        "reversed_sign_vs_wrong_reference": false
+      },
+      "risk_level": "HIGH"
+    },
+    "psm": {
+      "status": "OK",
+      "run_id": "prereg08_psm_w128__20261210T002635_101825_0001",
+      "n_calib": 13248,
+      "correlations": {
+        "D2": {
+          "label": "wrong_reference",
+          "spearman": 0.99329887338311,
+          "n_compared": 13121
+        },
+        "D3": {
+          "label": "time_misaligned",
+          "spearman": 0.8334665725469037,
+          "n_compared": 13121
+        },
+        "D4p": {
+          "label": "fixed_margin_break",
+          "spearman": -0.026724595772456727,
+          "n_compared": 13121
+        },
+        "E": {
+          "label": "random_graph",
+          "spearman": -0.20834727726024632,
+          "n_compared": 13121
+        }
+      },
+      "risk_flags": {
+        "high_corr_with_wrong_reference": true,
+        "high_corr_with_time_misaligned": true,
+        "high_corr_with_random_graph": false,
+        "near_zero_with_fixed_margin": true,
+        "reversed_sign_vs_wrong_reference": false
+      },
+      "risk_level": "HIGH"
+    },
+    "msl": {
+      "status": "OK",
+      "run_id": "prereg08_msl_w128__20261210T002637_566877_0002",
+      "n_calib": 5832,
+      "correlations": {
+        "D2": {
+          "label": "wrong_reference",
+          "spearman": 0.9469759243929153,
+          "n_compared": 5705
+        },
+        "D3": {
+          "label": "time_misaligned",
+          "spearman": 0.26528430603651276,
+          "n_compared": 5705
+        },
+        "D4p": {
+          "label": "fixed_margin_break",
+          "spearman": -0.3341051251431926,
+          "n_compared": 5705
+        },
+        "E": {
+          "label": "random_graph",
+          "spearman": 0.9377483102041675,
+          "n_compared": 5705
+        }
+      },
+      "risk_flags": {
+        "high_corr_with_wrong_reference": true,
+        "high_corr_with_time_misaligned": false,
+        "high_corr_with_random_graph": true,
+        "near_zero_with_fixed_margin": false,
+        "reversed_sign_vs_wrong_reference": false
+      },
+      "risk_level": "HIGH"
+    },
+    "smap": {
+      "status": "OK",
+      "run_id": "prereg08_smap_w128__20261210T002640_345718_0003",
+      "n_calib": 13518,
+      "correlations": {
+        "D2": {
+          "label": "wrong_reference",
+          "spearman": -0.8069363039461208,
+          "n_compared": 13391
+        },
+        "D3": {
+          "label": "time_misaligned",
+          "spearman": 0.8268695488866419,
+          "n_compared": 13391
+        },
+        "D4p": {
+          "label": "fixed_margin_break",
+          "spearman": 0.09282514686438754,
+          "n_compared": 13391
+        },
+        "E": {
+          "label": "random_graph",
+          "spearman": -0.9485152154220722,
+          "n_compared": 13391
+        }
+      },
+      "risk_flags": {
+        "high_corr_with_wrong_reference": false,
+        "high_corr_with_time_misaligned": true,
+        "high_corr_with_random_graph": false,
+        "near_zero_with_fixed_margin": true,
+        "reversed_sign_vs_wrong_reference": true
+      },
+      "risk_level": "HIGH"
+    },
+    "wadi": {
+      "status": "OK",
+      "run_id": "prereg08_wadi_w128__20261210T002643_329502_0004",
+      "n_calib": 78457,
+      "correlations": {
+        "D2": {
+          "label": "wrong_reference",
+          "spearman": 0.9959293459902008,
+          "n_compared": 78330
+        },
+        "D3": {
+          "label": "time_misaligned",
+          "spearman": 0.994719242833399,
+          "n_compared": 78330
+        },
+        "D4p": {
+          "label": "fixed_margin_break",
+          "spearman": 0.13587417742834018,
+          "n_compared": 78330
+        },
+        "E": {
+          "label": "random_graph",
+          "spearman": 0.9314983068969279,
+          "n_compared": 78330
+        }
+      },
+      "risk_flags": {
+        "high_corr_with_wrong_reference": true,
+        "high_corr_with_time_misaligned": true,
+        "high_corr_with_random_graph": true,
+        "near_zero_with_fixed_margin": true,
+        "reversed_sign_vs_wrong_reference": false
+      },
+      "risk_level": "HIGH"
+    }
+  }
+}

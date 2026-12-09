@@ -1,0 +1,228 @@
+{
+  "phase": "PREREG-08",
+  "generated_utc": "2026-12-09T17:49:41.547498+00:00",
+  "branch": "p1-nrs-prereg-08",
+  "head": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+  "remote_head": "34755ec2324a4027219ac41565bc1a29a3fef125",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "split_id": "FB_v1.1_90_10",
+  "test_accessed": false,
+  "n_training_runs": 5,
+  "n_h1_runs": 5,
+  "g89": {
+    "status": "PASS",
+    "record": "results/prereg08/g89_split_consistency.json",
+    "n_failed": 0,
+    "n_blocked": 0
+  },
+  "gates": [
+    {
+      "gate": "G94",
+      "name": "formal split decision recorded",
+      "status": "PASS",
+      "evidence": {
+        "owner_decision": "APPROVED_OPTION_A",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "implementation_doc": true
+      }
+    },
+    {
+      "gate": "G95",
+      "name": "data loading and protocol consistency",
+      "status": "PASS",
+      "evidence": {
+        "g89_status": "PASS",
+        "checks_C1_C4": {
+          "C1": "PASS",
+          "C2": "PASS",
+          "C3": "PASS",
+          "C4": "PASS",
+          "C5": "PASS",
+          "C6": "PASS",
+          "C7": "PASS",
+          "C8": "PASS",
+          "C9": "PASS",
+          "C10": "PASS",
+          "C11": "PASS"
+        },
+        "cache_build_all_targets_ok": true
+      }
+    },
+    {
+      "gate": "G96",
+      "name": "five-dataset formal training on 90/10",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ],
+        "n_runs": 5,
+        "runs": {
+          "swat": "prereg08_swat_w128__20261210T002614_693281_0000",
+          "psm": "prereg08_psm_w128__20261210T002635_101825_0001",
+          "msl": "prereg08_msl_w128__20261210T002637_566877_0002",
+          "smap": "prereg08_smap_w128__20261210T002640_345718_0003",
+          "wadi": "prereg08_wadi_w128__20261210T002643_329502_0004"
+        }
+      }
+    },
+    {
+      "gate": "G97",
+      "name": "five-dataset H1 recomputed on the 90% Fit",
+      "status": "PASS",
+      "evidence": {
+        "n_h1": 5,
+        "h1": {
+          "wadi": {
+            "n_fit": 706114,
+            "effective": 5000,
+            "failed": 0
+          },
+          "swat": {
+            "n_fit": 426060,
+            "effective": 5000,
+            "failed": 0
+          },
+          "smap": {
+            "n_fit": 121665,
+            "effective": 5000,
+            "failed": 0
+          },
+          "psm": {
+            "n_fit": 119233,
+            "effective": 5000,
+            "failed": 0
+          },
+          "msl": {
+            "n_fit": 52485,
+            "effective": 5000,
+            "failed": 0
+          }
+        }
+      }
+    },
+    {
+      "gate": "G98",
+      "name": "D/E five real seeds",
+      "status": "PASS",
+      "evidence": {
+        "runs": 5
+      }
+    },
+    {
+      "gate": "G99",
+      "name": "GPU/CPU independent recomputation",
+      "status": "PASS",
+      "evidence": {
+        "all_pass": true,
+        "n_runs": 5,
+        "max_b2_abs_diff": 3.1504292885564666e-06
+      }
+    },
+    {
+      "gate": "G100",
+      "name": "B2 negative-control risk re-audit",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ],
+        "risk_levels": {
+          "swat": "HIGH",
+          "psm": "HIGH",
+          "msl": "HIGH",
+          "smap": "HIGH",
+          "wadi": "HIGH"
+        }
+      }
+    },
+    {
+      "gate": "G101",
+      "name": "multiscale time-scale identifiability",
+      "status": "PASS",
+      "evidence": {
+        "datasets": 5,
+        "selected": {
+          "swat": "T2_15min",
+          "psm": "T4_60min",
+          "msl": "T4_60min",
+          "smap": "NOT_IDENTIFIABLE",
+          "wadi": "T2_15min"
+        }
+      }
+    },
+    {
+      "gate": "G102",
+      "name": "dynamic FPR/FAR research audit",
+      "status": "PASS",
+      "evidence": {
+        "datasets": 5,
+        "test_accessed": false,
+        "arms_present": true
+      }
+    },
+    {
+      "gate": "G103",
+      "name": "Test isolation",
+      "status": "PASS",
+      "evidence": {
+        "n_runs": 5,
+        "n_h1": 5
+      }
+    },
+    {
+      "gate": "G104",
+      "name": "protocol and Git provenance",
+      "status": "PASS",
+      "evidence": {
+        "protocol_unchanged": true,
+        "original_commits_present": true,
+        "master_unchanged": true,
+        "head_descends_from_base": true,
+        "branch": "p1-nrs-prereg-08",
+        "head": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+        "remote_head": "34755ec2324a4027219ac41565bc1a29a3fef125"
+      }
+    },
+    {
+      "gate": "G105",
+      "name": "full regression test suite",
+      "status": "PASS",
+      "evidence": {
+        "tail": "437 passed, 1 skipped in 8.93s"
+      }
+    },
+    {
+      "gate": "G106",
+      "name": "final acceptance report",
+      "status": "PASS",
+      "evidence": {
+        "present": true
+      }
+    }
+  ],
+  "n_gates": 13,
+  "n_failed": 0,
+  "n_blocked": 0,
+  "final_status": "TRAINING_STAGE_COMPLETE_PENDING_CHATGPT_REVIEW",
+  "governance": {
+    "experiment_authorisation": "NOT_GRANTED",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "g18": "BLOCKED_PENDING_OWNER_DECISION",
+    "fpr_margin": null
+  },
+  "blocked": [
+    "formal Test remains NOT_GRANTED; H2-H4 not run",
+    "G18 FPR non-inferiority margin BLOCKED_PENDING_OWNER_DECISION (W5 provides materials only)",
+    "ChatGPT review of the PREREG-08 evidence is pending"
+  ]
+}

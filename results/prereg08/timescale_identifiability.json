@@ -1,0 +1,777 @@
+{
+  "phase": "PREREG-08",
+  "work_package": "W5",
+  "generated_utc": "2026-12-09T16:28:59.163574+00:00",
+  "datasets": {
+    "swat": {
+      "sampling_seconds": 1,
+      "sampling_source": "src/data/specs.py documented_sampling_seconds; canonical arrays carry no timestamps (timestamps_present=False)",
+      "n_calibration_steps": 47340,
+      "normal_duration_seconds": 47340.0,
+      "n_identifiable_scales": 4,
+      "n_total_scales": 14,
+      "scales": [
+        {
+          "timescale": "T1_1min",
+          "scale_seconds": 60,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 60.0,
+          "n_blocks_available": 789,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T2_15min",
+          "scale_seconds": 900,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 900.0,
+          "n_blocks_available": 52,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T3_30min",
+          "scale_seconds": 1800,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1800.0,
+          "n_blocks_available": 26,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T4_60min",
+          "scale_seconds": 3600,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 3600.0,
+          "n_blocks_available": 13,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T5_4h",
+          "scale_seconds": 14400,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 3 independent blocks available (< 4)",
+          "steps_per_scale": 14400.0,
+          "n_blocks_available": 3,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T6_12h",
+          "scale_seconds": 43200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 1 independent blocks available (< 4)",
+          "steps_per_scale": 43200.0,
+          "n_blocks_available": 1,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T7_24h",
+          "scale_seconds": 86400,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 86400.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T8_48h",
+          "scale_seconds": 172800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 172800.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T9_72h",
+          "scale_seconds": 259200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 259200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T10_1week",
+          "scale_seconds": 604800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 604800.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T11_2weeks",
+          "scale_seconds": 1209600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 1209600.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T12_1month",
+          "scale_seconds": 2592000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 2592000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T13_3months",
+          "scale_seconds": 7776000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 7776000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        },
+        {
+          "timescale": "T14_6months",
+          "scale_seconds": 15552000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 15552000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 47340.0
+        }
+      ],
+      "timescale_selection": {
+        "status": "SELECTED",
+        "timescale": "T2_15min",
+        "scale_seconds": 900,
+        "steps_per_scale": 900.0,
+        "n_blocks": 52,
+        "expected_tail": 473.40000000000003,
+        "expected_alarms_per_block": 1.9011406844106462,
+        "alpha": 0.01,
+        "selection_rule": "smallest identifiable scale whose block spans >= 10 samples, has >=10 blocks, expected tail >= 10.0 and expected alarms/block >= 1.0; never the lowest observed FPR",
+        "rejected": [
+          {
+            "timescale": "T1_1min",
+            "reason": "expected alarms/block 0.13 < 1.0"
+          }
+        ]
+      }
+    },
+    "psm": {
+      "sampling_seconds": 60,
+      "sampling_source": "src/data/specs.py documented_sampling_seconds; canonical arrays carry no timestamps (timestamps_present=False)",
+      "n_calibration_steps": 13248,
+      "normal_duration_seconds": 794880.0,
+      "n_identifiable_scales": 8,
+      "n_total_scales": 14,
+      "scales": [
+        {
+          "timescale": "T1_1min",
+          "scale_seconds": 60,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1.0,
+          "n_blocks_available": 13248,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T2_15min",
+          "scale_seconds": 900,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 15.0,
+          "n_blocks_available": 883,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T3_30min",
+          "scale_seconds": 1800,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 30.0,
+          "n_blocks_available": 441,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T4_60min",
+          "scale_seconds": 3600,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 60.0,
+          "n_blocks_available": 220,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T5_4h",
+          "scale_seconds": 14400,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 240.0,
+          "n_blocks_available": 55,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T6_12h",
+          "scale_seconds": 43200,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 720.0,
+          "n_blocks_available": 18,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T7_24h",
+          "scale_seconds": 86400,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1440.0,
+          "n_blocks_available": 9,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T8_48h",
+          "scale_seconds": 172800,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 2880.0,
+          "n_blocks_available": 4,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T9_72h",
+          "scale_seconds": 259200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 3 independent blocks available (< 4)",
+          "steps_per_scale": 4320.0,
+          "n_blocks_available": 3,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T10_1week",
+          "scale_seconds": 604800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 1 independent blocks available (< 4)",
+          "steps_per_scale": 10080.0,
+          "n_blocks_available": 1,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T11_2weeks",
+          "scale_seconds": 1209600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 20160.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T12_1month",
+          "scale_seconds": 2592000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 43200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T13_3months",
+          "scale_seconds": 7776000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 129600.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 794880.0
+        },
+        {
+          "timescale": "T14_6months",
+          "scale_seconds": 15552000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 259200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 794880.0
+        }
+      ],
+      "timescale_selection": {
+        "status": "SELECTED",
+        "timescale": "T4_60min",
+        "scale_seconds": 3600,
+        "steps_per_scale": 60.0,
+        "n_blocks": 220,
+        "expected_tail": 132.48,
+        "expected_alarms_per_block": 1.4492753623188406,
+        "alpha": 0.01,
+        "selection_rule": "smallest identifiable scale whose block spans >= 10 samples, has >=10 blocks, expected tail >= 10.0 and expected alarms/block >= 1.0; never the lowest observed FPR",
+        "rejected": [
+          {
+            "timescale": "T1_1min",
+            "reason": "block spans only 1 samples"
+          },
+          {
+            "timescale": "T2_15min",
+            "reason": "expected alarms/block 0.36 < 1.0"
+          },
+          {
+            "timescale": "T3_30min",
+            "reason": "expected alarms/block 0.72 < 1.0"
+          }
+        ]
+      }
+    },
+    "msl": {
+      "sampling_seconds": 60,
+      "sampling_source": "src/data/specs.py documented_sampling_seconds; canonical arrays carry no timestamps (timestamps_present=False)",
+      "n_calibration_steps": 5832,
+      "normal_duration_seconds": 349920.0,
+      "n_identifiable_scales": 7,
+      "n_total_scales": 14,
+      "scales": [
+        {
+          "timescale": "T1_1min",
+          "scale_seconds": 60,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1.0,
+          "n_blocks_available": 5832,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T2_15min",
+          "scale_seconds": 900,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 15.0,
+          "n_blocks_available": 388,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T3_30min",
+          "scale_seconds": 1800,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 30.0,
+          "n_blocks_available": 194,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T4_60min",
+          "scale_seconds": 3600,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 60.0,
+          "n_blocks_available": 97,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T5_4h",
+          "scale_seconds": 14400,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 240.0,
+          "n_blocks_available": 24,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T6_12h",
+          "scale_seconds": 43200,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 720.0,
+          "n_blocks_available": 8,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T7_24h",
+          "scale_seconds": 86400,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1440.0,
+          "n_blocks_available": 4,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T8_48h",
+          "scale_seconds": 172800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 2 independent blocks available (< 4)",
+          "steps_per_scale": 2880.0,
+          "n_blocks_available": 2,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T9_72h",
+          "scale_seconds": 259200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 1 independent blocks available (< 4)",
+          "steps_per_scale": 4320.0,
+          "n_blocks_available": 1,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T10_1week",
+          "scale_seconds": 604800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 10080.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T11_2weeks",
+          "scale_seconds": 1209600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 20160.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T12_1month",
+          "scale_seconds": 2592000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 43200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T13_3months",
+          "scale_seconds": 7776000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 129600.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 349920.0
+        },
+        {
+          "timescale": "T14_6months",
+          "scale_seconds": 15552000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 259200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 349920.0
+        }
+      ],
+      "timescale_selection": {
+        "status": "SELECTED",
+        "timescale": "T4_60min",
+        "scale_seconds": 3600,
+        "steps_per_scale": 60.0,
+        "n_blocks": 97,
+        "expected_tail": 58.32,
+        "expected_alarms_per_block": 1.2757201646090535,
+        "alpha": 0.01,
+        "selection_rule": "smallest identifiable scale whose block spans >= 10 samples, has >=10 blocks, expected tail >= 10.0 and expected alarms/block >= 1.0; never the lowest observed FPR",
+        "rejected": [
+          {
+            "timescale": "T1_1min",
+            "reason": "block spans only 1 samples"
+          },
+          {
+            "timescale": "T2_15min",
+            "reason": "expected alarms/block 0.32 < 1.0"
+          },
+          {
+            "timescale": "T3_30min",
+            "reason": "expected alarms/block 0.64 < 1.0"
+          }
+        ]
+      }
+    },
+    "smap": {
+      "sampling_seconds": null,
+      "sampling_source": "src/data/specs.py documented_sampling_seconds; canonical arrays carry no timestamps (timestamps_present=False)",
+      "n_calibration_steps": 13518,
+      "normal_duration_seconds": null,
+      "n_identifiable_scales": 0,
+      "n_total_scales": 14,
+      "scales": [
+        {
+          "timescale": "T1_1min",
+          "scale_seconds": 60,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T2_15min",
+          "scale_seconds": 900,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T3_30min",
+          "scale_seconds": 1800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T4_60min",
+          "scale_seconds": 3600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T5_4h",
+          "scale_seconds": 14400,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T6_12h",
+          "scale_seconds": 43200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T7_24h",
+          "scale_seconds": 86400,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T8_48h",
+          "scale_seconds": 172800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T9_72h",
+          "scale_seconds": 259200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T10_1week",
+          "scale_seconds": 604800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T11_2weeks",
+          "scale_seconds": 1209600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T12_1month",
+          "scale_seconds": 2592000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T13_3months",
+          "scale_seconds": 7776000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        },
+        {
+          "timescale": "T14_6months",
+          "scale_seconds": 15552000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "documented sampling interval unavailable",
+          "steps_per_scale": null,
+          "n_blocks_available": null,
+          "available_duration_seconds": null
+        }
+      ],
+      "timescale_selection": {
+        "status": "NOT_IDENTIFIABLE",
+        "reason": "no scale satisfies block resolution / tail / ESS identifiability",
+        "alpha": 0.01,
+        "rejected": []
+      }
+    },
+    "wadi": {
+      "sampling_seconds": 1,
+      "sampling_source": "src/data/specs.py documented_sampling_seconds; canonical arrays carry no timestamps (timestamps_present=False)",
+      "n_calibration_steps": 78457,
+      "normal_duration_seconds": 78457.0,
+      "n_identifiable_scales": 5,
+      "n_total_scales": 14,
+      "scales": [
+        {
+          "timescale": "T1_1min",
+          "scale_seconds": 60,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 60.0,
+          "n_blocks_available": 1307,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T2_15min",
+          "scale_seconds": 900,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 900.0,
+          "n_blocks_available": 87,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T3_30min",
+          "scale_seconds": 1800,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 1800.0,
+          "n_blocks_available": 43,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T4_60min",
+          "scale_seconds": 3600,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 3600.0,
+          "n_blocks_available": 21,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T5_4h",
+          "scale_seconds": 14400,
+          "status": "IDENTIFIABLE",
+          "reason": null,
+          "steps_per_scale": 14400.0,
+          "n_blocks_available": 5,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T6_12h",
+          "scale_seconds": 43200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 1 independent blocks available (< 4)",
+          "steps_per_scale": 43200.0,
+          "n_blocks_available": 1,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T7_24h",
+          "scale_seconds": 86400,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 86400.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T8_48h",
+          "scale_seconds": 172800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 172800.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T9_72h",
+          "scale_seconds": 259200,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 259200.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T10_1week",
+          "scale_seconds": 604800,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 604800.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T11_2weeks",
+          "scale_seconds": 1209600,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 1209600.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T12_1month",
+          "scale_seconds": 2592000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 2592000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T13_3months",
+          "scale_seconds": 7776000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 7776000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        },
+        {
+          "timescale": "T14_6months",
+          "scale_seconds": 15552000,
+          "status": "NOT_IDENTIFIABLE",
+          "reason": "only 0 independent blocks available (< 4)",
+          "steps_per_scale": 15552000.0,
+          "n_blocks_available": 0,
+          "available_duration_seconds": 78457.0
+        }
+      ],
+      "timescale_selection": {
+        "status": "SELECTED",
+        "timescale": "T2_15min",
+        "scale_seconds": 900,
+        "steps_per_scale": 900.0,
+        "n_blocks": 87,
+        "expected_tail": 784.57,
+        "expected_alarms_per_block": 2.2483366896938493,
+        "alpha": 0.01,
+        "selection_rule": "smallest identifiable scale whose block spans >= 10 samples, has >=10 blocks, expected tail >= 10.0 and expected alarms/block >= 1.0; never the lowest observed FPR",
+        "rejected": [
+          {
+            "timescale": "T1_1min",
+            "reason": "expected alarms/block 0.15 < 1.0"
+          }
+        ]
+      }
+    }
+  }
+}

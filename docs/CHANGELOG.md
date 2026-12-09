@@ -663,6 +663,69 @@ G18 仍 BLOCKED；seal 仍 DEFERRED。
 
 ---
 
+## 2026-12-10 — P1-NRS-PREREG-08：切分纠正、五数据集正式重训、H1 重算、动态误报预算研究
+
+**未访问 Test、未运行 H2–H4、未修改协议 YAML/hash、未修改模型/负对照/比较族。**
+**负责人决定：`APPROVED_OPTION_A`（保留 FB v1.1 90/10）。**
+
+### W0 基线快照
+* `results/prereg08/baseline_snapshot.json` + `docs/PREREG_08_BASELINE_SNAPSHOT.md`；
+* 记录 Git/远程、协议 hash、五数据集指纹、PREREG-06/07 运行与 H1、G71–G93、G18、Test 隔离；
+* 历史结果、旧 NPZ/缓存、旧报告全部保留（append-only）。
+
+### W1 切分审计与实现纠正
+* `docs/PREREG_08_SPLIT_DECISION_RECONCILIATION.md`：从 npz 数组头、缓存元数据、运行记录、
+  H1 输入四条独立链还原实际 60/20/20；确认协议/预注册/设计/溯源/指纹清单五处 90/10；
+* `scripts/prereg08_split_audit.py` → `split_audit.json` / `split_decision.json`
+  （负责人 APPROVED_OPTION_A）；
+* 协议驱动切分：`src/protocol.py::protocol_split`（冻结登记表 + 文本校验）、
+  `src/data/splits.py::build_protocol_splits`、`src/data/dataset.py` 默认协议切分
+  （`split_scheme="protocol"`，legacy 路径仅用于历史复现）；缓存键含 split_id + 三个比例；
+* `docs/PREREG_08_SPLIT_IMPLEMENTATION.md`；
+* 五数据集 90/10 缓存：Fit/Calib = 426060/47340、119233/13248、52485/5832、121665/13518、
+  706114/78457，全部与目标/预注册/取整规则一致（`cache_build.json`）。
+
+### W1.5 G89 升级
+* `src/audit/split_consistency.py` 重写为正式执行门 C1–C11（协议、实现、入口、数组边界、
+  run split_id/行数、指纹、H1 输入、同一 Fit、Test 隔离、历史边界）；
+* `scripts/verify_prereg08_g89.py` → `results/prereg08/g89_split_consistency.json`：
+  训练/H1 重算后 **PASS**（C1–C11 全通过）。
+
+### W2 五数据集正式训练
+* `scripts/run_prereg08_training.py`，五个 `prereg08_*` run（GPU RTX 5080）；
+* 19 组、D/E 五真实 Seed 42–46、多尺度 32/128/512、H3/H4 融合；无 Val；
+* 运行记录新增 `split_id/fit_rows/calibration_rows/test_rows/data_sha256/torch_version`；
+* `docs/PREREG_08_TRAINING_REPORT.md`、`training_summary.json`。
+
+### W3 H1 重算
+* 五数据集在 90% Fit 上重算（5000/5000，seed 2027，分母 5001，0 失败，p 均为 2.0e-4）：
+  SWaT 0.6117 / PSM 0.8186 / MSL 0.5157 / SMAP 0.6515 / WADI 0.6649；
+* 新增 `h1_shift_table` 与 `h1_parallel.py`；记录 input Fit SHA-256 与 shift 表 SHA-256；
+* `docs/PREREG_08_H1_REPORT.md`、`h1_summary.json`。
+
+### W4 科学审计
+* 独立复算 5/5 PASS（GPU/CPU B2 max abs diff 3.15e-6；融合复算 max diff 0）；
+* B2 风险重审：90/10 下 B2 仍与 D2/D3/E 高相关（SMAP 仍反向），D4′ 近 0；
+  **未修改 B2/负对照/比较族**；`docs/PREREG_08_B2_SCIENTIFIC_RISK.md`。
+
+### W5 动态误报预算研究（探索性）
+* `src/evaluation/multiscale_fpr.py`：告警事件合并、FPR/FAR、ESS、尾部可识别性、
+  单侧上界、阈值 CI、drift、14 时间尺度可识别性、选择规则、固定/滚动/工况感知三臂；
+* 结果：SMAP 无采样间隔 → 全尺度 NOT_IDENTIFIABLE；SWaT 15 min、PSM/MSL 60 min、WADI 15 min；
+  固定阈值与滚动校准事件率不同；工况感知臂 NOT_IDENTIFIABLE（无标签，未虚构）；
+* `docs/PREREG_08_MULTISCALE_FPR_DESIGN.md`、`PREREG_08_ADAPTIVE_CALIBRATION_AUDIT.md`、
+  `PREREG_08_FPR_DECISION_MATERIAL.md`（G18/margin 未改）。
+
+### W6/W7 准入与验收
+* `docs/PREREG_08_TEST_READINESS.md`：9 项准入条件中 7 项满足，G18 与 ChatGPT 复审未完成；
+* `scripts/verify_prereg08.py` → `results/prereg08/acceptance.json`：
+  **G89 PASS + G94–G106 全 PASS**，`final_status = TRAINING_STAGE_COMPLETE_PENDING_CHATGPT_REVIEW`；
+* 新增 7 个 PREREG-08 测试文件；`pytest tests` = **437 passed / 1 skipped**；
+* 治理未变：`experiment_authorisation=NOT_GRANTED`、`seal_status=DEFERRED_PENDING_REVIEW`、
+  `G18=BLOCKED_PENDING_OWNER_DECISION`、`margin=null`、Test 未访问、H2–H4 未运行。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

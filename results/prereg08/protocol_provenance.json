@@ -1,0 +1,130 @@
+{
+  "phase": "PREREG-08",
+  "generated_utc": "2026-12-09T17:49:31.671646+00:00",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "protocol_yaml_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089",
+  "protocol_unchanged_from_prereg07": true,
+  "base_head": "7645fd2ace6a462f5d2c38234191fcb6b7b0d1d2",
+  "branch": "p1-nrs-prereg-08",
+  "head": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+  "remote_head": "34755ec2324a4027219ac41565bc1a29a3fef125",
+  "original_commits_present": true,
+  "master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+  "master_unchanged": true,
+  "head_descends_from_base": true,
+  "runs": {
+    "swat": {
+      "run_id": "prereg08_swat_w128__20261210T002614_693281_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "split_id": "FB_v1.1_90_10",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+          "test_sha256": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+          "label_sha256": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+        },
+        "processed_npz": "swat_0d9e97762d59c0f1.npz",
+        "processed_npz_sha256": "ce838de74b8a1abc080b447ecf750f2190881195cb815e1141a71ea0f60643a0"
+      }
+    },
+    "psm": {
+      "run_id": "prereg08_psm_w128__20261210T002635_101825_0001",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "split_id": "FB_v1.1_90_10",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+          "test_sha256": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+          "label_sha256": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+        },
+        "processed_npz": "psm_cd864cfe6f55091d.npz",
+        "processed_npz_sha256": "ba8e38aab86b9208264d95903123467e2df6018682efc59ad70b5ddd326135f4"
+      }
+    },
+    "msl": {
+      "run_id": "prereg08_msl_w128__20261210T002637_566877_0002",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "split_id": "FB_v1.1_90_10",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+          "test_sha256": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+          "label_sha256": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+        },
+        "processed_npz": "msl_da9889a54fa5f933.npz",
+        "processed_npz_sha256": "8b746ff50274d9afc8cd6c09d9065e724ba0c674c983832f4df0c3468498e97c"
+      }
+    },
+    "smap": {
+      "run_id": "prereg08_smap_w128__20261210T002640_345718_0003",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "split_id": "FB_v1.1_90_10",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+          "test_sha256": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+          "label_sha256": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+        },
+        "processed_npz": "smap_b1d21e74b8f29cee.npz",
+        "processed_npz_sha256": "9baf7eee96036913f80ce8ba2342679e8349ab12dade2c29bd9bf4addd8a2cd0"
+      }
+    },
+    "wadi": {
+      "run_id": "prereg08_wadi_w128__20261210T002643_329502_0004",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "split_id": "FB_v1.1_90_10",
+      "data_sha256": {
+        "raw": {
+          "train_sha256": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+          "test_sha256": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6",
+          "label_sha256": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6"
+        },
+        "processed_npz": "wadi_7e9ae71127ef2885.npz",
+        "processed_npz_sha256": "05c68165bf96eb6b2b8c7615845d68d51a4ec66c9bcda853b7d5dda6b480c057"
+      }
+    }
+  },
+  "h1_runs": {
+    "wadi": {
+      "run_id": "prereg08_h1_wadi__20261210T002814_068278_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "input_fit_sha256": "a42f93e2d5f3f075ab77868b4ddd18800effdf3aba43e6f5f7fbcdf8ff492d6f",
+      "shift_table_sha256": "4ad5532440adbf5ac6a8bde4c529521631aa3b6e5bd3ca8fc630a40ab3d78ca5"
+    },
+    "swat": {
+      "run_id": "prereg08_h1_swat__20261210T013119_666945_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "input_fit_sha256": "05e91431ad255ef46f68f55b278a0f166a1388a7283b6af4c7b345cef75814be",
+      "shift_table_sha256": "248dd6184ad05e97518bd6cd54964e204761b5e1fddd3dd0981f77fa698b9dad"
+    },
+    "smap": {
+      "run_id": "prereg08_h1_smap__20261210T014611_186618_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "input_fit_sha256": "cd995e12c0a4204d4bc42ca6eb292dcf2b9457d0cb233babdc53959db9eb369a",
+      "shift_table_sha256": "479e942f25f2b43d44e426e421603346b2146c1ff1e5793516a74a3d6a13533f"
+    },
+    "psm": {
+      "run_id": "prereg08_h1_psm__20261210T014125_255068_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "input_fit_sha256": "100575aa6ccdff201bb8d67b304213bd8770a6a45ee09b8502c59e6053bee58a",
+      "shift_table_sha256": "11411cf9cc0d4db13e7a1278083569cdfbac792258ddb545cc110e174c5de7cf"
+    },
+    "msl": {
+      "run_id": "prereg08_h1_msl__20261210T014334_604735_0000",
+      "git_commit": "1992c799f4bc8ec832526de5fdfb4d478006de48",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "input_fit_sha256": "eb21d61f506ae818a0f17a8d59d6ff74082257b2309408ff2516b0d8101eb69f",
+      "shift_table_sha256": "aff03ec1059536bf1c52dafa02d17aed838fd5adb3a41b5c5eb238bdb1ef8c3d"
+    }
+  }
+}
