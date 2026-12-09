@@ -601,7 +601,7 @@ G18 仍 BLOCKED；seal 仍 DEFERRED。
 ### 训练覆盖补齐（W2）
 * SMAP 与 WADI 在 RTX 5080 上完成 19 组、多尺度、五 Seed 负对照训练运行；
 * WADI 的 B1 设计矩阵约 7.6 GB，改为分块 Gram 累加（数学等价），训练 130 s 完成；
-* H1：SWaT/PSM/MSL/SMAP 串行完成；WADI 用同一 shift 表并行执行（8 进程）完成，5000/5000 有效。
+* H1：SWaT/PSM/MSL/SMAP 串行完成；WADI 用同一 shift 表在线程池中并行执行（8 workers，单进程）完成，5000/5000 有效。
 
 ### 五数据集诊断与 B2 风险（W3）
 * 五数据集统一比较表（`five_dataset_comparison.csv`）与 B2 诊断 JSON；
@@ -615,6 +615,51 @@ G18 仍 BLOCKED；seal 仍 DEFERRED。
 
 ### 状态
 `TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION`（若全部 gate 通过）；Test 仍未授权。
+
+---
+
+## 2026-12-09 — P1-NRS-PREREG-07-FINAL-AUDIT：最终准入核验
+
+**未访问 Test、未重训、未重跑 H1、未修改协议/模型/负对照/比较族/历史记录。**
+
+### W0/W4 — 快照与 Git 溯源
+* `results/prereg07/final_audit_baseline.json` + `scripts/prereg07_final_audit_snapshot.py`；
+  记录审计起点 HEAD `71b3359`、远程引用、30 个关键文件 SHA-256、治理状态、已有 G71–G88、Test 隔离；
+* `docs/PREREG_07_FINAL_AUDIT_BASELINE.md`、`docs/PREREG_07_GIT_PROVENANCE_AUDIT.md`；
+* 明确区分 `4823c53`（实验结果）/ `89702c6`（验收证据）/ `71b3359`（最终文档）三类提交。
+
+### W1 — P0 数据切分来源审计（关键发现）
+* 发现冻结协议与预注册声明 **FB v1.1 90/10**，而实现（`src/data/splits.py` 默认 0.6/0.2）与
+  PREREG-06/07 全部训练/H1 运行实际使用 **60/20/20**；
+* `scripts/prereg07_final_split_audit.py` 生成 `results/prereg07/split_provenance_audit.{csv,json}`（34 行矩阵）；
+* `docs/PREREG_07_SPLIT_PROVENANCE_AUDIT.md`、`docs/PREREG_07_SPLIT_DECISION_REQUEST.md`
+  （`OWNER_DECISION = PENDING`，不替负责人选择切分）。
+
+### W2 — 新增 G89 协议切分一致性门
+* `src/audit/split_consistency.py`（纯函数规则库，C1–C10）、`scripts/verify_prereg07_g89.py`；
+* `tests/test_protocol_split_consistency.py`（14 项：协议/代码不一致、运行覆盖、缓存键缺切分、
+  记录缺字段 BLOCKED、同键不同切分、历史协议混用、正确配置 PASS 等）；
+* `results/prereg07/g89_split_consistency.json`：**FAIL**（C2/C4/C8 FAIL；C5/C6 BLOCKED）。
+
+### W3 — WADI H1 执行方式审计
+* `docs/PREREG_07_WADI_H1_EXECUTION_AUDIT.md`：确认 `thread_pool`、8 workers、shift 表=串行、
+  5000/5000、0 失败、seed 2027、分母 5001；**不重跑**；
+* `docs/PREREG_07_TRAINING_REPORT.md` 与本文档 W2 段的“多进程/8 进程”表述更正为“线程池”。
+
+### W5/W6 — 决策材料与授权申请
+* `docs/PREREG_07_FPR_OWNER_DECISION.md`（四指标、冻结统计方法、空白决策块；`margin = null`）；
+* `docs/PREREG_07_FINAL_TEST_AUTHORIZATION_REQUEST.md`（申请非授权；G89 FAIL 列为首个未就绪项）。
+
+### W7 — 最终验收 G89–G93
+* `scripts/verify_prereg07_final_audit.py` + `results/prereg07/final_audit_acceptance.json`；
+* G89 **FAIL**、G90 **PASS**、G91 **PASS**、G92 **PASS**（材料完整）、G93 **PASS**（申请完整）；
+* 原有 G71–G88（`results/prereg07/acceptance.json`）原样保留，不重写；
+* `docs/PREREG_07_FINAL_AUDIT_REPORT.md`。
+
+### 状态
+`TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED`（切分冲突未解决，见决策请求）；Test 未授权、H2–H4 未运行；
+`experiment_authorisation = NOT_GRANTED`、`seal_status = DEFERRED_PENDING_REVIEW`、
+`G18 = BLOCKED_PENDING_OWNER_DECISION`、`margin = null` 均未改变。
 
 ---
 
