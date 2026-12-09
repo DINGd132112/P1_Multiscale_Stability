@@ -1,4 +1,4 @@
-"""Dataset identity specifications for SWaT / PSM / MSL.
+"""Dataset identity specifications for SWaT / PSM / MSL / SMAP / WADI.
 
 Identity is verified from *content* (column-name structure, row counts, label length),
 never from the file name alone.
@@ -41,6 +41,12 @@ class DatasetSpec:
     #: expected official test row count (used as an identity assertion, not a filter)
     expected_rows: Dict[str, int] = field(default_factory=dict)
     notes: str = ""
+    #: column to drop from the feature frame because it is a timestamp (WADI only)
+    timestamp_column: Optional[str] = None
+    #: when the label is embedded in the official test CSV, its column name (WADI only)
+    label_in_test_column: Optional[str] = None
+    #: additional non-feature columns to drop after cleaning (empty for the original three)
+    drop_columns: tuple = ()
 
     @property
     def raw_dir(self) -> Path:
@@ -136,9 +142,58 @@ SPECS: Dict[str, DatasetSpec] = {
         expected_rows={"train": 58317, "test": 73729},
         notes="Test split contains large transients (documented in the quality audit).",
     ),
+    "smap": DatasetSpec(
+        name="smap",
+        display_name="SMAP",
+        rel_dir="smap",
+        train_file="train.csv",
+        test_file="test.csv",
+        label_file="test_label.csv",
+        expected_n_features=25,
+        column_pattern=r"^col_\d+$",
+        documented_sampling_seconds=None,
+        provenance=(
+            "NASA Soil Moisture Active Passive telemetry distributed via the Telemanom "
+            "release; 25 anonymised col_0..col_24 channels; train/test CSV without timestamps"
+        ),
+        warmup_drop_rows=0,
+        warmup_rationale="No start-up trim is applied to SMAP in the frozen data protocol.",
+        expected_rows={"train": 135183, "test": 427617},
+        notes=(
+            "The official train split has one constant column (col_16 in the local canonical "
+            "metadata); the causal imputer/standardiser keep it constant and the relationship "
+            "estimators treat a constant column as zero relationship."
+        ),
+    ),
+    "wadi": DatasetSpec(
+        name="wadi",
+        display_name="WADI",
+        rel_dir="wadi_official/WADI",
+        train_file="WADI_train.csv",
+        test_file="WADI_test.csv",
+        label_file="WADI_test.csv",
+        expected_n_features=127,
+        column_pattern=r"^[0-9A-Za-z_]+$",
+        documented_sampling_seconds=1,
+        provenance=(
+            "iTrust Water Distribution testbed official 14-day release; 127 sensor/actuator "
+            "channels; the official test CSV contains an embedded binary label column and both "
+            "files contain a datetime column"
+        ),
+        warmup_drop_rows=0,
+        warmup_rationale="No start-up trim is applied to WADI in the frozen data protocol.",
+        expected_rows={"train": 784571, "test": 172803},
+        notes=(
+            "Missing sensor cells are preserved as NaN and imputed causally (forward fill, then "
+            "train median) by the frozen P1 preprocessing; the embedded label column and the "
+            "datetime column are dropped from the feature matrix."
+        ),
+        timestamp_column="datetime",
+        label_in_test_column="label",
+    ),
 }
 
-DATASET_NAMES = ["swat", "psm", "msl"]
+DATASET_NAMES = ["swat", "psm", "msl", "smap", "wadi"]
 
 
 def get_spec(name: str) -> DatasetSpec:

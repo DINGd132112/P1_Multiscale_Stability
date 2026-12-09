@@ -1,0 +1,522 @@
+{
+  "phase": "PREREG-07",
+  "datasets": {
+    "smap": {
+      "dataset": "smap",
+      "display_name": "SMAP",
+      "raw_dir": "D:\\第三篇论文\\data\\raw\\smap",
+      "raw_files": {
+        "train": "D:\\第三篇论文\\data\\raw\\smap\\train.csv",
+        "test": "D:\\第三篇论文\\data\\raw\\smap\\test.csv",
+        "label": "D:\\第三篇论文\\data\\raw\\smap\\test_label.csv"
+      },
+      "raw_sha256": {
+        "train": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+        "test": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+        "label": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+      },
+      "raw_identity": {
+        "dataset": "smap",
+        "n_features": 25,
+        "train_rows_raw": 135183,
+        "test_rows": 427617,
+        "n_positive": 54696,
+        "warmup_drop_rows": 0,
+        "columns": [
+          "col_0",
+          "col_1",
+          "col_2",
+          "col_3",
+          "col_4",
+          "col_5",
+          "col_6",
+          "col_7",
+          "col_8",
+          "col_9",
+          "col_10",
+          "col_11",
+          "col_12",
+          "col_13",
+          "col_14",
+          "col_15",
+          "col_16",
+          "col_17",
+          "col_18",
+          "col_19",
+          "col_20",
+          "col_21",
+          "col_22",
+          "col_23",
+          "col_24"
+        ],
+        "column_names_identical_train_test": true,
+        "column_names_need_stripping": true,
+        "timestamps_present": false,
+        "labels_embedded_in_test": false,
+        "aux_columns_removed": []
+      },
+      "identity_checks": [
+        {
+          "check": "train_rows == 135183",
+          "ok": true,
+          "actual": 135183,
+          "expected": 135183
+        },
+        {
+          "check": "test_rows == 427617",
+          "ok": true,
+          "actual": 427617,
+          "expected": 427617
+        },
+        {
+          "check": "n_features == 25",
+          "ok": true,
+          "actual": 25,
+          "expected": 25
+        }
+      ],
+      "train_audit": {
+        "rows": 135183,
+        "cols": 25,
+        "n_nan": 0,
+        "n_posinf": 0,
+        "n_neginf": 0,
+        "finite_fraction": 1.0,
+        "constant_columns": [
+          16
+        ],
+        "duplicate_rows_sampled": null,
+        "absmax": 1.0
+      },
+      "test_audit": {
+        "rows": 427617,
+        "cols": 25,
+        "n_nan": 0,
+        "n_posinf": 0,
+        "n_neginf": 0,
+        "finite_fraction": 1.0,
+        "constant_columns": [],
+        "duplicate_rows_sampled": null,
+        "absmax": 1.0
+      },
+      "labels": {
+        "n": 427617,
+        "n_positive": 54696,
+        "rate": 0.12790885301566587,
+        "sha256": "08f0e4a1bdd85829b1690c162465556b7a26a79ed37cf92817f16d9902b15586"
+      },
+      "split_definition": {
+        "fit_frac": 0.6,
+        "val_frac": 0.2,
+        "source": "src/data/splits.py::build_splits (same implementation as SWaT/PSM/MSL)"
+      },
+      "canonical_crosscheck": {
+        "canonical_meta_exists": true,
+        "canonical_version": "telemanom release (2018); local copy dated 2021-01-21",
+        "canonical_rows": {
+          "train": [
+            135183,
+            25
+          ],
+          "test": [
+            427617,
+            25
+          ]
+        },
+        "raw_hash_match": {
+          "train": true,
+          "test": true,
+          "label": true
+        },
+        "label_representation": "embedded label column in the official test CSV; canonical label_sha256 is null, so elementwise comparison is used instead",
+        "label_values_match": true,
+        "label_value_mismatches": 0,
+        "label_stats": {
+          "0": 372921,
+          "1": 54696
+        }
+      },
+      "prepared": {
+        "cache_file": "smap_283a88e0805baa35.npz",
+        "cache_hit": true,
+        "fit_rows": 81110,
+        "val_rows": 27037,
+        "calib_rows": 27036,
+        "test_rows": 427617,
+        "n_features": 25,
+        "split": {
+          "fit": {
+            "start": 0,
+            "stop": 81110,
+            "n_rows": 81110
+          },
+          "val": {
+            "start": 81110,
+            "stop": 108147,
+            "n_rows": 27037
+          },
+          "calib": {
+            "start": 108147,
+            "stop": 135183,
+            "n_rows": 27036
+          },
+          "test": {
+            "start": 0,
+            "stop": 427617,
+            "n_rows": 427617,
+            "official_split": true
+          },
+          "n_train_effective": 135183,
+          "warmup_drop": 0,
+          "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+        },
+        "n_test_positive": 54696,
+        "test_label_rate": 0.12790885301566587,
+        "X_fit_sha256": "a6090be631330c36e9ceed87afd89310e00eba40be09f7c17240b30293cf30b9",
+        "X_val_sha256": "de369e2ad6aec776e1c0a2980483d3c91626b8e42641a32e292509988ddc48bb",
+        "X_calib_sha256": "311020019b45c589a64402465ca929fbd3f6ac3aa62c04f671fb9e081169a68f"
+      },
+      "processed_sha256": "7c70af7783adf6b83dddbbd677a8b02c9ec60a55de9f99aa41cc63b6062060ef",
+      "processed_size_bytes": 642030
+    },
+    "wadi": {
+      "dataset": "wadi",
+      "display_name": "WADI",
+      "raw_dir": "D:\\第三篇论文\\data\\raw\\wadi_official\\WADI",
+      "raw_files": {
+        "train": "D:\\第三篇论文\\data\\raw\\wadi_official\\WADI\\WADI_train.csv",
+        "test": "D:\\第三篇论文\\data\\raw\\wadi_official\\WADI\\WADI_test.csv",
+        "label": "D:\\第三篇论文\\data\\raw\\wadi_official\\WADI\\WADI_test.csv"
+      },
+      "raw_sha256": {
+        "train": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+        "test": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6",
+        "label": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6"
+      },
+      "raw_identity": {
+        "dataset": "wadi",
+        "n_features": 127,
+        "train_rows_raw": 784571,
+        "test_rows": 172803,
+        "n_positive": 9977,
+        "warmup_drop_rows": 0,
+        "columns": [
+          "1_AIT_001_PV",
+          "1_AIT_002_PV",
+          "1_AIT_003_PV",
+          "1_AIT_004_PV",
+          "1_AIT_005_PV",
+          "1_FIT_001_PV",
+          "1_LS_001_AL",
+          "1_LS_002_AL",
+          "1_LT_001_PV",
+          "1_MV_001_STATUS",
+          "1_MV_002_STATUS",
+          "1_MV_003_STATUS",
+          "1_MV_004_STATUS",
+          "1_P_001_STATUS",
+          "1_P_002_STATUS",
+          "1_P_003_STATUS",
+          "1_P_004_STATUS",
+          "1_P_005_STATUS",
+          "1_P_006_STATUS",
+          "2_DPIT_001_PV",
+          "2_FIC_101_CO",
+          "2_FIC_101_PV",
+          "2_FIC_101_SP",
+          "2_FIC_201_CO",
+          "2_FIC_201_PV",
+          "2_FIC_201_SP",
+          "2_FIC_301_CO",
+          "2_FIC_301_PV",
+          "2_FIC_301_SP",
+          "2_FIC_401_CO",
+          "2_FIC_401_PV",
+          "2_FIC_401_SP",
+          "2_FIC_501_CO",
+          "2_FIC_501_PV",
+          "2_FIC_501_SP",
+          "2_FIC_601_CO",
+          "2_FIC_601_PV",
+          "2_FIC_601_SP",
+          "2_FIT_001_PV",
+          "2_FIT_002_PV",
+          "2_FIT_003_PV",
+          "2_FQ_101_PV",
+          "2_FQ_201_PV",
+          "2_FQ_301_PV",
+          "2_FQ_401_PV",
+          "2_FQ_501_PV",
+          "2_FQ_601_PV",
+          "2_LS_001_AL",
+          "2_LS_002_AL",
+          "2_LS_101_AH",
+          "2_LS_101_AL",
+          "2_LS_201_AH",
+          "2_LS_201_AL",
+          "2_LS_301_AH",
+          "2_LS_301_AL",
+          "2_LS_401_AH",
+          "2_LS_401_AL",
+          "2_LS_501_AH",
+          "2_LS_501_AL",
+          "2_LS_601_AH",
+          "2_LS_601_AL",
+          "2_LT_001_PV",
+          "2_LT_002_PV",
+          "2_MCV_007_CO",
+          "2_MCV_101_CO",
+          "2_MCV_201_CO",
+          "2_MCV_301_CO",
+          "2_MCV_401_CO",
+          "2_MCV_501_CO",
+          "2_MCV_601_CO",
+          "2_MV_001_STATUS",
+          "2_MV_002_STATUS",
+          "2_MV_003_STATUS",
+          "2_MV_004_STATUS",
+          "2_MV_005_STATUS",
+          "2_MV_006_STATUS",
+          "2_MV_009_STATUS",
+          "2_MV_101_STATUS",
+          "2_MV_201_STATUS",
+          "2_MV_301_STATUS",
+          "2_MV_401_STATUS",
+          "2_MV_501_STATUS",
+          "2_MV_601_STATUS",
+          "2_P_001_STATUS",
+          "2_P_002_STATUS",
+          "2_P_003_SPEED",
+          "2_P_003_STATUS",
+          "2_P_004_SPEED",
+          "2_P_004_STATUS",
+          "2_PIC_003_CO",
+          "2_PIC_003_PV",
+          "2_PIC_003_SP",
+          "2_PIT_001_PV",
+          "2_PIT_002_PV",
+          "2_PIT_003_PV",
+          "2_SV_101_STATUS",
+          "2_SV_201_STATUS",
+          "2_SV_301_STATUS",
+          "2_SV_401_STATUS",
+          "2_SV_501_STATUS",
+          "2_SV_601_STATUS",
+          "2A_AIT_001_PV",
+          "2A_AIT_002_PV",
+          "2A_AIT_003_PV",
+          "2A_AIT_004_PV",
+          "2B_AIT_001_PV",
+          "2B_AIT_002_PV",
+          "2B_AIT_003_PV",
+          "2B_AIT_004_PV",
+          "3_AIT_001_PV",
+          "3_AIT_002_PV",
+          "3_AIT_003_PV",
+          "3_AIT_004_PV",
+          "3_AIT_005_PV",
+          "3_FIT_001_PV",
+          "3_LS_001_AL",
+          "3_LT_001_PV",
+          "3_MV_001_STATUS",
+          "3_MV_002_STATUS",
+          "3_MV_003_STATUS",
+          "3_P_001_STATUS",
+          "3_P_002_STATUS",
+          "3_P_003_STATUS",
+          "3_P_004_STATUS",
+          "LEAK_DIFF_PRESSURE",
+          "PLANT_START_STOP_LOG",
+          "TOTAL_CONS_REQUIRED_FLOW"
+        ],
+        "column_names_identical_train_test": true,
+        "column_names_need_stripping": true,
+        "timestamps_present": true,
+        "labels_embedded_in_test": true,
+        "aux_columns_removed": [
+          "datetime",
+          "label"
+        ]
+      },
+      "identity_checks": [
+        {
+          "check": "train_rows == 784571",
+          "ok": true,
+          "actual": 784571,
+          "expected": 784571
+        },
+        {
+          "check": "test_rows == 172803",
+          "ok": true,
+          "actual": 172803,
+          "expected": 172803
+        },
+        {
+          "check": "n_features == 127",
+          "ok": true,
+          "actual": 127,
+          "expected": 127
+        }
+      ],
+      "train_audit": {
+        "rows": 784571,
+        "cols": 127,
+        "n_nan": 3138318,
+        "n_posinf": 0,
+        "n_neginf": 0,
+        "finite_fraction": 0.9685035957812222,
+        "constant_columns": [
+          6,
+          7,
+          10,
+          11,
+          14,
+          16,
+          18,
+          63,
+          70,
+          71,
+          73,
+          74,
+          76,
+          88,
+          91,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          115,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          125
+        ],
+        "duplicate_rows_sampled": null,
+        "absmax": 8293.78
+      },
+      "test_audit": {
+        "rows": 172803,
+        "cols": 127,
+        "n_nan": 691458,
+        "n_posinf": 0,
+        "n_neginf": 0,
+        "finite_fraction": 0.9684927276661727,
+        "constant_columns": [
+          6,
+          7,
+          14,
+          16,
+          70,
+          71,
+          73,
+          74,
+          76,
+          88,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          109,
+          115,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          125
+        ],
+        "duplicate_rows_sampled": null,
+        "absmax": 8279.1
+      },
+      "labels": {
+        "n": 172803,
+        "n_positive": 9977,
+        "rate": 0.0577362661527867,
+        "sha256": "5c297e021d80f8552d6fed6483f4c60b340074b6512e55137990e08f3f088d94"
+      },
+      "split_definition": {
+        "fit_frac": 0.6,
+        "val_frac": 0.2,
+        "source": "src/data/splits.py::build_splits (same implementation as SWaT/PSM/MSL)"
+      },
+      "canonical_crosscheck": {
+        "canonical_meta_exists": true,
+        "canonical_version": "WADI A1/A2 release (WADI_train.csv / WADI_test.csv, Oct 2017)",
+        "canonical_rows": {
+          "train": [
+            784571,
+            127
+          ],
+          "test": [
+            172803,
+            127
+          ]
+        },
+        "raw_hash_match": {
+          "train": true,
+          "test": true,
+          "label": null
+        },
+        "label_representation": "embedded label column in the official test CSV; canonical label_sha256 is null, so elementwise comparison is used instead",
+        "label_values_match": true,
+        "label_value_mismatches": 0,
+        "label_stats": {
+          "0": 162826,
+          "1": 9977
+        }
+      },
+      "prepared": {
+        "cache_file": "wadi_ef807175220a024f.npz",
+        "cache_hit": true,
+        "fit_rows": 470743,
+        "val_rows": 156914,
+        "calib_rows": 156914,
+        "test_rows": 172803,
+        "n_features": 127,
+        "split": {
+          "fit": {
+            "start": 0,
+            "stop": 470743,
+            "n_rows": 470743
+          },
+          "val": {
+            "start": 470743,
+            "stop": 627657,
+            "n_rows": 156914
+          },
+          "calib": {
+            "start": 627657,
+            "stop": 784571,
+            "n_rows": 156914
+          },
+          "test": {
+            "start": 0,
+            "stop": 172803,
+            "n_rows": 172803,
+            "official_split": true
+          },
+          "n_train_effective": 784571,
+          "warmup_drop": 0,
+          "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+        },
+        "n_test_positive": 9977,
+        "test_label_rate": 0.0577362661527867,
+        "X_fit_sha256": "2ee07c2a685ac55012a40b0db48edb9867a067fa3e553b2c1551baf3578f3ea5",
+        "X_val_sha256": "16b13eaa7b1245cc0988ebc4ff3e7d9aba925cc0cac832ceb830c94ac6709572",
+        "X_calib_sha256": "4d1c5a8227c0fcfb84f28531250acf4fd8d615e293f60050e3bafc13002ce284"
+      },
+      "processed_sha256": "f04aa452d3baeea879845fd6450c268f75819947dadb190c2f6fb88590a7b518",
+      "processed_size_bytes": 22583893
+    }
+  }
+}

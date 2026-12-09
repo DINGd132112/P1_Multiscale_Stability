@@ -7,5 +7,10 @@
   "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/psm/test_label.csv|263530|1794061081": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7",
   "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/train.csv|6908284|1794061081": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
   "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/test.csv|8781394|1794061081": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
-  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/test_label.csv|221197|1794061081": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/msl/test_label.csv|221197|1794061081": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/smap/train.csv|7793719|1794061081": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/smap/test.csv|24778890|1794061081": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/smap/test_label.csv|1282861|1794061081": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/wadi_official/WADI/WADI_train.csv|587132800|1678510207": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+  "D:/\u7b2c\u4e09\u7bc7\u8bba\u6587/data/raw/wadi_official/WADI/WADI_test.csv|150917261|1678510255": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6"
 }
