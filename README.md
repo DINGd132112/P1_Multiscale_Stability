@@ -63,6 +63,13 @@ python scripts/w17_verify.py                  # 24 artefacts + 23 numeric checks
 # W1.7-R — independent review (read-only on W1.7 and on the full-baseline project)
 python reports/w1_7_review/scripts/run_all_reviews.py     # R1..R5 + verification
 python -m pytest tests/test_w17_review.py -o addopts=""   # 16 review tests
+
+# P1-NRS-PREREG-01 — Paper 1 preregistration (no training)
+python scripts/audit_environment_prereg.py    # non-destructive environment audit
+python scripts/build_data_fingerprints.py     # canonical data fingerprints + split boundaries
+python scripts/validate_protocol.py           # sealed protocol: fields / consistency / hash
+python scripts/validate_data.py               # data fingerprints / splits / label integrity
+python scripts/verify_preregistration.py      # G0-G5 acceptance evidence (14 checks)
 ```
 
 Everything is written under `results/`; raw data is only ever read.
@@ -87,6 +94,7 @@ audits. Changes made after inspecting test results are prohibited.
 | W1 | **PASS** | `docs/W0_W1_ACCEPTANCE.md` |
 | W1.7 | **PASS** — calibration-transfer diagnosis complete | `docs/W1.7_ACCEPTANCE.md`, `docs/W1.7_CALIBRATION_TRANSFER_DIAGNOSIS.md` |
 | W1.7-R | **PASS_WITH_LIMITATIONS** — independent review of W1.7 | `docs/W1_7_REVIEW_ACCEPTANCE.md`, `docs/W1_7_REVIEW_SUPPLEMENT.md` |
+| P1-NRS-PREREG-01 | **PAPER1_PREREGISTRATION_READY** — preregistration, no experiments authorised | `docs/ACCEPTANCE_REPORT.md`, `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md` |
 | SWaT / PSM / MSL | CONFIRMED / CONFIRMED / CONFIRMED | `data/manifests/dataset_versions.json` |
 | GPU | RTX 5080, 15.92 GB, CUDA available, matmul + autograd verified | `results/audit/environment.json` |
 | baselines | 6/6 interface PASS, 1 declared non-online (PyPOTS) | `results/audit/w1_baseline_interface.json` |

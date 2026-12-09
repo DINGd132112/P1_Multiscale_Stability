@@ -1,0 +1,169 @@
+{
+  "protocol_file": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.yaml",
+  "protocol_version": "p1-nrs-prereg-v1.0.0",
+  "protocol_hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+  "sealed": null,
+  "checks": [
+    {
+      "check": "required fields present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "primary FPR is inside the target grid",
+      "ok": true,
+      "detail": {
+        "primary": 0.01,
+        "targets": [
+          0.001,
+          0.005,
+          0.01,
+          0.02,
+          0.05
+        ]
+      }
+    },
+    {
+      "check": "target FPRs ascending and in (0,1)",
+      "ok": true,
+      "detail": [
+        0.001,
+        0.005,
+        0.01,
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "check": "five datasets declared",
+      "ok": true,
+      "detail": [
+        "msl",
+        "smap",
+        "psm",
+        "swat",
+        "wadi"
+      ]
+    },
+    {
+      "check": "declared datasets match the fingerprint manifest",
+      "ok": true,
+      "detail": {
+        "declared": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ],
+        "fingerprints": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ]
+      }
+    },
+    {
+      "check": "split arithmetic matches the 90/10 rule for all datasets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "executing loader uses fit_ratio=0.9 for all datasets",
+      "ok": true,
+      "detail": {
+        "msl": 0.9,
+        "smap": 0.9,
+        "psm": 0.9,
+        "swat": 0.9,
+        "wadi": 0.9
+      }
+    },
+    {
+      "check": "relationship span grid ascending positive",
+      "ok": true,
+      "detail": [
+        32,
+        128,
+        512
+      ]
+    },
+    {
+      "check": "bootstrap replications >= 1000",
+      "ok": true,
+      "detail": 5000
+    },
+    {
+      "check": "at least 5 neural seeds and deterministic seed 42",
+      "ok": true,
+      "detail": {
+        "neural": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "deterministic": [
+          42
+        ]
+      }
+    },
+    {
+      "check": "all mandatory reporting fields enabled",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "P-CAL primary and P-BUDGET never primary",
+      "ok": true,
+      "detail": {
+        "P-CAL": {
+          "role": "primary",
+          "causal": true,
+          "label_free": true
+        },
+        "P-ADAPT": {
+          "role": "secondary (must be pre-registered before evaluation)",
+          "causal": true,
+          "label_free": true,
+          "status": "not_adopted_in_this_version"
+        },
+        "P-BUDGET": {
+          "role": "diagnostic",
+          "causal": false,
+          "label_free": true,
+          "primary_allowed": false
+        }
+      }
+    },
+    {
+      "check": "formal experiments not authorised in this phase",
+      "ok": true,
+      "detail": "NOT_GRANTED"
+    },
+    {
+      "check": "governance guard refuses formal experiment calls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "declared protocol_hash matches computed hash",
+      "ok": true,
+      "detail": {
+        "declared": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+        "computed": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf"
+      }
+    },
+    {
+      "check": "sidecar seal matches computed hash",
+      "ok": true,
+      "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\configs\\protocol\\paper1_prereg_v1.sealed.sha256"
+    }
+  ],
+  "n_checks": 16,
+  "n_failed": 0,
+  "all_pass": true
+}

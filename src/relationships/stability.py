@@ -1,0 +1,191 @@
+"""Block-stability analysis for RQ1 (normal relationship estimation stability).
+
+* blocks are contiguous, non-overlapping and label-free (`block_len = clip(round(n/k), min, max)`);
+* the stability statistic is the mean pairwise rank agreement of the relationship matrices over the
+  upper triangle (undirected) or all off-diagonal entries (directed);
+* the null preserves each variable's autocorrelation/marginal distribution but destroys
+  cross-variable temporal alignment: every variable is **independently circularly shifted**, then the
+  same block pipeline is run.  This is the preregistered permutation null for H1.
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+from .base import RelationshipEstimator, RelationshipResult
+
+
+def block_slices(n: int, k: int = 10, min_len: int = 500, max_len: int = 20000) -> List[Tuple[int, int]]:
+    """Contiguous non-overlapping blocks; returns ``[(start, stop), ...]``."""
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if k < 2:
+        raise ValueError("need at least 2 blocks")
+    block_len = int(np.clip(round(n / k), min_len, max_len))
+    if block_len * 2 > n:
+        block_len = max(3, n // 2)
+    blocks = []
+    start = 0
+    while start + block_len <= n and len(blocks) < k:
+        blocks.append((start, start + block_len))
+        start += block_len
+    return blocks
+
+
+def _offdiag_values(M: np.ndarray, kind: str) -> np.ndarray:
+    n = M.shape[0]
+    if kind == "undirected":
+        idx = np.triu_indices(n, k=1)
+        return np.asarray(M[idx], dtype=np.float64)
+    mask = ~np.eye(n, dtype=bool)
+    return np.asarray(M[mask], dtype=np.float64)
+
+
+def upper_tri_spearman(A: np.ndarray, B: np.ndarray, kind: str = "undirected") -> float:
+    """Spearman rank correlation between the off-diagonal edges of two matrices."""
+    from scipy.stats import rankdata
+
+    a = _offdiag_values(np.asarray(A, dtype=np.float64), kind)
+    b = _offdiag_values(np.asarray(B, dtype=np.float64), kind)
+    if a.size != b.size or a.size < 2:
+        return float("nan")
+    ra, rb = rankdata(a), rankdata(b)
+    if np.std(ra) == 0 or np.std(rb) == 0:
+        return float("nan")
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+def topk_edges(M: np.ndarray, k: int, kind: str = "undirected") -> set:
+    """Indices (i, j) of the ``k`` largest absolute edges."""
+    n = M.shape[0]
+    cand = []
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            if kind == "undirected" and j < i:
+                continue
+            cand.append((abs(float(M[i, j])), i, j))
+    cand.sort(reverse=True)
+    return {(i, j) for _, i, j in cand[:max(0, int(k))]}
+
+
+def jaccard_topk(A: np.ndarray, B: np.ndarray, k: int, kind: str = "undirected") -> float:
+    sa, sb = topk_edges(A, k, kind), topk_edges(B, k, kind)
+    union = sa | sb
+    if not union:
+        return 1.0
+    return len(sa & sb) / len(union)
+
+
+def relative_weight_variation(matrices: Sequence[np.ndarray], kind: str = "undirected") -> float:
+    """Mean over edges of ``std_across_blocks / |mean_across_blocks|`` (nan-safe)."""
+    values = np.vstack([_offdiag_values(np.asarray(M, dtype=np.float64), kind) for M in matrices])
+    mean = values.mean(axis=0)
+    std = values.std(axis=0, ddof=1) if values.shape[0] > 1 else np.zeros_like(mean)
+    denom = np.abs(mean)
+    safe = denom > 1e-12
+    if not np.any(safe):
+        return float("nan")
+    return float(np.mean(std[safe] / denom[safe]))
+
+
+def _mean_pairwise_stability(mats: Sequence[np.ndarray], kind: str, k_top: Optional[int]) -> dict:
+    pairs = []
+    jac = []
+    for i in range(len(mats)):
+        for j in range(i + 1, len(mats)):
+            pairs.append(upper_tri_spearman(mats[i], mats[j], kind))
+            if k_top is not None:
+                jac.append(jaccard_topk(mats[i], mats[j], k_top, kind))
+    vals = [v for v in pairs if np.isfinite(v)]
+    jvals = [v for v in jac if np.isfinite(v)]
+    return {
+        "mean_spearman": float(np.mean(vals)) if vals else float("nan"),
+        "mean_jaccard_topk": float(np.mean(jvals)) if jvals else None,
+        "n_pairs": len(vals),
+    }
+
+
+def _estimate_blocks(X: np.ndarray, estimator: RelationshipEstimator,
+                     slices: Sequence[Tuple[int, int]]) -> List[np.ndarray]:
+    mats = []
+    for (a, b) in slices:
+        seg = X[a:b]
+        if seg.shape[0] < 3:
+            mats.append(np.zeros((X.shape[1], X.shape[1])))
+            continue
+        est = estimator.clone()
+        est.fit(seg)
+        mats.append(est.estimate(seg).matrix)
+    return mats
+
+
+def stability_report(X_fit: np.ndarray, estimator: RelationshipEstimator, k_blocks: int = 10,
+                     min_len: int = 500, max_len: int = 20000, kind: Optional[str] = None,
+                     k_top: Optional[int] = None) -> Dict[str, object]:
+    """Observed block stability plus the circular-shift null distribution."""
+    X = np.asarray(X_fit, dtype=np.float64)
+    if X.ndim != 2:
+        raise ValueError("X_fit must be 2-D")
+    slices = block_slices(X.shape[0], k_blocks, min_len, max_len)
+    if len(slices) < 2:
+        raise ValueError("not enough blocks")
+    kind = kind or estimator.kind
+    n_edges = X.shape[1] * (X.shape[1] - 1) // 2 if kind == "undirected" else X.shape[1] * (X.shape[1] - 1)
+    if n_edges < 2:
+        raise ValueError(
+            "relationship stability needs at least 2 off-diagonal edges (>= 3 variables for an "
+            "undirected estimator); a 2-variable stability statistic is undefined")
+    mats = _estimate_blocks(X, estimator, slices)
+    observed = _mean_pairwise_stability(mats, kind, k_top)
+    observed["weight_variation"] = relative_weight_variation(mats, kind)
+    observed["blocks"] = [list(s) for s in slices]
+    observed["block_len"] = slices[0][1] - slices[0][0]
+    observed["n_variables"] = int(X.shape[1])
+    return {"observed": observed, "null": None, "slices": slices}
+
+
+def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator, n_reps: int = 500,
+                        k_blocks: int = 10, min_len: int = 500, max_len: int = 20000,
+                        kind: Optional[str] = None, k_top: Optional[int] = None,
+                        seed: int = 2027) -> Dict[str, object]:
+    """Null distribution of block stability under independent circular shifts per variable."""
+    X = np.asarray(X_fit, dtype=np.float64)
+    rng = np.random.default_rng(seed)
+    n, p = X.shape
+    slices = block_slices(n, k_blocks, min_len, max_len)
+    kind = kind or estimator.kind
+    null = []
+    for _ in range(int(n_reps)):
+        Xs = np.empty_like(X)
+        for j in range(p):
+            shift = int(rng.integers(1, n))
+            Xs[:, j] = np.roll(X[:, j], shift)
+        mats = _estimate_blocks(Xs, estimator, slices)
+        rep = _mean_pairwise_stability(mats, kind, k_top)
+        if np.isfinite(rep["mean_spearman"]):
+            null.append(rep["mean_spearman"])
+    null_arr = np.asarray(null, dtype=np.float64)
+    return {"n_reps": int(null_arr.size), "mean": float(null_arr.mean()) if null_arr.size else float("nan"),
+            "q95": float(np.quantile(null_arr, 0.95)) if null_arr.size else float("nan"),
+            "observed_quantile": None,
+            "values": null_arr.tolist()}
+
+
+def evaluate_stability(X_fit: np.ndarray, estimator: RelationshipEstimator, n_reps: int = 500,
+                       k_blocks: int = 10, min_len: int = 500, max_len: int = 20000,
+                       k_top: Optional[int] = None, seed: int = 2027) -> Dict[str, object]:
+    """Full RQ1 report: observed stability, circular-shift null, empirical p, Cliff's delta."""
+    rep = stability_report(X_fit, estimator, k_blocks, min_len, max_len, k_top=k_top)
+    null = circular_shift_null(X_fit, estimator, n_reps=n_reps, k_blocks=k_blocks,
+                               min_len=min_len, max_len=max_len, k_top=k_top, seed=seed)
+    obs = float(rep["observed"]["mean_spearman"])
+    vals = np.asarray(null["values"], dtype=np.float64)
+    p_value = float((1 + np.sum(vals >= obs)) / (1 + vals.size)) if vals.size else float("nan")
+    greater = float(np.mean(vals < obs)) if vals.size else float("nan")
+    less = float(np.mean(vals > obs)) if vals.size else float("nan")
+    cliff = greater - less
+    return {"observed": rep["observed"], "null": {k: v for k, v in null.items() if k != "values"},
+            "empirical_p": p_value, "cliffs_delta": cliff, "slices": rep["slices"]}

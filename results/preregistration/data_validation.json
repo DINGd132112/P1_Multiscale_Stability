@@ -1,0 +1,574 @@
+{
+  "protocol_version": "p1-nrs-prereg-v1.0.0",
+  "protocol_hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+  "n_datasets": 5,
+  "checks": [
+    {
+      "check": "protocol datasets == fingerprint datasets",
+      "ok": true,
+      "detail": {
+        "protocol": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ],
+        "fp": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ]
+      }
+    },
+    {
+      "check": "msl:train file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "a0f96be3c3fd3df0",
+        "actual": "a0f96be3c3fd3df0"
+      }
+    },
+    {
+      "check": "msl:train array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          58317,
+          55
+        ]
+      }
+    },
+    {
+      "check": "msl:test file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "b429c30b6eb419e5",
+        "actual": "b429c30b6eb419e5"
+      }
+    },
+    {
+      "check": "msl:test array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          73729,
+          55
+        ]
+      }
+    },
+    {
+      "check": "msl:test_label file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "2c6855f1f3b5ad32",
+        "actual": "2c6855f1f3b5ad32"
+      }
+    },
+    {
+      "check": "msl:test_label array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          73729
+        ]
+      }
+    },
+    {
+      "check": "msl: split contiguous and complete",
+      "ok": true,
+      "detail": {
+        "official_train_rows": 58317,
+        "official_test_rows": 73729,
+        "fit": {
+          "start": 0,
+          "stop": 52485,
+          "rows": 52485
+        },
+        "calibration": {
+          "start": 52485,
+          "stop": 58317,
+          "rows": 5832
+        },
+        "test": {
+          "start": 0,
+          "stop": 73729,
+          "rows": 73729
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.100005
+      }
+    },
+    {
+      "check": "msl: test rows equal label length",
+      "ok": true,
+      "detail": {
+        "test_rows": 73729,
+        "label_steps": 73729
+      }
+    },
+    {
+      "check": "msl: labels binary 0/1",
+      "ok": true,
+      "detail": [
+        0,
+        1
+      ]
+    },
+    {
+      "check": "msl: labels align with test rows",
+      "ok": true,
+      "detail": {
+        "label": 73729
+      }
+    },
+    {
+      "check": "msl: dataset fingerprint reproducible",
+      "ok": true,
+      "detail": "003839a550c1a650"
+    },
+    {
+      "check": "smap:train file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "cb0bf88715ac04c3",
+        "actual": "cb0bf88715ac04c3"
+      }
+    },
+    {
+      "check": "smap:train array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          135183,
+          25
+        ]
+      }
+    },
+    {
+      "check": "smap:test file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "98f47c103025de30",
+        "actual": "98f47c103025de30"
+      }
+    },
+    {
+      "check": "smap:test array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          427617,
+          25
+        ]
+      }
+    },
+    {
+      "check": "smap:test_label file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "fde8bd3ef482af4f",
+        "actual": "fde8bd3ef482af4f"
+      }
+    },
+    {
+      "check": "smap:test_label array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          427617
+        ]
+      }
+    },
+    {
+      "check": "smap: split contiguous and complete",
+      "ok": true,
+      "detail": {
+        "official_train_rows": 135183,
+        "official_test_rows": 427617,
+        "fit": {
+          "start": 0,
+          "stop": 121665,
+          "rows": 121665
+        },
+        "calibration": {
+          "start": 121665,
+          "stop": 135183,
+          "rows": 13518
+        },
+        "test": {
+          "start": 0,
+          "stop": 427617,
+          "rows": 427617
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099998
+      }
+    },
+    {
+      "check": "smap: test rows equal label length",
+      "ok": true,
+      "detail": {
+        "test_rows": 427617,
+        "label_steps": 427617
+      }
+    },
+    {
+      "check": "smap: labels binary 0/1",
+      "ok": true,
+      "detail": [
+        0,
+        1
+      ]
+    },
+    {
+      "check": "smap: labels align with test rows",
+      "ok": true,
+      "detail": {
+        "label": 427617
+      }
+    },
+    {
+      "check": "smap: dataset fingerprint reproducible",
+      "ok": true,
+      "detail": "3fff1bdf2c7baab4"
+    },
+    {
+      "check": "psm:train file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "cb6fdb187262a28c",
+        "actual": "cb6fdb187262a28c"
+      }
+    },
+    {
+      "check": "psm:train array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          132481,
+          25
+        ]
+      }
+    },
+    {
+      "check": "psm:test file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "fe1d918f69877426",
+        "actual": "fe1d918f69877426"
+      }
+    },
+    {
+      "check": "psm:test array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          87841,
+          25
+        ]
+      }
+    },
+    {
+      "check": "psm:test_label file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "345f9561ee2453ad",
+        "actual": "345f9561ee2453ad"
+      }
+    },
+    {
+      "check": "psm:test_label array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          87841
+        ]
+      }
+    },
+    {
+      "check": "psm: split contiguous and complete",
+      "ok": true,
+      "detail": {
+        "official_train_rows": 132481,
+        "official_test_rows": 87841,
+        "fit": {
+          "start": 0,
+          "stop": 119233,
+          "rows": 119233
+        },
+        "calibration": {
+          "start": 119233,
+          "stop": 132481,
+          "rows": 13248
+        },
+        "test": {
+          "start": 0,
+          "stop": 87841,
+          "rows": 87841
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099999
+      }
+    },
+    {
+      "check": "psm: test rows equal label length",
+      "ok": true,
+      "detail": {
+        "test_rows": 87841,
+        "label_steps": 87841
+      }
+    },
+    {
+      "check": "psm: labels binary 0/1",
+      "ok": true,
+      "detail": [
+        0,
+        1
+      ]
+    },
+    {
+      "check": "psm: labels align with test rows",
+      "ok": true,
+      "detail": {
+        "label": 87841
+      }
+    },
+    {
+      "check": "psm: dataset fingerprint reproducible",
+      "ok": true,
+      "detail": "54a1c6f2d03a5b9b"
+    },
+    {
+      "check": "swat:train file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "aeb7e0319433be99",
+        "actual": "aeb7e0319433be99"
+      }
+    },
+    {
+      "check": "swat:train array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          473400,
+          51
+        ]
+      }
+    },
+    {
+      "check": "swat:test file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "1c1204c303b489a7",
+        "actual": "1c1204c303b489a7"
+      }
+    },
+    {
+      "check": "swat:test array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          449919,
+          51
+        ]
+      }
+    },
+    {
+      "check": "swat:test_label file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "de8ca722ecf74f62",
+        "actual": "de8ca722ecf74f62"
+      }
+    },
+    {
+      "check": "swat:test_label array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          449919
+        ]
+      }
+    },
+    {
+      "check": "swat: split contiguous and complete",
+      "ok": true,
+      "detail": {
+        "official_train_rows": 473400,
+        "official_test_rows": 449919,
+        "fit": {
+          "start": 0,
+          "stop": 426060,
+          "rows": 426060
+        },
+        "calibration": {
+          "start": 426060,
+          "stop": 473400,
+          "rows": 47340
+        },
+        "test": {
+          "start": 0,
+          "stop": 449919,
+          "rows": 449919
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      }
+    },
+    {
+      "check": "swat: test rows equal label length",
+      "ok": true,
+      "detail": {
+        "test_rows": 449919,
+        "label_steps": 449919
+      }
+    },
+    {
+      "check": "swat: labels binary 0/1",
+      "ok": true,
+      "detail": [
+        0,
+        1
+      ]
+    },
+    {
+      "check": "swat: labels align with test rows",
+      "ok": true,
+      "detail": {
+        "label": 449919
+      }
+    },
+    {
+      "check": "swat: dataset fingerprint reproducible",
+      "ok": true,
+      "detail": "fa3d03261fdcaf27"
+    },
+    {
+      "check": "wadi:train file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "b38fd2240acebbf3",
+        "actual": "b38fd2240acebbf3"
+      }
+    },
+    {
+      "check": "wadi:train array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          784571,
+          127
+        ]
+      }
+    },
+    {
+      "check": "wadi:test file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "f4395ad9d89fc000",
+        "actual": "f4395ad9d89fc000"
+      }
+    },
+    {
+      "check": "wadi:test array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          172803,
+          127
+        ]
+      }
+    },
+    {
+      "check": "wadi:test_label file sha256 unchanged",
+      "ok": true,
+      "detail": {
+        "recorded": "397c218dbb2a53f6",
+        "actual": "397c218dbb2a53f6"
+      }
+    },
+    {
+      "check": "wadi:test_label array fingerprint unchanged",
+      "ok": true,
+      "detail": {
+        "shape": [
+          172803
+        ]
+      }
+    },
+    {
+      "check": "wadi: split contiguous and complete",
+      "ok": true,
+      "detail": {
+        "official_train_rows": 784571,
+        "official_test_rows": 172803,
+        "fit": {
+          "start": 0,
+          "stop": 706114,
+          "rows": 706114
+        },
+        "calibration": {
+          "start": 706114,
+          "stop": 784571,
+          "rows": 78457
+        },
+        "test": {
+          "start": 0,
+          "stop": 172803,
+          "rows": 172803
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      }
+    },
+    {
+      "check": "wadi: test rows equal label length",
+      "ok": true,
+      "detail": {
+        "test_rows": 172803,
+        "label_steps": 172803
+      }
+    },
+    {
+      "check": "wadi: labels binary 0/1",
+      "ok": true,
+      "detail": [
+        0,
+        1
+      ]
+    },
+    {
+      "check": "wadi: labels align with test rows",
+      "ok": true,
+      "detail": {
+        "label": 172803
+      }
+    },
+    {
+      "check": "wadi: dataset fingerprint reproducible",
+      "ok": true,
+      "detail": "85dabc13c3aa8d15"
+    },
+    {
+      "check": "fingerprint manifest protocol == FB_v1.1_90_10",
+      "ok": true,
+      "detail": "FB_v1.1_90_10"
+    },
+    {
+      "check": "protocol forbids fitting on calibration/test",
+      "ok": true,
+      "detail": [
+        "fitting or selecting any relationship, model, feature or hyper-parameter on calibration",
+        "fitting or selecting anything on test",
+        "using calibration to estimate relationships that are then scored on calibration"
+      ]
+    }
+  ],
+  "n_checks": 58,
+  "n_failed": 0,
+  "all_pass": true
+}

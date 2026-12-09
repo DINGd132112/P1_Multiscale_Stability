@@ -329,6 +329,55 @@ and `docs/W1_7_REVIEW_ACCEPTANCE.md`.
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-01：研究整合与实验预注册
+
+从"基础实验审计"过渡到"科学问题预注册"的正式转换。**未训练任何模型、未重跑 Baseline、未启动
+W2/H1–H4、未修改 W1.7/W1.7-R 原始证据。** 最终状态 `PAPER1_PREREGISTRATION_READY`（等待 ChatGPT
+与项目负责人审核；正式实验仍被代码层拒绝）。
+
+### G0 — W1.7-R 收尾
+* `docs/W1_7_ERRATA.md`（D1）：相关性证据改为描述性关联（删除 p≈7e-163、禁止 dose-response、
+  0.861 仅为本数据集模拟参考值）；七个归因常量逐项标注为**事后工程阈值**（非预注册），并修正
+  MSL/SMAP 指标-文本矛盾与 WADI 退化 Mahalanobis；证据等级统一为 E0–E3。
+* `docs/W1_7_R2_R4_MATCHING_CLARIFICATION.md`（D2）：R2 的 429/1 与 R4 的 430/0 是 **RAW 与
+  CLASSIFIED 两种口径**，非矛盾；`M_USAD/msl/seed42` 在索引 142/143 行被登记两次（仅 `seconds`
+  不同）。独立复算：`results/preregistration/matching_scope.json`。
+* `docs/FINAL_FREEZE_STATUS.md`（D3）：`manifests/final_freeze.json` 的未提交修改早于本次审查
+  5 小时（mtime 07:35:41 vs 审查开始 12:54:54），仅元数据语义变化；状态 `OPEN_EXTERNAL`，不阻塞。
+
+### W3 — 协议真源与溯源
+* `configs/protocol/paper1_prereg_v1.yaml`（D8）＋封印 `...sealed.sha256`：唯一被代码读取的协议，
+  hash `c088ae42…58bf`；`scripts/validate_protocol.py --seal` 封印，16/16 校验通过。
+* `docs/PROVENANCE_SPEC.md`（D9）＋`src/protocol.py`、`src/provenance.py`：运行记录必需字段、
+  数据指纹、config hash、append-only ledger 判重、缺字段拒绝标记完成、`assert_experiment_authorised`
+  守卫（`NOT_GRANTED` 时抛异常）。
+* `scripts/build_data_fingerprints.py`、`scripts/validate_data.py`：五数据集 canonical 数组
+  SHA-256、切分边界（Fit/Calib/Test）、标签完整性，58/58 检查通过；`scripts/audit_environment_prereg.py`
+  非破坏性环境审计 PASS。
+
+### G1/G2 — 研究问题与文献
+* `docs/PAPER1_RESEARCH_OBJECTIVES.md`（D4）：边际 / 条件响应 / 关系三层定义；RQ1–RQ5；
+  H1–H4 可证伪表（支持/不支持/无法判定/负对照/容量混淆）；创新性审查收缩为"科学问题 + 评估框架"。
+* `docs/LITERATURE_REVIEW_PAPER1.md`（D5）：24 篇，题名/作者/年份/来源/DOI 经 Crossref 与 OpenAlex
+  逐条核验，24/24 摘要可得；`results/preregistration/literature_verified.json` 为核验记录。
+
+### G3/G4 — 评价协议与实验设计
+* `docs/EXPERIMENT_DESIGN.md`（D6）：A/A_cap/B1/B2/C + D1–D4 + E 负对照；容量匹配规则；
+  时间块 bootstrap（5000）、Holm、Cliff's δ；时间分块 FPR/ESS/有效尾部点/可识别性为强制诊断。
+* `docs/PAPER1_EXPERIMENT_PREREGISTRATION.md`（D7）：20 节齐全，含失败判定、停止条件、
+  偏离记录（append-only）与复现要求。
+
+### G5 — 代码框架与验收
+* `src/relationships/`（Pearson/Spearman/偏相关/Ridge-VAR/稳定性 + 循环移位置换零分布）、
+  `src/scoring/`（三层评分器 + 秩融合 + 线性阈值）、`src/evaluation/diagnostics.py`（ESS、
+  有效尾部点、可识别性、时间分块 FPR、gap/SE、q99 比）。
+* 测试：**214 passed, 1 skipped**（新增 56 项）。`scripts/verify_preregistration.py`：14/14 通过，
+  含"无正式运行记录""W1.7 blob 未变""被审查项目未被修改"等保护检查。
+* `docs/ACCEPTANCE_REPORT.md`（D12）：G0–G5 全部通过（G0 外部治理项不阻塞），
+  最终状态 **PAPER1_PREREGISTRATION_READY**。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |

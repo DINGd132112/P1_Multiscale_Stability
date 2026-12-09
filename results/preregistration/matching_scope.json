@@ -1,0 +1,4759 @@
+{
+  "module": "matching-scope-clarification",
+  "n_index_records": 572,
+  "n_stored_runs": 430,
+  "n_unique_stored_config_hashes": 430,
+  "raw_scope_distribution": {
+    "1": 429,
+    "2": 1
+  },
+  "classified_scope_distribution": {
+    "1": 430
+  },
+  "runs_with_raw_count_gt_1": [
+    "M_USAD/msl/seed42"
+  ],
+  "duplicate_registrations": [
+    {
+      "line": 143,
+      "config_hash": "56aa3cf78897ee54",
+      "first_scored_line": 142
+    }
+  ],
+  "all_runs_have_one_classified_scored_record": true,
+  "no_run_counted_twice": true,
+  "interpretation": "R2 reports the RAW scope (index records sharing the stored config hash = 2 for one run); R4 reports the CLASSIFIED scope (COMPLETED_SCORED = 1 for every run, with the second registration classed DUPLICATE_RECORD). Both are correct; 430 unique runs, no double counting.",
+  "per_run": [
+    {
+      "run_id": "B01a_global_zscore/msl/seed42",
+      "config_hash": "20829d12b3de2ea8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        171
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 171,
+      "stored_ap": 0.1199416415869876
+    },
+    {
+      "run_id": "B01b_rolling_zscore/msl/seed42",
+      "config_hash": "2f35dad6b14d4fe5",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        172
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 172,
+      "stored_ap": 0.12538475613753833
+    },
+    {
+      "run_id": "B02a_ewma/msl/seed42",
+      "config_hash": "97144910d6703be3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        173
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 173,
+      "stored_ap": 0.14069171642669617
+    },
+    {
+      "run_id": "B02b_cusum/msl/seed42",
+      "config_hash": "b5dcd9e55e1d12bf",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        175
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 175,
+      "stored_ap": 0.09766365712190944
+    },
+    {
+      "run_id": "B03a_PCA_SPE/msl/seed42",
+      "config_hash": "58c239cd60381e0d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        176
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 176,
+      "stored_ap": 0.12238578421160327
+    },
+    {
+      "run_id": "B03b_PCA_T2/msl/seed42",
+      "config_hash": "8d25571f371daad4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        177
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 177,
+      "stored_ap": 0.12784152080353495
+    },
+    {
+      "run_id": "B04_IsolationForest/msl/seed42",
+      "config_hash": "145e56cfdd96cd25",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        178
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 178,
+      "stored_ap": 0.14815699533445098
+    },
+    {
+      "run_id": "B05_OneClassSVM/msl/seed42",
+      "config_hash": "1690439da3b82e1d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        180
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 180,
+      "stored_ap": 0.13578889129670116
+    },
+    {
+      "run_id": "B06_AR_Ridge/msl/seed42",
+      "config_hash": "bd338c2336c956df",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        181
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 181,
+      "stored_ap": 0.12131992512309983
+    },
+    {
+      "run_id": "B07_VAR_Ridge/msl/seed42",
+      "config_hash": "edd5a7d1394903e8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        182
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 182,
+      "stored_ap": 0.11131869224576955
+    },
+    {
+      "run_id": "B08_VAR_Lasso/msl/seed42",
+      "config_hash": "b2496442069d0284",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        183
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 183,
+      "stored_ap": 0.11517332751638396
+    },
+    {
+      "run_id": "M_AnomalyTransformer/msl/seed42",
+      "config_hash": "b70e6cc5dc06f6f9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        163
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 163,
+      "stored_ap": 0.13935938976489515
+    },
+    {
+      "run_id": "M_AnomalyTransformer/msl/seed43",
+      "config_hash": "483356f1bf8cc3bb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        164
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 164,
+      "stored_ap": 0.1305356143908733
+    },
+    {
+      "run_id": "M_AnomalyTransformer/msl/seed44",
+      "config_hash": "fdaa98a6dc7e8c13",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        165
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 165,
+      "stored_ap": 0.14304444162517474
+    },
+    {
+      "run_id": "M_AnomalyTransformer/msl/seed45",
+      "config_hash": "a5d709367b6239dc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        166
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 166,
+      "stored_ap": 0.14466770285337155
+    },
+    {
+      "run_id": "M_AnomalyTransformer/msl/seed46",
+      "config_hash": "c1109f80ad05f1eb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        167
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 167,
+      "stored_ap": 0.1411907264531301
+    },
+    {
+      "run_id": "M_DCdetector/msl/seed42",
+      "config_hash": "4b2f988ca9482fdb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        168
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 168,
+      "stored_ap": 0.13747016569091045
+    },
+    {
+      "run_id": "M_DCdetector/msl/seed43",
+      "config_hash": "2f356ad976d8366f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        169
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 169,
+      "stored_ap": 0.128365515345412
+    },
+    {
+      "run_id": "M_DCdetector/msl/seed44",
+      "config_hash": "35056475b3626b53",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        170
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 170,
+      "stored_ap": 0.12059935342258549
+    },
+    {
+      "run_id": "M_DCdetector/msl/seed45",
+      "config_hash": "59e0227f659403f3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        174
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 174,
+      "stored_ap": 0.13587015592707435
+    },
+    {
+      "run_id": "M_DCdetector/msl/seed46",
+      "config_hash": "126be0cf38f7ddcb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        179
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 179,
+      "stored_ap": 0.12954759637414903
+    },
+    {
+      "run_id": "M_GDN/msl/seed42",
+      "config_hash": "bf245b1db779a908",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        153
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 153,
+      "stored_ap": 0.13720256666601677
+    },
+    {
+      "run_id": "M_GDN/msl/seed43",
+      "config_hash": "9a08180c13461e36",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        154
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 154,
+      "stored_ap": 0.14882947874477076
+    },
+    {
+      "run_id": "M_GDN/msl/seed44",
+      "config_hash": "273b2644a3ae41ce",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        155
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 155,
+      "stored_ap": 0.14767751225458808
+    },
+    {
+      "run_id": "M_GDN/msl/seed45",
+      "config_hash": "5207ff44cccd1dae",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        156
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 156,
+      "stored_ap": 0.13864533151062358
+    },
+    {
+      "run_id": "M_GDN/msl/seed46",
+      "config_hash": "5684310e71180a95",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        157
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 157,
+      "stored_ap": 0.139537777527371
+    },
+    {
+      "run_id": "M_MTADGAT/msl/seed42",
+      "config_hash": "22fe3f7ef873378f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        158
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 158,
+      "stored_ap": 0.14124483939192242
+    },
+    {
+      "run_id": "M_MTADGAT/msl/seed43",
+      "config_hash": "b36e704d0974ff15",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        159
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 159,
+      "stored_ap": 0.13925235775752942
+    },
+    {
+      "run_id": "M_MTADGAT/msl/seed44",
+      "config_hash": "4ed12aa2e103b466",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        160
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 160,
+      "stored_ap": 0.13958329338635547
+    },
+    {
+      "run_id": "M_MTADGAT/msl/seed45",
+      "config_hash": "f240fa58ef9145dc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        161
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 161,
+      "stored_ap": 0.14111268140781114
+    },
+    {
+      "run_id": "M_MTADGAT/msl/seed46",
+      "config_hash": "82ad36ea97e704d1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        162
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 162,
+      "stored_ap": 0.139001429426214
+    },
+    {
+      "run_id": "M_OmniAnomaly/msl/seed42",
+      "config_hash": "4d06e0c0608c64a5",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        185
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 185,
+      "stored_ap": 0.12873459683779087
+    },
+    {
+      "run_id": "M_OmniAnomaly/msl/seed43",
+      "config_hash": "06548011b33751ed",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        186
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 186,
+      "stored_ap": 0.12860630973968934
+    },
+    {
+      "run_id": "M_OmniAnomaly/msl/seed44",
+      "config_hash": "acac0d3f5c2d8a95",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        188
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 188,
+      "stored_ap": 0.1289671376340306
+    },
+    {
+      "run_id": "M_OmniAnomaly/msl/seed45",
+      "config_hash": "483767199537b680",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        191
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 191,
+      "stored_ap": 0.1284890612623837
+    },
+    {
+      "run_id": "M_OmniAnomaly/msl/seed46",
+      "config_hash": "6b2609fdb3723192",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        194
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 194,
+      "stored_ap": 0.1285462550279711
+    },
+    {
+      "run_id": "M_TranAD/msl/seed42",
+      "config_hash": "7c8cc1ddd2037934",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        148
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 148,
+      "stored_ap": 0.1262887643451723
+    },
+    {
+      "run_id": "M_TranAD/msl/seed43",
+      "config_hash": "469550d4e0f48e08",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        149
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 149,
+      "stored_ap": 0.1456043564590763
+    },
+    {
+      "run_id": "M_TranAD/msl/seed44",
+      "config_hash": "b1728f6bd214367a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        150
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 150,
+      "stored_ap": 0.1382275310677646
+    },
+    {
+      "run_id": "M_TranAD/msl/seed45",
+      "config_hash": "a5b3187012b79311",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        151
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 151,
+      "stored_ap": 0.13827763511384386
+    },
+    {
+      "run_id": "M_TranAD/msl/seed46",
+      "config_hash": "0bfe80eaffc81f17",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        152
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 152,
+      "stored_ap": 0.14246554001528208
+    },
+    {
+      "run_id": "M_USAD/msl/seed42",
+      "config_hash": "56aa3cf78897ee54",
+      "raw_same_hash_records": 2,
+      "raw_lines": [
+        142,
+        143
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 142,
+      "stored_ap": 0.09992235191274074
+    },
+    {
+      "run_id": "M_USAD/msl/seed43",
+      "config_hash": "05e4af6b17256032",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        144
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 144,
+      "stored_ap": 0.10429300668414138
+    },
+    {
+      "run_id": "M_USAD/msl/seed44",
+      "config_hash": "7b7496b2f1121c54",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        145
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 145,
+      "stored_ap": 0.12108283810103694
+    },
+    {
+      "run_id": "M_USAD/msl/seed45",
+      "config_hash": "a207f57559545a79",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        146
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 146,
+      "stored_ap": 0.1655757794944499
+    },
+    {
+      "run_id": "M_USAD/msl/seed46",
+      "config_hash": "065b81154db53f87",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        147
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 147,
+      "stored_ap": 0.13786392464836925
+    },
+    {
+      "run_id": "P_DLinear/msl/seed42",
+      "config_hash": "58e7e5fb23031426",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        393
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 393,
+      "stored_ap": 0.12726081633533146
+    },
+    {
+      "run_id": "P_DLinear/msl/seed43",
+      "config_hash": "e12c64ea49c5956b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        394
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 394,
+      "stored_ap": 0.12789794240731467
+    },
+    {
+      "run_id": "P_DLinear/msl/seed44",
+      "config_hash": "cea358793b5abd35",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        395
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 395,
+      "stored_ap": 0.13003295668907114
+    },
+    {
+      "run_id": "P_DLinear/msl/seed45",
+      "config_hash": "5c4ad44a8d111bc9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        396
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 396,
+      "stored_ap": 0.12778122717854257
+    },
+    {
+      "run_id": "P_DLinear/msl/seed46",
+      "config_hash": "838431ed98f71ece",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        397
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 397,
+      "stored_ap": 0.12892543721197583
+    },
+    {
+      "run_id": "P_ImputeFormer/msl/seed42",
+      "config_hash": "300672dea956ab3f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        388
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 388,
+      "stored_ap": 0.17897990493788882
+    },
+    {
+      "run_id": "P_ImputeFormer/msl/seed43",
+      "config_hash": "be5d824124baf7da",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        389
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 389,
+      "stored_ap": 0.17660524012272835
+    },
+    {
+      "run_id": "P_ImputeFormer/msl/seed44",
+      "config_hash": "d213613a2912f806",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        390
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 390,
+      "stored_ap": 0.2052950781563246
+    },
+    {
+      "run_id": "P_ImputeFormer/msl/seed45",
+      "config_hash": "8029fbec866ebb76",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        391
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 391,
+      "stored_ap": 0.17361504715583662
+    },
+    {
+      "run_id": "P_ImputeFormer/msl/seed46",
+      "config_hash": "80a58c8a6e0c85a0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        392
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 392,
+      "stored_ap": 0.17239563203064173
+    },
+    {
+      "run_id": "P_PatchTST/msl/seed42",
+      "config_hash": "c49520dc4034e64c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        378
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 378,
+      "stored_ap": 0.14388346316453868
+    },
+    {
+      "run_id": "P_PatchTST/msl/seed43",
+      "config_hash": "4b0b5e03d9c0cd93",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        379
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 379,
+      "stored_ap": 0.148325484219377
+    },
+    {
+      "run_id": "P_PatchTST/msl/seed44",
+      "config_hash": "e9aeb841ea9d9094",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        380
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 380,
+      "stored_ap": 0.14110682555888632
+    },
+    {
+      "run_id": "P_PatchTST/msl/seed45",
+      "config_hash": "957f761de58d33d7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        381
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 381,
+      "stored_ap": 0.1423595216483706
+    },
+    {
+      "run_id": "P_PatchTST/msl/seed46",
+      "config_hash": "1af20b90267668e2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        382
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 382,
+      "stored_ap": 0.13886981938114487
+    },
+    {
+      "run_id": "P_SAITS/msl/seed42",
+      "config_hash": "29c45053d967b14e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        373
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 373,
+      "stored_ap": 0.14996468296233897
+    },
+    {
+      "run_id": "P_SAITS/msl/seed43",
+      "config_hash": "a72994cc906139ff",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        374
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 374,
+      "stored_ap": 0.14942332473514972
+    },
+    {
+      "run_id": "P_SAITS/msl/seed44",
+      "config_hash": "4b8d1c66388f0e68",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        375
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 375,
+      "stored_ap": 0.1501356386787386
+    },
+    {
+      "run_id": "P_SAITS/msl/seed45",
+      "config_hash": "db0cb2810c86198b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        376
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 376,
+      "stored_ap": 0.1464456046542416
+    },
+    {
+      "run_id": "P_SAITS/msl/seed46",
+      "config_hash": "35589e7ce7843385",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        377
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 377,
+      "stored_ap": 0.15020050592358994
+    },
+    {
+      "run_id": "P_TEFN/msl/seed42",
+      "config_hash": "2beecd828ccbc308",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        408
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 408,
+      "stored_ap": 0.12360534282243686
+    },
+    {
+      "run_id": "P_TEFN/msl/seed43",
+      "config_hash": "a3cccc57ba296e4d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        409
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 409,
+      "stored_ap": 0.13519236484937594
+    },
+    {
+      "run_id": "P_TEFN/msl/seed44",
+      "config_hash": "7a039009593fc09e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        410
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 410,
+      "stored_ap": 0.14475503422913916
+    },
+    {
+      "run_id": "P_TEFN/msl/seed45",
+      "config_hash": "927da6dae79e8bc9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        411
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 411,
+      "stored_ap": 0.14281599155880761
+    },
+    {
+      "run_id": "P_TEFN/msl/seed46",
+      "config_hash": "b645fc7093cb413a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        412
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 412,
+      "stored_ap": 0.1486504888526162
+    },
+    {
+      "run_id": "P_TimeMixer/msl/seed42",
+      "config_hash": "00544f47394faee9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        403
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 403,
+      "stored_ap": 0.13560249775777208
+    },
+    {
+      "run_id": "P_TimeMixer/msl/seed43",
+      "config_hash": "c8a79c5359384f15",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        404
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 404,
+      "stored_ap": 0.1357823671480574
+    },
+    {
+      "run_id": "P_TimeMixer/msl/seed44",
+      "config_hash": "8595538acad7fd6f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        405
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 405,
+      "stored_ap": 0.13563459575975567
+    },
+    {
+      "run_id": "P_TimeMixer/msl/seed45",
+      "config_hash": "a507df336b89f491",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        406
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 406,
+      "stored_ap": 0.1356458223038721
+    },
+    {
+      "run_id": "P_TimeMixer/msl/seed46",
+      "config_hash": "f6c30ff722e6779c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        407
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 407,
+      "stored_ap": 0.1349583773957244
+    },
+    {
+      "run_id": "P_TimesNet/msl/seed42",
+      "config_hash": "7a00525aeacaceeb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        383
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 383,
+      "stored_ap": 0.14760286153976607
+    },
+    {
+      "run_id": "P_TimesNet/msl/seed43",
+      "config_hash": "ad063906ceb459e1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        384
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 384,
+      "stored_ap": 0.14851857282202036
+    },
+    {
+      "run_id": "P_TimesNet/msl/seed44",
+      "config_hash": "1de80cc7fe6fe96b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        385
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 385,
+      "stored_ap": 0.1487471068565307
+    },
+    {
+      "run_id": "P_TimesNet/msl/seed45",
+      "config_hash": "94aadffd6f627fe2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        386
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 386,
+      "stored_ap": 0.1480188855672578
+    },
+    {
+      "run_id": "P_TimesNet/msl/seed46",
+      "config_hash": "6cf530a2f503a851",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        387
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 387,
+      "stored_ap": 0.14865401054507912
+    },
+    {
+      "run_id": "P_iTransformer/msl/seed42",
+      "config_hash": "dcc8b87dfd7b03c9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        398
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 398,
+      "stored_ap": 0.15011609781432228
+    },
+    {
+      "run_id": "P_iTransformer/msl/seed43",
+      "config_hash": "f92cf6802fad3188",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        399
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 399,
+      "stored_ap": 0.1507946983274999
+    },
+    {
+      "run_id": "P_iTransformer/msl/seed44",
+      "config_hash": "226b60271ee26c5d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        400
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 400,
+      "stored_ap": 0.15001801734416084
+    },
+    {
+      "run_id": "P_iTransformer/msl/seed45",
+      "config_hash": "1610f91ac91a736a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        401
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 401,
+      "stored_ap": 0.15162416767680023
+    },
+    {
+      "run_id": "P_iTransformer/msl/seed46",
+      "config_hash": "9d00c5e41dd45b32",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        402
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 402,
+      "stored_ap": 0.15031209908858573
+    },
+    {
+      "run_id": "B01a_global_zscore/psm/seed42",
+      "config_hash": "09bb92973f24ac10",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        203
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 203,
+      "stored_ap": 0.4064252225428677
+    },
+    {
+      "run_id": "B01b_rolling_zscore/psm/seed42",
+      "config_hash": "eba18e71c1d17e22",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        204
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 204,
+      "stored_ap": 0.31296064879170427
+    },
+    {
+      "run_id": "B02a_ewma/psm/seed42",
+      "config_hash": "12c9a3a1dc6dd4cc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        205
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 205,
+      "stored_ap": 0.41235506831450064
+    },
+    {
+      "run_id": "B02b_cusum/psm/seed42",
+      "config_hash": "ac671993926339a9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        207
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 207,
+      "stored_ap": 0.2725994888737029
+    },
+    {
+      "run_id": "B03a_PCA_SPE/psm/seed42",
+      "config_hash": "d6f42b03c4faa8b5",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        208
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 208,
+      "stored_ap": 0.5346097782358987
+    },
+    {
+      "run_id": "B03b_PCA_T2/psm/seed42",
+      "config_hash": "47692c12037b90a8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        209
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 209,
+      "stored_ap": 0.5748570637581112
+    },
+    {
+      "run_id": "B04_IsolationForest/psm/seed42",
+      "config_hash": "f45f67e112492f9d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        210
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 210,
+      "stored_ap": 0.47456534681663703
+    },
+    {
+      "run_id": "B05_OneClassSVM/psm/seed42",
+      "config_hash": "68c98f0585a26bcf",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        211
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 211,
+      "stored_ap": 0.5200442161687993
+    },
+    {
+      "run_id": "B06_AR_Ridge/psm/seed42",
+      "config_hash": "fa1f2fcbb18a6fca",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        213
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 213,
+      "stored_ap": 0.35114274350661734
+    },
+    {
+      "run_id": "B07_VAR_Ridge/psm/seed42",
+      "config_hash": "245847ea8fcfc819",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        214
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 214,
+      "stored_ap": 0.4644862548064875
+    },
+    {
+      "run_id": "B08_VAR_Lasso/psm/seed42",
+      "config_hash": "6255ee77cc5c9dc6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        215
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 215,
+      "stored_ap": 0.40413147684985223
+    },
+    {
+      "run_id": "M_AnomalyTransformer/psm/seed42",
+      "config_hash": "4f1470b0065a0701",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        288
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 288,
+      "stored_ap": 0.577549439319616
+    },
+    {
+      "run_id": "M_AnomalyTransformer/psm/seed43",
+      "config_hash": "5166b5dd74d6e129",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        289
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 289,
+      "stored_ap": 0.5333234281639515
+    },
+    {
+      "run_id": "M_AnomalyTransformer/psm/seed44",
+      "config_hash": "b7bb4085a895f763",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        290
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 290,
+      "stored_ap": 0.5760445001880227
+    },
+    {
+      "run_id": "M_AnomalyTransformer/psm/seed45",
+      "config_hash": "d8248d0b5fdf3277",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        291
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 291,
+      "stored_ap": 0.5260941054691394
+    },
+    {
+      "run_id": "M_AnomalyTransformer/psm/seed46",
+      "config_hash": "194cfe52281f9acc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        292
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 292,
+      "stored_ap": 0.5273235050475636
+    },
+    {
+      "run_id": "M_DCdetector/psm/seed42",
+      "config_hash": "ae7fdb16e2db4e70",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        293
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 293,
+      "stored_ap": 0.45943027764498773
+    },
+    {
+      "run_id": "M_DCdetector/psm/seed43",
+      "config_hash": "47d00f0a7be92a34",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        294
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 294,
+      "stored_ap": 0.5567837968766874
+    },
+    {
+      "run_id": "M_DCdetector/psm/seed44",
+      "config_hash": "64606e5dda792678",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        295
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 295,
+      "stored_ap": 0.5118407817775472
+    },
+    {
+      "run_id": "M_DCdetector/psm/seed45",
+      "config_hash": "0509e8568223febd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        296
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 296,
+      "stored_ap": 0.48134652778983505
+    },
+    {
+      "run_id": "M_DCdetector/psm/seed46",
+      "config_hash": "e7cab1a7a48df9cc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        297
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 297,
+      "stored_ap": 0.46761843675313153
+    },
+    {
+      "run_id": "M_GDN/psm/seed42",
+      "config_hash": "715d8aa0490a9527",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        278
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 278,
+      "stored_ap": 0.5199728323315232
+    },
+    {
+      "run_id": "M_GDN/psm/seed43",
+      "config_hash": "d923700b62669a0d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        279
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 279,
+      "stored_ap": 0.5256352604931595
+    },
+    {
+      "run_id": "M_GDN/psm/seed44",
+      "config_hash": "979020ced7666de9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        280
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 280,
+      "stored_ap": 0.5332595912855218
+    },
+    {
+      "run_id": "M_GDN/psm/seed45",
+      "config_hash": "90297b3561b89acb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        281
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 281,
+      "stored_ap": 0.5272136548726792
+    },
+    {
+      "run_id": "M_GDN/psm/seed46",
+      "config_hash": "e53e28676fc3bf7c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        282
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 282,
+      "stored_ap": 0.527920071591753
+    },
+    {
+      "run_id": "M_MTADGAT/psm/seed42",
+      "config_hash": "ef49cdd9cb44785f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        283
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 283,
+      "stored_ap": 0.5461041464856828
+    },
+    {
+      "run_id": "M_MTADGAT/psm/seed43",
+      "config_hash": "f01d626d368b40f8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        284
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 284,
+      "stored_ap": 0.5397697826186676
+    },
+    {
+      "run_id": "M_MTADGAT/psm/seed44",
+      "config_hash": "0c300be51522cf03",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        285
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 285,
+      "stored_ap": 0.5632037907792319
+    },
+    {
+      "run_id": "M_MTADGAT/psm/seed45",
+      "config_hash": "94109291e165c858",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        286
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 286,
+      "stored_ap": 0.5721506059302129
+    },
+    {
+      "run_id": "M_MTADGAT/psm/seed46",
+      "config_hash": "5ebf67b5b4b2078a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        287
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 287,
+      "stored_ap": 0.5503312598051453
+    },
+    {
+      "run_id": "M_OmniAnomaly/psm/seed42",
+      "config_hash": "7d546f610fab57b0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        298
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 298,
+      "stored_ap": 0.5996906290697501
+    },
+    {
+      "run_id": "M_OmniAnomaly/psm/seed43",
+      "config_hash": "6bbc090151d90d56",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        299
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 299,
+      "stored_ap": 0.577909747727299
+    },
+    {
+      "run_id": "M_OmniAnomaly/psm/seed44",
+      "config_hash": "8ef52751c45c3785",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        300
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 300,
+      "stored_ap": 0.5667192612062921
+    },
+    {
+      "run_id": "M_OmniAnomaly/psm/seed45",
+      "config_hash": "ec3956c86a20b966",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        301
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 301,
+      "stored_ap": 0.5718693021434671
+    },
+    {
+      "run_id": "M_OmniAnomaly/psm/seed46",
+      "config_hash": "08add0de6a6778ef",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        302
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 302,
+      "stored_ap": 0.5844919732725167
+    },
+    {
+      "run_id": "M_TranAD/psm/seed42",
+      "config_hash": "65ca49b741e90b07",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        273
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 273,
+      "stored_ap": 0.5434345013194966
+    },
+    {
+      "run_id": "M_TranAD/psm/seed43",
+      "config_hash": "56283cf37a8f4ddd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        274
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 274,
+      "stored_ap": 0.49899414744313386
+    },
+    {
+      "run_id": "M_TranAD/psm/seed44",
+      "config_hash": "35236a1be9633579",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        275
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 275,
+      "stored_ap": 0.54142226032765
+    },
+    {
+      "run_id": "M_TranAD/psm/seed45",
+      "config_hash": "f129ed22e769210f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        276
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 276,
+      "stored_ap": 0.5349601371321554
+    },
+    {
+      "run_id": "M_TranAD/psm/seed46",
+      "config_hash": "91691f344fd427d3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        277
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 277,
+      "stored_ap": 0.5271758526649709
+    },
+    {
+      "run_id": "M_USAD/psm/seed42",
+      "config_hash": "22f6432c88bab06c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        268
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 268,
+      "stored_ap": 0.4145749508703508
+    },
+    {
+      "run_id": "M_USAD/psm/seed43",
+      "config_hash": "1818a8d30386d786",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        269
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 269,
+      "stored_ap": 0.3504357707763641
+    },
+    {
+      "run_id": "M_USAD/psm/seed44",
+      "config_hash": "9316c008fac9af1e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        270
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 270,
+      "stored_ap": 0.4311349853861753
+    },
+    {
+      "run_id": "M_USAD/psm/seed45",
+      "config_hash": "75da7101aae0a925",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        271
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 271,
+      "stored_ap": 0.36628978762052417
+    },
+    {
+      "run_id": "M_USAD/psm/seed46",
+      "config_hash": "5a039d096f48d74b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        272
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 272,
+      "stored_ap": 0.2754622954873967
+    },
+    {
+      "run_id": "P_DLinear/psm/seed42",
+      "config_hash": "a4b493363d62705c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        473
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 473,
+      "stored_ap": 0.5093790774766939
+    },
+    {
+      "run_id": "P_DLinear/psm/seed43",
+      "config_hash": "307885439684231d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        474
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 474,
+      "stored_ap": 0.5202073957504747
+    },
+    {
+      "run_id": "P_DLinear/psm/seed44",
+      "config_hash": "6ac0cf0df9636900",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        475
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 475,
+      "stored_ap": 0.4971527277776393
+    },
+    {
+      "run_id": "P_DLinear/psm/seed45",
+      "config_hash": "2ab324860a2db982",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        476
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 476,
+      "stored_ap": 0.4872624717934993
+    },
+    {
+      "run_id": "P_DLinear/psm/seed46",
+      "config_hash": "f2061dc70f405a80",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        477
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 477,
+      "stored_ap": 0.517726814886385
+    },
+    {
+      "run_id": "P_ImputeFormer/psm/seed42",
+      "config_hash": "7f734b100b292377",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        468
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 468,
+      "stored_ap": 0.39840590772404405
+    },
+    {
+      "run_id": "P_ImputeFormer/psm/seed43",
+      "config_hash": "7e84438d63f7e3ba",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        469
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 469,
+      "stored_ap": 0.3702402694383254
+    },
+    {
+      "run_id": "P_ImputeFormer/psm/seed44",
+      "config_hash": "c10b8dc0b02217a3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        470
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 470,
+      "stored_ap": 0.3957554707813462
+    },
+    {
+      "run_id": "P_ImputeFormer/psm/seed45",
+      "config_hash": "06671b979978f71b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        471
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 471,
+      "stored_ap": 0.39252343596256695
+    },
+    {
+      "run_id": "P_ImputeFormer/psm/seed46",
+      "config_hash": "8b92615dd6308dba",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        472
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 472,
+      "stored_ap": 0.38455150510821356
+    },
+    {
+      "run_id": "P_PatchTST/psm/seed42",
+      "config_hash": "ee1f668af2b2a03d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        458
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 458,
+      "stored_ap": 0.46723141716941013
+    },
+    {
+      "run_id": "P_PatchTST/psm/seed43",
+      "config_hash": "8ac17f082ba816c9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        459
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 459,
+      "stored_ap": 0.5044059157616722
+    },
+    {
+      "run_id": "P_PatchTST/psm/seed44",
+      "config_hash": "1380c02b97a21395",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        460
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 460,
+      "stored_ap": 0.46453442032001335
+    },
+    {
+      "run_id": "P_PatchTST/psm/seed45",
+      "config_hash": "07e528cb67517624",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        461
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 461,
+      "stored_ap": 0.4639778260362022
+    },
+    {
+      "run_id": "P_PatchTST/psm/seed46",
+      "config_hash": "34f7c9c096fa794e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        462
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 462,
+      "stored_ap": 0.45086186016084384
+    },
+    {
+      "run_id": "P_SAITS/psm/seed42",
+      "config_hash": "9e7ceeb2adba1cfd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        453
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 453,
+      "stored_ap": 0.5730465359630951
+    },
+    {
+      "run_id": "P_SAITS/psm/seed43",
+      "config_hash": "3d55b988dd8edc89",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        454
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 454,
+      "stored_ap": 0.5702885315663968
+    },
+    {
+      "run_id": "P_SAITS/psm/seed44",
+      "config_hash": "821ba8ef60bb105e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        455
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 455,
+      "stored_ap": 0.5661046077258494
+    },
+    {
+      "run_id": "P_SAITS/psm/seed45",
+      "config_hash": "3beb4bd3ea56f505",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        456
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 456,
+      "stored_ap": 0.5583585711442998
+    },
+    {
+      "run_id": "P_SAITS/psm/seed46",
+      "config_hash": "72d3cf8b8285f8bd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        457
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 457,
+      "stored_ap": 0.5771418966077313
+    },
+    {
+      "run_id": "P_TEFN/psm/seed42",
+      "config_hash": "c242a53d96577389",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        488
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 488,
+      "stored_ap": 0.36688878168577505
+    },
+    {
+      "run_id": "P_TEFN/psm/seed43",
+      "config_hash": "3f43e59aaf4909b4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        489
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 489,
+      "stored_ap": 0.4628688517194882
+    },
+    {
+      "run_id": "P_TEFN/psm/seed44",
+      "config_hash": "a98207f21bd10370",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        490
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 490,
+      "stored_ap": 0.3972986008889592
+    },
+    {
+      "run_id": "P_TEFN/psm/seed45",
+      "config_hash": "d8c2373d431c3533",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        491
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 491,
+      "stored_ap": 0.41141749795686905
+    },
+    {
+      "run_id": "P_TEFN/psm/seed46",
+      "config_hash": "f4771d9fa46f128a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        492
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 492,
+      "stored_ap": 0.380236337919295
+    },
+    {
+      "run_id": "P_TimeMixer/psm/seed42",
+      "config_hash": "5d38e710eb26d74f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        483
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 483,
+      "stored_ap": 0.5310024113695538
+    },
+    {
+      "run_id": "P_TimeMixer/psm/seed43",
+      "config_hash": "d03070749ba9dde2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        484
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 484,
+      "stored_ap": 0.55285102665253
+    },
+    {
+      "run_id": "P_TimeMixer/psm/seed44",
+      "config_hash": "498966f53e302040",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        485
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 485,
+      "stored_ap": 0.4740362583731065
+    },
+    {
+      "run_id": "P_TimeMixer/psm/seed45",
+      "config_hash": "19c18fb6d441bade",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        486
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 486,
+      "stored_ap": 0.5109269245741263
+    },
+    {
+      "run_id": "P_TimeMixer/psm/seed46",
+      "config_hash": "19e1be7ae45316a3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        487
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 487,
+      "stored_ap": 0.5061482524639156
+    },
+    {
+      "run_id": "P_TimesNet/psm/seed42",
+      "config_hash": "e617071390d910ff",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        463
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 463,
+      "stored_ap": 0.5413852460677919
+    },
+    {
+      "run_id": "P_TimesNet/psm/seed43",
+      "config_hash": "97f5059fcc219b29",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        464
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 464,
+      "stored_ap": 0.5771041745352852
+    },
+    {
+      "run_id": "P_TimesNet/psm/seed44",
+      "config_hash": "3b4af74b0b926920",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        465
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 465,
+      "stored_ap": 0.5361497769508236
+    },
+    {
+      "run_id": "P_TimesNet/psm/seed45",
+      "config_hash": "e2255c2ec0726d38",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        466
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 466,
+      "stored_ap": 0.5796627786937236
+    },
+    {
+      "run_id": "P_TimesNet/psm/seed46",
+      "config_hash": "1e58d03df5a2bd58",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        467
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 467,
+      "stored_ap": 0.5616570806575927
+    },
+    {
+      "run_id": "P_iTransformer/psm/seed42",
+      "config_hash": "7fd134d02263272e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        478
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 478,
+      "stored_ap": 0.4086252567921727
+    },
+    {
+      "run_id": "P_iTransformer/psm/seed43",
+      "config_hash": "e8df6742205bd01a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        479
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 479,
+      "stored_ap": 0.42691569076694863
+    },
+    {
+      "run_id": "P_iTransformer/psm/seed44",
+      "config_hash": "d524fd962ab08062",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        480
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 480,
+      "stored_ap": 0.4086989352899549
+    },
+    {
+      "run_id": "P_iTransformer/psm/seed45",
+      "config_hash": "898eb7e955114aa5",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        481
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 481,
+      "stored_ap": 0.44217965680200494
+    },
+    {
+      "run_id": "P_iTransformer/psm/seed46",
+      "config_hash": "2a334ad31817158b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        482
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 482,
+      "stored_ap": 0.39851565476948997
+    },
+    {
+      "run_id": "B01a_global_zscore/smap/seed42",
+      "config_hash": "82a6b15132118ac6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        184
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 184,
+      "stored_ap": 0.11030568567988261
+    },
+    {
+      "run_id": "B01b_rolling_zscore/smap/seed42",
+      "config_hash": "baad7ec9638acc41",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        187
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 187,
+      "stored_ap": 0.15497079791462817
+    },
+    {
+      "run_id": "B02a_ewma/smap/seed42",
+      "config_hash": "295f38bd74d9ee3c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        189
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 189,
+      "stored_ap": 0.11125487285311136
+    },
+    {
+      "run_id": "B02b_cusum/smap/seed42",
+      "config_hash": "e9eea2748219f402",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        190
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 190,
+      "stored_ap": 0.09788636951749072
+    },
+    {
+      "run_id": "B03a_PCA_SPE/smap/seed42",
+      "config_hash": "d9b534fe74db46fd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        192
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 192,
+      "stored_ap": 0.1271545434366273
+    },
+    {
+      "run_id": "B03b_PCA_T2/smap/seed42",
+      "config_hash": "761f3565b6a87e61",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        193
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 193,
+      "stored_ap": 0.10877927327189621
+    },
+    {
+      "run_id": "B04_IsolationForest/smap/seed42",
+      "config_hash": "664336746027e519",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        195
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 195,
+      "stored_ap": 0.16132870080928577
+    },
+    {
+      "run_id": "B05_OneClassSVM/smap/seed42",
+      "config_hash": "701ef4141a165f92",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        198
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 198,
+      "stored_ap": 0.0968779375052467
+    },
+    {
+      "run_id": "B06_AR_Ridge/smap/seed42",
+      "config_hash": "f0267f8b83f17f01",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        200
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 200,
+      "stored_ap": 0.10935553973642899
+    },
+    {
+      "run_id": "B07_VAR_Ridge/smap/seed42",
+      "config_hash": "734ad9e18370515a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        201
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 201,
+      "stored_ap": 0.1052867710740347
+    },
+    {
+      "run_id": "B08_VAR_Lasso/smap/seed42",
+      "config_hash": "bea08ec48a027788",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        202
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 202,
+      "stored_ap": 0.10431950231194699
+    },
+    {
+      "run_id": "M_AnomalyTransformer/smap/seed42",
+      "config_hash": "9cafae0979ffd315",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        253
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 253,
+      "stored_ap": 0.10351327205569465
+    },
+    {
+      "run_id": "M_AnomalyTransformer/smap/seed43",
+      "config_hash": "57598f897a5fe058",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        254
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 254,
+      "stored_ap": 0.11093801355546427
+    },
+    {
+      "run_id": "M_AnomalyTransformer/smap/seed44",
+      "config_hash": "d7c82ae238047b4d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        255
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 255,
+      "stored_ap": 0.10798468858940342
+    },
+    {
+      "run_id": "M_AnomalyTransformer/smap/seed45",
+      "config_hash": "5c9d26cb27c5bdea",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        256
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 256,
+      "stored_ap": 0.12361761434895342
+    },
+    {
+      "run_id": "M_AnomalyTransformer/smap/seed46",
+      "config_hash": "c27eebd83ee18653",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        257
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 257,
+      "stored_ap": 0.10437188835998706
+    },
+    {
+      "run_id": "M_DCdetector/smap/seed42",
+      "config_hash": "6669578667da18db",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        258
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 258,
+      "stored_ap": 0.11490009162889539
+    },
+    {
+      "run_id": "M_DCdetector/smap/seed43",
+      "config_hash": "f7ec56a1224393ec",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        259
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 259,
+      "stored_ap": 0.11405604192861216
+    },
+    {
+      "run_id": "M_DCdetector/smap/seed44",
+      "config_hash": "d3583b53fd0cc84d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        260
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 260,
+      "stored_ap": 0.12601181132019518
+    },
+    {
+      "run_id": "M_DCdetector/smap/seed45",
+      "config_hash": "eaa711cc5f1f558c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        261
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 261,
+      "stored_ap": 0.12391065177149653
+    },
+    {
+      "run_id": "M_DCdetector/smap/seed46",
+      "config_hash": "2d2f2581b1b5a8ea",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        262
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 262,
+      "stored_ap": 0.11569449788693707
+    },
+    {
+      "run_id": "M_GDN/smap/seed42",
+      "config_hash": "6e1e4e414447fd20",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        233
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 233,
+      "stored_ap": 0.10968011851974639
+    },
+    {
+      "run_id": "M_GDN/smap/seed43",
+      "config_hash": "3b8cb970548f6c72",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        239
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 239,
+      "stored_ap": 0.11227111648286456
+    },
+    {
+      "run_id": "M_GDN/smap/seed44",
+      "config_hash": "9f049b34840d6ee6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        241
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 241,
+      "stored_ap": 0.10967278500556284
+    },
+    {
+      "run_id": "M_GDN/smap/seed45",
+      "config_hash": "3438da7f30a86606",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        246
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 246,
+      "stored_ap": 0.11507343074013447
+    },
+    {
+      "run_id": "M_GDN/smap/seed46",
+      "config_hash": "6f831896fbd8034b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        247
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 247,
+      "stored_ap": 0.11349056431148014
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed42",
+      "config_hash": "24d7e7b7c483db50",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        248
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 248,
+      "stored_ap": 0.10821760625499548
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed43",
+      "config_hash": "69bc5c586c4280f3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        249
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 249,
+      "stored_ap": 0.10568995083560395
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed44",
+      "config_hash": "5b4c9bb3892db5ae",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        250
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 250,
+      "stored_ap": 0.11086977131964046
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed45",
+      "config_hash": "331d0dec9058fcd9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        251
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 251,
+      "stored_ap": 0.1112430549769315
+    },
+    {
+      "run_id": "M_MTADGAT/smap/seed46",
+      "config_hash": "007a271f16010091",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        252
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 252,
+      "stored_ap": 0.11343223494619264
+    },
+    {
+      "run_id": "M_OmniAnomaly/smap/seed42",
+      "config_hash": "78be021859c9ffa3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        263
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 263,
+      "stored_ap": 0.10787280507835392
+    },
+    {
+      "run_id": "M_OmniAnomaly/smap/seed43",
+      "config_hash": "37f48291c3eed8d7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        264
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 264,
+      "stored_ap": 0.10837523641773947
+    },
+    {
+      "run_id": "M_OmniAnomaly/smap/seed44",
+      "config_hash": "227740fece36b675",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        265
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 265,
+      "stored_ap": 0.10297536754733219
+    },
+    {
+      "run_id": "M_OmniAnomaly/smap/seed45",
+      "config_hash": "3b4fe6f3387dce76",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        266
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 266,
+      "stored_ap": 0.09955527479624322
+    },
+    {
+      "run_id": "M_OmniAnomaly/smap/seed46",
+      "config_hash": "b1f23f934a505482",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        267
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 267,
+      "stored_ap": 0.10762479563108873
+    },
+    {
+      "run_id": "M_TranAD/smap/seed42",
+      "config_hash": "25a0016e20ba7757",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        217
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 217,
+      "stored_ap": 0.1118774787928089
+    },
+    {
+      "run_id": "M_TranAD/smap/seed43",
+      "config_hash": "fb73586d429a4287",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        222
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 222,
+      "stored_ap": 0.1046552694260154
+    },
+    {
+      "run_id": "M_TranAD/smap/seed44",
+      "config_hash": "2fcf555872dfbdd9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        225
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 225,
+      "stored_ap": 0.11599218373737537
+    },
+    {
+      "run_id": "M_TranAD/smap/seed45",
+      "config_hash": "a90478d9df875240",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        226
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 226,
+      "stored_ap": 0.12113340448161761
+    },
+    {
+      "run_id": "M_TranAD/smap/seed46",
+      "config_hash": "ef5b96a3436fa4fa",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        229
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 229,
+      "stored_ap": 0.10953460127897124
+    },
+    {
+      "run_id": "M_USAD/smap/seed42",
+      "config_hash": "ab81b54c41db3603",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        196
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 196,
+      "stored_ap": 0.12920826718281395
+    },
+    {
+      "run_id": "M_USAD/smap/seed43",
+      "config_hash": "528eb05a6b40d019",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        197
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 197,
+      "stored_ap": 0.11459420757465981
+    },
+    {
+      "run_id": "M_USAD/smap/seed44",
+      "config_hash": "6fc0bc1cbe6e56ae",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        199
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 199,
+      "stored_ap": 0.0959980754583832
+    },
+    {
+      "run_id": "M_USAD/smap/seed45",
+      "config_hash": "15ca5d3b4b33b2c1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        206
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 206,
+      "stored_ap": 0.13011840187208448
+    },
+    {
+      "run_id": "M_USAD/smap/seed46",
+      "config_hash": "6f24bc9362c1df06",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        212
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 212,
+      "stored_ap": 0.09848993563760923
+    },
+    {
+      "run_id": "P_DLinear/smap/seed42",
+      "config_hash": "3606c82719a631f8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        433
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 433,
+      "stored_ap": 0.10818271052389748
+    },
+    {
+      "run_id": "P_DLinear/smap/seed43",
+      "config_hash": "7e8817ed74d34e54",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        434
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 434,
+      "stored_ap": 0.10919130622106302
+    },
+    {
+      "run_id": "P_DLinear/smap/seed44",
+      "config_hash": "bae54609a10bc608",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        435
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 435,
+      "stored_ap": 0.10846895498673467
+    },
+    {
+      "run_id": "P_DLinear/smap/seed45",
+      "config_hash": "2ed429363e7cb7e6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        436
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 436,
+      "stored_ap": 0.10949096006071207
+    },
+    {
+      "run_id": "P_DLinear/smap/seed46",
+      "config_hash": "fdbb91f7f284294a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        437
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 437,
+      "stored_ap": 0.10760810799777984
+    },
+    {
+      "run_id": "P_ImputeFormer/smap/seed42",
+      "config_hash": "ae97ac2086b3a612",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        428
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 428,
+      "stored_ap": 0.18510968668165223
+    },
+    {
+      "run_id": "P_ImputeFormer/smap/seed43",
+      "config_hash": "2476ea4b9b0e5472",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        429
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 429,
+      "stored_ap": 0.15753183111668592
+    },
+    {
+      "run_id": "P_ImputeFormer/smap/seed44",
+      "config_hash": "ec7c21713715ade2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        430
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 430,
+      "stored_ap": 0.18151352804640947
+    },
+    {
+      "run_id": "P_ImputeFormer/smap/seed45",
+      "config_hash": "c9c1297d3d83be34",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        431
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 431,
+      "stored_ap": 0.18285133694336866
+    },
+    {
+      "run_id": "P_ImputeFormer/smap/seed46",
+      "config_hash": "249ac715c7c3f1c6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        432
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 432,
+      "stored_ap": 0.1500546372436047
+    },
+    {
+      "run_id": "P_PatchTST/smap/seed42",
+      "config_hash": "cc8326b44251fce7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        418
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 418,
+      "stored_ap": 0.1348860589833153
+    },
+    {
+      "run_id": "P_PatchTST/smap/seed43",
+      "config_hash": "ed21c91f3c4fbf69",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        419
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 419,
+      "stored_ap": 0.1398112584208898
+    },
+    {
+      "run_id": "P_PatchTST/smap/seed44",
+      "config_hash": "ab6ef96fd8ba7994",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        420
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 420,
+      "stored_ap": 0.12300317888727558
+    },
+    {
+      "run_id": "P_PatchTST/smap/seed45",
+      "config_hash": "25409188ada13f28",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        421
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 421,
+      "stored_ap": 0.13364365216376223
+    },
+    {
+      "run_id": "P_PatchTST/smap/seed46",
+      "config_hash": "6adb74aa3f13f590",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        422
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 422,
+      "stored_ap": 0.1069273778666876
+    },
+    {
+      "run_id": "P_SAITS/smap/seed42",
+      "config_hash": "29f31512c653026a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        413
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 413,
+      "stored_ap": 0.15878219204192656
+    },
+    {
+      "run_id": "P_SAITS/smap/seed43",
+      "config_hash": "f990d01769388238",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        414
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 414,
+      "stored_ap": 0.1596105137334153
+    },
+    {
+      "run_id": "P_SAITS/smap/seed44",
+      "config_hash": "301bc7778f3d13a6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        415
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 415,
+      "stored_ap": 0.15419916493166808
+    },
+    {
+      "run_id": "P_SAITS/smap/seed45",
+      "config_hash": "68cac5bcb93a866b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        416
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 416,
+      "stored_ap": 0.1396461641425321
+    },
+    {
+      "run_id": "P_SAITS/smap/seed46",
+      "config_hash": "fe4ad52aaf8628f2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        417
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 417,
+      "stored_ap": 0.1656508035479928
+    },
+    {
+      "run_id": "P_TEFN/smap/seed42",
+      "config_hash": "f929ea0fca8d33fa",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        448
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 448,
+      "stored_ap": 0.1073213154148158
+    },
+    {
+      "run_id": "P_TEFN/smap/seed43",
+      "config_hash": "ff82896e4d9f4bf9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        449
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 449,
+      "stored_ap": 0.11316157535033278
+    },
+    {
+      "run_id": "P_TEFN/smap/seed44",
+      "config_hash": "3d9b3a2874070665",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        450
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 450,
+      "stored_ap": 0.10824849708590673
+    },
+    {
+      "run_id": "P_TEFN/smap/seed45",
+      "config_hash": "4438b0c4b1e1620a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        451
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 451,
+      "stored_ap": 0.11016194344861226
+    },
+    {
+      "run_id": "P_TEFN/smap/seed46",
+      "config_hash": "60bd1850339a5f5e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        452
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 452,
+      "stored_ap": 0.1094824766426714
+    },
+    {
+      "run_id": "P_TimeMixer/smap/seed42",
+      "config_hash": "76b2909046c513d8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        443
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 443,
+      "stored_ap": 0.11058434510483886
+    },
+    {
+      "run_id": "P_TimeMixer/smap/seed43",
+      "config_hash": "6adf4d8c1911fc7d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        444
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 444,
+      "stored_ap": 0.11226318226653402
+    },
+    {
+      "run_id": "P_TimeMixer/smap/seed44",
+      "config_hash": "5fb4170797b5bc31",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        445
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 445,
+      "stored_ap": 0.11061820161138791
+    },
+    {
+      "run_id": "P_TimeMixer/smap/seed45",
+      "config_hash": "f26b10553943077d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        446
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 446,
+      "stored_ap": 0.1112479857717312
+    },
+    {
+      "run_id": "P_TimeMixer/smap/seed46",
+      "config_hash": "ea9110a755189fdb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        447
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 447,
+      "stored_ap": 0.11067023919545975
+    },
+    {
+      "run_id": "P_TimesNet/smap/seed42",
+      "config_hash": "b02d22d72ad3d619",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        423
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 423,
+      "stored_ap": 0.1453417907831799
+    },
+    {
+      "run_id": "P_TimesNet/smap/seed43",
+      "config_hash": "042cb983caf37a89",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        424
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 424,
+      "stored_ap": 0.1396873337462139
+    },
+    {
+      "run_id": "P_TimesNet/smap/seed44",
+      "config_hash": "d79d6c8059e05bf9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        425
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 425,
+      "stored_ap": 0.14200507495506584
+    },
+    {
+      "run_id": "P_TimesNet/smap/seed45",
+      "config_hash": "b588ecf912e15c41",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        426
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 426,
+      "stored_ap": 0.1398260634260342
+    },
+    {
+      "run_id": "P_TimesNet/smap/seed46",
+      "config_hash": "08446840c8cb0b1b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        427
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 427,
+      "stored_ap": 0.15198677367369737
+    },
+    {
+      "run_id": "P_iTransformer/smap/seed42",
+      "config_hash": "21152b00ec1ed3aa",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        438
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 438,
+      "stored_ap": 0.12902397658576242
+    },
+    {
+      "run_id": "P_iTransformer/smap/seed43",
+      "config_hash": "d3c4960a239c6c32",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        439
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 439,
+      "stored_ap": 0.1331759284164079
+    },
+    {
+      "run_id": "P_iTransformer/smap/seed44",
+      "config_hash": "782fd31aa08c92e1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        440
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 440,
+      "stored_ap": 0.13513936622680345
+    },
+    {
+      "run_id": "P_iTransformer/smap/seed45",
+      "config_hash": "25f6f8584603632a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        441
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 441,
+      "stored_ap": 0.13335381011043526
+    },
+    {
+      "run_id": "P_iTransformer/smap/seed46",
+      "config_hash": "2555e800f7ac7119",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        442
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 442,
+      "stored_ap": 0.12963267185979913
+    },
+    {
+      "run_id": "B01a_global_zscore/swat/seed42",
+      "config_hash": "e9210f33f86e0ff1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        216
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 216,
+      "stored_ap": 0.4828636175719737
+    },
+    {
+      "run_id": "B01b_rolling_zscore/swat/seed42",
+      "config_hash": "5d3b01afd9babba6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        218
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 218,
+      "stored_ap": 0.09230907441822112
+    },
+    {
+      "run_id": "B02a_ewma/swat/seed42",
+      "config_hash": "bb6f6c0104af39c2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        219
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 219,
+      "stored_ap": 0.7254488133934739
+    },
+    {
+      "run_id": "B02b_cusum/swat/seed42",
+      "config_hash": "f31a7cb1fcaa9c88",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        220
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 220,
+      "stored_ap": 0.12134435934536987
+    },
+    {
+      "run_id": "B03a_PCA_SPE/swat/seed42",
+      "config_hash": "3fc77fe7df1e3a30",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        221
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 221,
+      "stored_ap": 0.7216388694835378
+    },
+    {
+      "run_id": "B03b_PCA_T2/swat/seed42",
+      "config_hash": "122d5388a272e607",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        223
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 223,
+      "stored_ap": 0.7041131456427107
+    },
+    {
+      "run_id": "B04_IsolationForest/swat/seed42",
+      "config_hash": "866a7ac1aa622e16",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        224
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 224,
+      "stored_ap": 0.6400256626791944
+    },
+    {
+      "run_id": "B05_OneClassSVM/swat/seed42",
+      "config_hash": "25c66e2b448cde41",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        227
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 227,
+      "stored_ap": 0.7269872429877003
+    },
+    {
+      "run_id": "B06_AR_Ridge/swat/seed42",
+      "config_hash": "68f8467c2b743e21",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        228
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 228,
+      "stored_ap": 0.17804253848919904
+    },
+    {
+      "run_id": "B07_VAR_Ridge/swat/seed42",
+      "config_hash": "8f0d5c6ca2334dd8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        230
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 230,
+      "stored_ap": 0.7061657948063282
+    },
+    {
+      "run_id": "B08_VAR_Lasso/swat/seed42",
+      "config_hash": "7753bc4590f43680",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        231
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 231,
+      "stored_ap": 0.7129914013578039
+    },
+    {
+      "run_id": "M_AnomalyTransformer/swat/seed42",
+      "config_hash": "86dea9074698ba71",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        323
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 323,
+      "stored_ap": 0.7404765663744715
+    },
+    {
+      "run_id": "M_AnomalyTransformer/swat/seed43",
+      "config_hash": "718246de17e66328",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        324
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 324,
+      "stored_ap": 0.6913275961302383
+    },
+    {
+      "run_id": "M_AnomalyTransformer/swat/seed44",
+      "config_hash": "cdf21c66fa4074c1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        325
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 325,
+      "stored_ap": 0.7089640802353818
+    },
+    {
+      "run_id": "M_AnomalyTransformer/swat/seed45",
+      "config_hash": "99fab0f92cb002c8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        326
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 326,
+      "stored_ap": 0.6845297596264948
+    },
+    {
+      "run_id": "M_AnomalyTransformer/swat/seed46",
+      "config_hash": "800d16520c8087a7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        327
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 327,
+      "stored_ap": 0.7627032021107524
+    },
+    {
+      "run_id": "M_DCdetector/swat/seed42",
+      "config_hash": "830a276804b5a0d2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        328
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 328,
+      "stored_ap": 0.2680318186495031
+    },
+    {
+      "run_id": "M_DCdetector/swat/seed43",
+      "config_hash": "6efa58d7533cf401",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        329
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 329,
+      "stored_ap": 0.2432502387728515
+    },
+    {
+      "run_id": "M_DCdetector/swat/seed44",
+      "config_hash": "b51b7398d5218192",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        330
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 330,
+      "stored_ap": 0.7589273339755677
+    },
+    {
+      "run_id": "M_DCdetector/swat/seed45",
+      "config_hash": "42b259d37fe39025",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        331
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 331,
+      "stored_ap": 0.7301763317626828
+    },
+    {
+      "run_id": "M_DCdetector/swat/seed46",
+      "config_hash": "fd31a1eeae757bc6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        332
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 332,
+      "stored_ap": 0.37581793029205085
+    },
+    {
+      "run_id": "M_GDN/swat/seed42",
+      "config_hash": "8dbf8da089c6af7a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        313
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 313,
+      "stored_ap": 0.7313809630933884
+    },
+    {
+      "run_id": "M_GDN/swat/seed43",
+      "config_hash": "5a1dddc551998cb0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        314
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 314,
+      "stored_ap": 0.7215282597222588
+    },
+    {
+      "run_id": "M_GDN/swat/seed44",
+      "config_hash": "8c8d8c6d08b3d3e2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        315
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 315,
+      "stored_ap": 0.7547878852631522
+    },
+    {
+      "run_id": "M_GDN/swat/seed45",
+      "config_hash": "59b4f35a0221da29",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        316
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 316,
+      "stored_ap": 0.7149440513253604
+    },
+    {
+      "run_id": "M_GDN/swat/seed46",
+      "config_hash": "04d6daf42ebd98f7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        317
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 317,
+      "stored_ap": 0.7146675271859381
+    },
+    {
+      "run_id": "M_MTADGAT/swat/seed42",
+      "config_hash": "6fde910c723b3dd4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        318
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 318,
+      "stored_ap": 0.7153875510239706
+    },
+    {
+      "run_id": "M_MTADGAT/swat/seed43",
+      "config_hash": "7a996d4b63667ff0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        319
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 319,
+      "stored_ap": 0.7165260551735949
+    },
+    {
+      "run_id": "M_MTADGAT/swat/seed44",
+      "config_hash": "b3cc26ca1c0d99a6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        320
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 320,
+      "stored_ap": 0.7234763650301521
+    },
+    {
+      "run_id": "M_MTADGAT/swat/seed45",
+      "config_hash": "1cc2ecc4d3649273",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        321
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 321,
+      "stored_ap": 0.7160156446768482
+    },
+    {
+      "run_id": "M_MTADGAT/swat/seed46",
+      "config_hash": "49fbbef433d34452",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        322
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 322,
+      "stored_ap": 0.7219867836103979
+    },
+    {
+      "run_id": "M_OmniAnomaly/swat/seed42",
+      "config_hash": "94b05667c07133ce",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        333
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 333,
+      "stored_ap": 0.7117191793229667
+    },
+    {
+      "run_id": "M_OmniAnomaly/swat/seed43",
+      "config_hash": "3b5c1ee2dad11764",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        334
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 334,
+      "stored_ap": 0.7154478714235925
+    },
+    {
+      "run_id": "M_OmniAnomaly/swat/seed44",
+      "config_hash": "c96e73bfff7adab3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        335
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 335,
+      "stored_ap": 0.7160707865242014
+    },
+    {
+      "run_id": "M_OmniAnomaly/swat/seed45",
+      "config_hash": "78cfa0e058ac8687",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        336
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 336,
+      "stored_ap": 0.7161780706247929
+    },
+    {
+      "run_id": "M_OmniAnomaly/swat/seed46",
+      "config_hash": "01669c783f46e088",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        337
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 337,
+      "stored_ap": 0.7158276656988443
+    },
+    {
+      "run_id": "M_TranAD/swat/seed42",
+      "config_hash": "a419844c95410719",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        308
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 308,
+      "stored_ap": 0.7197363776529974
+    },
+    {
+      "run_id": "M_TranAD/swat/seed43",
+      "config_hash": "73d32fa797524d3b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        309
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 309,
+      "stored_ap": 0.7211316081815111
+    },
+    {
+      "run_id": "M_TranAD/swat/seed44",
+      "config_hash": "fd06077a31a24998",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        310
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 310,
+      "stored_ap": 0.7253986197334897
+    },
+    {
+      "run_id": "M_TranAD/swat/seed45",
+      "config_hash": "19e146a56cc3b414",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        311
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 311,
+      "stored_ap": 0.7254316097801957
+    },
+    {
+      "run_id": "M_TranAD/swat/seed46",
+      "config_hash": "be45049e363fb817",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        312
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 312,
+      "stored_ap": 0.7207709926898586
+    },
+    {
+      "run_id": "M_USAD/swat/seed42",
+      "config_hash": "483311ddd261958f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        303
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 303,
+      "stored_ap": 0.14351418334282554
+    },
+    {
+      "run_id": "M_USAD/swat/seed43",
+      "config_hash": "22d07b405396ed6f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        304
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 304,
+      "stored_ap": 0.290980353050638
+    },
+    {
+      "run_id": "M_USAD/swat/seed44",
+      "config_hash": "8a72ad5befc054f2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        305
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 305,
+      "stored_ap": 0.6027689404400839
+    },
+    {
+      "run_id": "M_USAD/swat/seed45",
+      "config_hash": "6643c36073b35a32",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        306
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 306,
+      "stored_ap": 0.558069262609697
+    },
+    {
+      "run_id": "M_USAD/swat/seed46",
+      "config_hash": "3a9f04fc37f81118",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        307
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 307,
+      "stored_ap": 0.4396517621080866
+    },
+    {
+      "run_id": "P_DLinear/swat/seed42",
+      "config_hash": "b9c170cd168a6d8b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        513
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 513,
+      "stored_ap": 0.7408211525100205
+    },
+    {
+      "run_id": "P_DLinear/swat/seed43",
+      "config_hash": "e38db530a0876e51",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        514
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 514,
+      "stored_ap": 0.7286112781071605
+    },
+    {
+      "run_id": "P_DLinear/swat/seed44",
+      "config_hash": "e6e3ab317bf9ce54",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        515
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 515,
+      "stored_ap": 0.7371918237650761
+    },
+    {
+      "run_id": "P_DLinear/swat/seed45",
+      "config_hash": "2a073be2d6eb8810",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        516
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 516,
+      "stored_ap": 0.7390263596949598
+    },
+    {
+      "run_id": "P_DLinear/swat/seed46",
+      "config_hash": "747d4225a5c73e2e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        517
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 517,
+      "stored_ap": 0.7424919861838173
+    },
+    {
+      "run_id": "P_ImputeFormer/swat/seed42",
+      "config_hash": "9f1670725f23c353",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        508
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 508,
+      "stored_ap": 0.718016185227001
+    },
+    {
+      "run_id": "P_ImputeFormer/swat/seed43",
+      "config_hash": "11948023a93a1ce6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        509
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 509,
+      "stored_ap": 0.7152526190515189
+    },
+    {
+      "run_id": "P_ImputeFormer/swat/seed44",
+      "config_hash": "c22fd14385c4c9b2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        510
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 510,
+      "stored_ap": 0.7153656030664203
+    },
+    {
+      "run_id": "P_ImputeFormer/swat/seed45",
+      "config_hash": "f1add23bd37f7974",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        511
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 511,
+      "stored_ap": 0.7159796968515354
+    },
+    {
+      "run_id": "P_ImputeFormer/swat/seed46",
+      "config_hash": "c5999fd3dc736da0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        512
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 512,
+      "stored_ap": 0.7169695911021996
+    },
+    {
+      "run_id": "P_PatchTST/swat/seed42",
+      "config_hash": "210de72d7410fc61",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        498
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 498,
+      "stored_ap": 0.7392024887941975
+    },
+    {
+      "run_id": "P_PatchTST/swat/seed43",
+      "config_hash": "86459bb7344d4c20",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        499
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 499,
+      "stored_ap": 0.7371557190026985
+    },
+    {
+      "run_id": "P_PatchTST/swat/seed44",
+      "config_hash": "7d3d7661bd27ddf4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        500
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 500,
+      "stored_ap": 0.7317916535407816
+    },
+    {
+      "run_id": "P_PatchTST/swat/seed45",
+      "config_hash": "f4bfbf25a0a74573",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        501
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 501,
+      "stored_ap": 0.737112544752346
+    },
+    {
+      "run_id": "P_PatchTST/swat/seed46",
+      "config_hash": "88038cb4f4a73848",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        502
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 502,
+      "stored_ap": 0.7311731198951511
+    },
+    {
+      "run_id": "P_SAITS/swat/seed42",
+      "config_hash": "3319a301077e30ff",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        493
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 493,
+      "stored_ap": 0.7239718559194925
+    },
+    {
+      "run_id": "P_SAITS/swat/seed43",
+      "config_hash": "29d9bab290a80c9b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        494
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 494,
+      "stored_ap": 0.7271779405815447
+    },
+    {
+      "run_id": "P_SAITS/swat/seed44",
+      "config_hash": "05b2a36a8f718a69",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        495
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 495,
+      "stored_ap": 0.721168707286121
+    },
+    {
+      "run_id": "P_SAITS/swat/seed45",
+      "config_hash": "e41960c418bd9da1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        496
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 496,
+      "stored_ap": 0.727847467647973
+    },
+    {
+      "run_id": "P_SAITS/swat/seed46",
+      "config_hash": "5ae3036fd2573a52",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        497
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 497,
+      "stored_ap": 0.7264686302147427
+    },
+    {
+      "run_id": "P_TEFN/swat/seed42",
+      "config_hash": "6675bbdf4a8dd850",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        528
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 528,
+      "stored_ap": 0.09049255065200817
+    },
+    {
+      "run_id": "P_TEFN/swat/seed43",
+      "config_hash": "579a665f355ae5a4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        529
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 529,
+      "stored_ap": 0.08933919960031496
+    },
+    {
+      "run_id": "P_TEFN/swat/seed44",
+      "config_hash": "c406bd7090b3d8ac",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        530
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 530,
+      "stored_ap": 0.08927109802967254
+    },
+    {
+      "run_id": "P_TEFN/swat/seed45",
+      "config_hash": "2b8206968c91cbc3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        531
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 531,
+      "stored_ap": 0.08372548974099767
+    },
+    {
+      "run_id": "P_TEFN/swat/seed46",
+      "config_hash": "81f50eb2997c05e4",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        532
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 532,
+      "stored_ap": 0.08501202797453641
+    },
+    {
+      "run_id": "P_TimeMixer/swat/seed42",
+      "config_hash": "48ab7d35c10754a6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        523
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 523,
+      "stored_ap": 0.7214740217414715
+    },
+    {
+      "run_id": "P_TimeMixer/swat/seed43",
+      "config_hash": "caaf144cfaf57f17",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        524
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 524,
+      "stored_ap": 0.7228349599089816
+    },
+    {
+      "run_id": "P_TimeMixer/swat/seed44",
+      "config_hash": "d524167b45a2c799",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        525
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 525,
+      "stored_ap": 0.721079318050215
+    },
+    {
+      "run_id": "P_TimeMixer/swat/seed45",
+      "config_hash": "fc3814a81d504aaa",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        526
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 526,
+      "stored_ap": 0.7209353142937669
+    },
+    {
+      "run_id": "P_TimeMixer/swat/seed46",
+      "config_hash": "ab4bcbbb08bc4a68",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        527
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 527,
+      "stored_ap": 0.7141276951715059
+    },
+    {
+      "run_id": "P_TimesNet/swat/seed42",
+      "config_hash": "4d84368cc65582ff",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        503
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 503,
+      "stored_ap": 0.7257973052015984
+    },
+    {
+      "run_id": "P_TimesNet/swat/seed43",
+      "config_hash": "3f1b484c97cfdd31",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        504
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 504,
+      "stored_ap": 0.7268629086961939
+    },
+    {
+      "run_id": "P_TimesNet/swat/seed44",
+      "config_hash": "2625f224d288069b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        505
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 505,
+      "stored_ap": 0.7254173416624724
+    },
+    {
+      "run_id": "P_TimesNet/swat/seed45",
+      "config_hash": "42c4d7538eb75d30",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        506
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 506,
+      "stored_ap": 0.723348058498158
+    },
+    {
+      "run_id": "P_TimesNet/swat/seed46",
+      "config_hash": "151d116507f07f00",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        507
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 507,
+      "stored_ap": 0.725328751882082
+    },
+    {
+      "run_id": "P_iTransformer/swat/seed42",
+      "config_hash": "e8b333d11ce6ae1f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        518
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 518,
+      "stored_ap": 0.7206253540307513
+    },
+    {
+      "run_id": "P_iTransformer/swat/seed43",
+      "config_hash": "6c5aeecf6253d96a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        519
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 519,
+      "stored_ap": 0.7203548890088092
+    },
+    {
+      "run_id": "P_iTransformer/swat/seed44",
+      "config_hash": "a906e397ba229a51",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        520
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 520,
+      "stored_ap": 0.7185679283192927
+    },
+    {
+      "run_id": "P_iTransformer/swat/seed45",
+      "config_hash": "ca493649700fe74d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        521
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 521,
+      "stored_ap": 0.7193286228840718
+    },
+    {
+      "run_id": "P_iTransformer/swat/seed46",
+      "config_hash": "fffcb8ce8a720603",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        522
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 522,
+      "stored_ap": 0.7171184112110915
+    },
+    {
+      "run_id": "B01a_global_zscore/wadi/seed42",
+      "config_hash": "a682ba8d6fecf226",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        232
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 232,
+      "stored_ap": 0.08678315118325958
+    },
+    {
+      "run_id": "B01b_rolling_zscore/wadi/seed42",
+      "config_hash": "f1ba01db264e73b9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        234
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 234,
+      "stored_ap": 0.08446230814756332
+    },
+    {
+      "run_id": "B02a_ewma/wadi/seed42",
+      "config_hash": "a9d29178e8f03dbd",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        235
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 235,
+      "stored_ap": 0.0534708294198689
+    },
+    {
+      "run_id": "B02b_cusum/wadi/seed42",
+      "config_hash": "b98bf5b5d9d255fc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        236
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 236,
+      "stored_ap": 0.06080458201515612
+    },
+    {
+      "run_id": "B03a_PCA_SPE/wadi/seed42",
+      "config_hash": "765c4bca34bc207e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        237
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 237,
+      "stored_ap": 0.0656749406844091
+    },
+    {
+      "run_id": "B03b_PCA_T2/wadi/seed42",
+      "config_hash": "3d2ac6f9a348480a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        238
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 238,
+      "stored_ap": 0.17133477602628763
+    },
+    {
+      "run_id": "B04_IsolationForest/wadi/seed42",
+      "config_hash": "4493ece1d63396e0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        240
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 240,
+      "stored_ap": 0.17597724573458676
+    },
+    {
+      "run_id": "B05_OneClassSVM/wadi/seed42",
+      "config_hash": "7f46b3c7b6ef6de7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        242
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 242,
+      "stored_ap": 0.11939465192662442
+    },
+    {
+      "run_id": "B06_AR_Ridge/wadi/seed42",
+      "config_hash": "12d29831a3f81aa6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        243
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 243,
+      "stored_ap": 0.07051790632932128
+    },
+    {
+      "run_id": "B07_VAR_Ridge/wadi/seed42",
+      "config_hash": "ed6f87263a9796cb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        244
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 244,
+      "stored_ap": 0.12343148648103558
+    },
+    {
+      "run_id": "B08_VAR_Lasso/wadi/seed42",
+      "config_hash": "2cb5d289be7ec0f3",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        245
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 245,
+      "stored_ap": 0.16279345680387586
+    },
+    {
+      "run_id": "M_AnomalyTransformer/wadi/seed42",
+      "config_hash": "90031027146c3a64",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        358
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 358,
+      "stored_ap": 0.30454838839068765
+    },
+    {
+      "run_id": "M_AnomalyTransformer/wadi/seed43",
+      "config_hash": "70102051506fa46e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        359
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 359,
+      "stored_ap": 0.06191249541135787
+    },
+    {
+      "run_id": "M_AnomalyTransformer/wadi/seed44",
+      "config_hash": "fcd90c68028fdd35",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        360
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 360,
+      "stored_ap": 0.11996124661401517
+    },
+    {
+      "run_id": "M_AnomalyTransformer/wadi/seed45",
+      "config_hash": "07f3b198d1b7477a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        361
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 361,
+      "stored_ap": 0.10842834742095496
+    },
+    {
+      "run_id": "M_AnomalyTransformer/wadi/seed46",
+      "config_hash": "aad80ccabe24eaa9",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        362
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 362,
+      "stored_ap": 0.1567015971808665
+    },
+    {
+      "run_id": "M_DCdetector/wadi/seed42",
+      "config_hash": "f0efd24071da913d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        363
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 363,
+      "stored_ap": 0.24712769682351257
+    },
+    {
+      "run_id": "M_DCdetector/wadi/seed43",
+      "config_hash": "dd02e0cdb2681482",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        364
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 364,
+      "stored_ap": 0.19530417124682106
+    },
+    {
+      "run_id": "M_DCdetector/wadi/seed44",
+      "config_hash": "504672f4e9ee1b07",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        365
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 365,
+      "stored_ap": 0.20360180009398254
+    },
+    {
+      "run_id": "M_DCdetector/wadi/seed45",
+      "config_hash": "d9a7509c905b4f2f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        366
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 366,
+      "stored_ap": 0.19241481200373886
+    },
+    {
+      "run_id": "M_DCdetector/wadi/seed46",
+      "config_hash": "c54e6200549b0a2d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        367
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 367,
+      "stored_ap": 0.30473540975104807
+    },
+    {
+      "run_id": "M_GDN/wadi/seed42",
+      "config_hash": "cd134f9ce3dcbec8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        348
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 348,
+      "stored_ap": 0.40782018026726985
+    },
+    {
+      "run_id": "M_GDN/wadi/seed43",
+      "config_hash": "e705d9dc7b54e4d8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        349
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 349,
+      "stored_ap": 0.37392156437094964
+    },
+    {
+      "run_id": "M_GDN/wadi/seed44",
+      "config_hash": "3cc5985dbf60ed2e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        350
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 350,
+      "stored_ap": 0.36674007156886235
+    },
+    {
+      "run_id": "M_GDN/wadi/seed45",
+      "config_hash": "8315b37002431e9b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        351
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 351,
+      "stored_ap": 0.4133523949513691
+    },
+    {
+      "run_id": "M_GDN/wadi/seed46",
+      "config_hash": "751bec52700c6522",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        352
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 352,
+      "stored_ap": 0.4166869452535323
+    },
+    {
+      "run_id": "M_MTADGAT/wadi/seed42",
+      "config_hash": "bb81c3f49343ba75",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        353
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 353,
+      "stored_ap": 0.1747917552280778
+    },
+    {
+      "run_id": "M_MTADGAT/wadi/seed43",
+      "config_hash": "a01076f7774324b1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        354
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 354,
+      "stored_ap": 0.13744739305113107
+    },
+    {
+      "run_id": "M_MTADGAT/wadi/seed44",
+      "config_hash": "88567dcdc0a68fd2",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        355
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 355,
+      "stored_ap": 0.130355500325451
+    },
+    {
+      "run_id": "M_MTADGAT/wadi/seed45",
+      "config_hash": "cfd32576d8e0bc1b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        356
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 356,
+      "stored_ap": 0.13718790543125237
+    },
+    {
+      "run_id": "M_MTADGAT/wadi/seed46",
+      "config_hash": "2c1d9c3e910c3059",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        357
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 357,
+      "stored_ap": 0.14743002906850858
+    },
+    {
+      "run_id": "M_OmniAnomaly/wadi/seed42",
+      "config_hash": "ebe71f6ead8259cf",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        368
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 368,
+      "stored_ap": 0.33866950398713447
+    },
+    {
+      "run_id": "M_OmniAnomaly/wadi/seed43",
+      "config_hash": "9c2cd86354e093f1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        369
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 369,
+      "stored_ap": 0.336864067199187
+    },
+    {
+      "run_id": "M_OmniAnomaly/wadi/seed44",
+      "config_hash": "fe57aabec55e6a02",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        370
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 370,
+      "stored_ap": 0.34064332967576993
+    },
+    {
+      "run_id": "M_OmniAnomaly/wadi/seed45",
+      "config_hash": "7ce158678edba315",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        371
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 371,
+      "stored_ap": 0.3343853010500492
+    },
+    {
+      "run_id": "M_OmniAnomaly/wadi/seed46",
+      "config_hash": "7e4873409a479910",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        372
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 372,
+      "stored_ap": 0.33793574599183485
+    },
+    {
+      "run_id": "M_TranAD/wadi/seed42",
+      "config_hash": "5a2ce248089434e8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        343
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 343,
+      "stored_ap": 0.10066022201102438
+    },
+    {
+      "run_id": "M_TranAD/wadi/seed43",
+      "config_hash": "3d998c1cbf7068da",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        344
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 344,
+      "stored_ap": 0.11278691763675577
+    },
+    {
+      "run_id": "M_TranAD/wadi/seed44",
+      "config_hash": "d7cc930387a50772",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        345
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 345,
+      "stored_ap": 0.12669569671262004
+    },
+    {
+      "run_id": "M_TranAD/wadi/seed45",
+      "config_hash": "f5ab0cc7334e993a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        346
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 346,
+      "stored_ap": 0.10951491203406633
+    },
+    {
+      "run_id": "M_TranAD/wadi/seed46",
+      "config_hash": "2640c015fd614fc6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        347
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 347,
+      "stored_ap": 0.11675013292542542
+    },
+    {
+      "run_id": "M_USAD/wadi/seed42",
+      "config_hash": "a2fbfddc8d33d471",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        338
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 338,
+      "stored_ap": 0.17025146897052165
+    },
+    {
+      "run_id": "M_USAD/wadi/seed43",
+      "config_hash": "5539c577abace883",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        339
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 339,
+      "stored_ap": 0.113141991243674
+    },
+    {
+      "run_id": "M_USAD/wadi/seed44",
+      "config_hash": "06fbf454b585c8eb",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        340
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 340,
+      "stored_ap": 0.12783476828495513
+    },
+    {
+      "run_id": "M_USAD/wadi/seed45",
+      "config_hash": "8c61749fee7a45bf",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        341
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 341,
+      "stored_ap": 0.06473788976360584
+    },
+    {
+      "run_id": "M_USAD/wadi/seed46",
+      "config_hash": "0cff99f5ff828242",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        342
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 342,
+      "stored_ap": 0.10003154705385578
+    },
+    {
+      "run_id": "P_DLinear/wadi/seed42",
+      "config_hash": "b4182d69d557be58",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        553
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 553,
+      "stored_ap": 0.101269111368488
+    },
+    {
+      "run_id": "P_DLinear/wadi/seed43",
+      "config_hash": "65a617b054cc1b6c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        554
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 554,
+      "stored_ap": 0.10816701708719385
+    },
+    {
+      "run_id": "P_DLinear/wadi/seed44",
+      "config_hash": "0d7c2680e90b50e6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        555
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 555,
+      "stored_ap": 0.0976144330742124
+    },
+    {
+      "run_id": "P_DLinear/wadi/seed45",
+      "config_hash": "7a8c34ec5794065c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        556
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 556,
+      "stored_ap": 0.09828890598351564
+    },
+    {
+      "run_id": "P_DLinear/wadi/seed46",
+      "config_hash": "5585ab3301f590b6",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        557
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 557,
+      "stored_ap": 0.09631397984550319
+    },
+    {
+      "run_id": "P_ImputeFormer/wadi/seed42",
+      "config_hash": "fa82b5fb8f2c2b1c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        548
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 548,
+      "stored_ap": 0.11223846763401744
+    },
+    {
+      "run_id": "P_ImputeFormer/wadi/seed43",
+      "config_hash": "e8442ee1987f5c10",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        549
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 549,
+      "stored_ap": 0.08930369945010427
+    },
+    {
+      "run_id": "P_ImputeFormer/wadi/seed44",
+      "config_hash": "941f207cade8089e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        550
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 550,
+      "stored_ap": 0.06424007656328166
+    },
+    {
+      "run_id": "P_ImputeFormer/wadi/seed45",
+      "config_hash": "8f215c0e6e9c3c5c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        551
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 551,
+      "stored_ap": 0.07829707693118043
+    },
+    {
+      "run_id": "P_ImputeFormer/wadi/seed46",
+      "config_hash": "9acf75aef14f5565",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        552
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 552,
+      "stored_ap": 0.12242596857859087
+    },
+    {
+      "run_id": "P_PatchTST/wadi/seed42",
+      "config_hash": "ff5a841dc6763d9d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        538
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 538,
+      "stored_ap": 0.10176004739187901
+    },
+    {
+      "run_id": "P_PatchTST/wadi/seed43",
+      "config_hash": "1228cdfc51cbb9c0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        539
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 539,
+      "stored_ap": 0.09807334335517368
+    },
+    {
+      "run_id": "P_PatchTST/wadi/seed44",
+      "config_hash": "ebd46aa629e14748",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        540
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 540,
+      "stored_ap": 0.10932629438419755
+    },
+    {
+      "run_id": "P_PatchTST/wadi/seed45",
+      "config_hash": "a7b615f74b577c9a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        541
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 541,
+      "stored_ap": 0.09664823802641326
+    },
+    {
+      "run_id": "P_PatchTST/wadi/seed46",
+      "config_hash": "bba4cc86156fa26e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        542
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 542,
+      "stored_ap": 0.10747419509249338
+    },
+    {
+      "run_id": "P_SAITS/wadi/seed42",
+      "config_hash": "2b984faa8dfa06ae",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        533
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 533,
+      "stored_ap": 0.12131593528173014
+    },
+    {
+      "run_id": "P_SAITS/wadi/seed43",
+      "config_hash": "b693fc566e37227b",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        534
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 534,
+      "stored_ap": 0.11664292812596086
+    },
+    {
+      "run_id": "P_SAITS/wadi/seed44",
+      "config_hash": "1ab270cdd1727b06",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        535
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 535,
+      "stored_ap": 0.11757806242697935
+    },
+    {
+      "run_id": "P_SAITS/wadi/seed45",
+      "config_hash": "f7c369a5e387446f",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        536
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 536,
+      "stored_ap": 0.11855893221677767
+    },
+    {
+      "run_id": "P_SAITS/wadi/seed46",
+      "config_hash": "27b5a44c61f42eb1",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        537
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 537,
+      "stored_ap": 0.1154020483916865
+    },
+    {
+      "run_id": "P_TEFN/wadi/seed42",
+      "config_hash": "b61c88d65d077d65",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        568
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 568,
+      "stored_ap": 0.07590566411023603
+    },
+    {
+      "run_id": "P_TEFN/wadi/seed43",
+      "config_hash": "c6d2bd707355ce26",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        569
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 569,
+      "stored_ap": 0.08209511899914416
+    },
+    {
+      "run_id": "P_TEFN/wadi/seed44",
+      "config_hash": "8b57c352aa789fdc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        570
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 570,
+      "stored_ap": 0.09180550621036684
+    },
+    {
+      "run_id": "P_TEFN/wadi/seed45",
+      "config_hash": "17670e09dd2a718d",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        571
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 571,
+      "stored_ap": 0.06762534719392439
+    },
+    {
+      "run_id": "P_TEFN/wadi/seed46",
+      "config_hash": "4499a888ea8ee72e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        572
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 572,
+      "stored_ap": 0.08139758314413482
+    },
+    {
+      "run_id": "P_TimeMixer/wadi/seed42",
+      "config_hash": "bbdce527f0f9c5fc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        563
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 563,
+      "stored_ap": 0.1368724081021725
+    },
+    {
+      "run_id": "P_TimeMixer/wadi/seed43",
+      "config_hash": "f153788ac027e31a",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        564
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 564,
+      "stored_ap": 0.12232863422228539
+    },
+    {
+      "run_id": "P_TimeMixer/wadi/seed44",
+      "config_hash": "f5b819cf949d0365",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        565
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 565,
+      "stored_ap": 0.1398965530842793
+    },
+    {
+      "run_id": "P_TimeMixer/wadi/seed45",
+      "config_hash": "a515ee6c508452a7",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        566
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 566,
+      "stored_ap": 0.12655614872219306
+    },
+    {
+      "run_id": "P_TimeMixer/wadi/seed46",
+      "config_hash": "85b2bea9b01f82f0",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        567
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 567,
+      "stored_ap": 0.1109776287756574
+    },
+    {
+      "run_id": "P_TimesNet/wadi/seed42",
+      "config_hash": "4b82377184166193",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        543
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 543,
+      "stored_ap": 0.10371456650649134
+    },
+    {
+      "run_id": "P_TimesNet/wadi/seed43",
+      "config_hash": "b5b5ad55047b685c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        544
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 544,
+      "stored_ap": 0.10700852799713123
+    },
+    {
+      "run_id": "P_TimesNet/wadi/seed44",
+      "config_hash": "c9ee1834cc52d5d8",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        545
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 545,
+      "stored_ap": 0.1039188458702823
+    },
+    {
+      "run_id": "P_TimesNet/wadi/seed45",
+      "config_hash": "0316df698023ba7c",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        546
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 546,
+      "stored_ap": 0.09997189445339337
+    },
+    {
+      "run_id": "P_TimesNet/wadi/seed46",
+      "config_hash": "8bc3d5793da1d3dc",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        547
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 547,
+      "stored_ap": 0.10247053445276673
+    },
+    {
+      "run_id": "P_iTransformer/wadi/seed42",
+      "config_hash": "f269b0bc69f2f664",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        558
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 558,
+      "stored_ap": 0.11161975955915347
+    },
+    {
+      "run_id": "P_iTransformer/wadi/seed43",
+      "config_hash": "ae573afe98071eba",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        559
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 559,
+      "stored_ap": 0.11388401875210859
+    },
+    {
+      "run_id": "P_iTransformer/wadi/seed44",
+      "config_hash": "d0203499f233752e",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        560
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 560,
+      "stored_ap": 0.11269027413633016
+    },
+    {
+      "run_id": "P_iTransformer/wadi/seed45",
+      "config_hash": "265e334732b5bb75",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        561
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 561,
+      "stored_ap": 0.12043331274410322
+    },
+    {
+      "run_id": "P_iTransformer/wadi/seed46",
+      "config_hash": "8d4c9c9f1f969201",
+      "raw_same_hash_records": 1,
+      "raw_lines": [
+        562
+      ],
+      "classified_scored_records": 1,
+      "scored_line": 562,
+      "stored_ap": 0.11590180354847048
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "phase": "P1-NRS-PREREG-01",
+  "protocol_version": "p1-nrs-prereg-v1.0.0",
+  "protocol_hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+  "checks": [
+    {
+      "check": "D1–D12 deliverables present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "protocol sealed and hash verifies",
+      "ok": true,
+      "detail": {
+        "declared": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+        "recomputed": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf"
+      }
+    },
+    {
+      "check": "protocol validation all_pass",
+      "ok": true,
+      "detail": {
+        "n_checks": 16,
+        "n_failed": 0
+      }
+    },
+    {
+      "check": "data validation all_pass (>=50 checks)",
+      "ok": true,
+      "detail": {
+        "n_checks": 58,
+        "n_failed": 0
+      }
+    },
+    {
+      "check": "governance.authorisation == NOT_GRANTED",
+      "ok": true,
+      "detail": "NOT_GRANTED"
+    },
+    {
+      "check": "guard refuses formal experiments",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no formal run record exists",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "no run ledger exists",
+      "ok": true,
+      "detail": "D:\\第三篇论文\\P1_Multiscale_Stability\\results\\runs\\ledger.jsonl"
+    },
+    {
+      "check": "W1.7 original evidence blobs unchanged",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "audited project untouched after review start",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "literature metadata verified (>=20 refs, >=20 abstracts)",
+      "ok": true,
+      "detail": {
+        "refs": 24,
+        "metadata": 20,
+        "abstracts": 24
+      }
+    },
+    {
+      "check": "preregistration has all 20 sections",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "errata covers E1/E2/E3",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "test suite passes (>=200 passed)",
+      "ok": true,
+      "detail": {
+        "passed": 214,
+        "returncode": 0,
+        "tail": "214 passed, 1 skipped in 4.95s"
+      }
+    }
+  ],
+  "n_checks": 14,
+  "n_failed": 0,
+  "all_pass": true,
+  "final_status": "PAPER1_PREREGISTRATION_READY",
+  "checked_utc": "2026-12-09T06:18:46Z"
+}

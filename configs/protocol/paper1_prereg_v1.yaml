@@ -1,0 +1,225 @@
+# =============================================================================
+# Paper 1 — 预注册协议真源（SINGLE SOURCE OF TRUTH）
+# 文件：configs/protocol/paper1_prereg_v1.yaml
+# 状态：PREREGISTRATION FROZEN（等待 ChatGPT 审核；未授权正式实验）
+# 说明：
+#   * 本文件是下一阶段唯一被代码读取的协议定义（由 src/protocol.py 加载并校验）。
+#   * 全量基线项目中未被任何代码读取的 eval.yaml 不再作为执行协议依据。
+#   * 所有数值必须可追溯到已冻结协议或本阶段预注册决定；不得事后为改善指标而修改。
+#   * 任何修改必须提升 protocol_version、重新封印 protocol_hash，并在
+#     docs/PAPER1_EXPERIMENT_PREREGISTRATION.md 的偏离记录中登记。
+# =============================================================================
+
+protocol:
+  protocol_version: "p1-nrs-prereg-v1.0.0"
+  # sha256 over the canonical JSON of this document with this field masked (see PROVENANCE_SPEC §3)
+  # sealed by: python scripts/validate_protocol.py --seal
+  protocol_hash: "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf"
+  status: "FROZEN_PENDING_REVIEW"
+  supersedes: null
+  created_utc: "2026-12-09T13:00:00Z"
+  parent_protocols:
+    # every parent keeps its own split/definition; they are never mixed
+    full_baseline: "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference"
+    p1_data_protocol: "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
+
+project:
+  paper: "Paper 1 — Normal multivariate relational stability and relational anomaly evidence"
+  research_phase: "P1-NRS-PREREG-01 (preregistration; formal experiments NOT authorised)"
+  objective_document: "docs/PAPER1_RESEARCH_OBJECTIVES.md"
+  preregistration_document: "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md"
+  design_document: "docs/EXPERIMENT_DESIGN.md"
+
+data:
+  datasets:
+    - name: msl
+      display: MSL
+      role: "aerospace telemetry; relationship stability and detection"
+      canonical_dir: "D:/第三篇论文/data/canonical/msl"
+    - name: smap
+      display: SMAP
+      role: "aerospace telemetry; relationship stability and detection"
+      canonical_dir: "D:/第三篇论文/data/canonical/smap"
+    - name: psm
+      display: PSM
+      role: "server monitoring; multivariate relations"
+      canonical_dir: "D:/第三篇论文/data/canonical/psm"
+    - name: swat
+      display: SWaT
+      role: "industrial water treatment; industrial relations"
+      canonical_dir: "D:/第三篇论文/data/canonical/swat"
+    - name: wadi
+      display: WADI
+      role: "industrial water distribution; industrial relations"
+      canonical_dir: "D:/第三篇论文/data/canonical/wadi"
+  dataset_fingerprint:
+    scheme: "sha256 of canonical arrays (dtype+shape+bytes) per split, plus sha256 of raw CSV files"
+    manifest: "results/preregistration/data_fingerprints.json"
+    required: true
+  split_definition:
+    name: "FB_v1.1_90_10"
+    source: "full-baseline docs/PROTOCOL.md v1.1; enforced by src/datasets/loader.py SPLITS"
+    fit_definition: "first int(round(0.9 * T_train)) rows of the canonical official train"
+    calibration_definition: "remaining rows of the canonical official train"
+    test_definition: "official test split, evaluated once"
+    swat_warmup_trim_rows: 21600   # documented plant start-up trim, applied before the 90/10 split
+    mixing_policy: >
+      The P1 project's 60/20/20 split and the full-baseline 90/10 split must never be mixed.
+      This phase uses 90/10 exclusively because all 430 completed baseline runs and the whole
+      W1.7 calibration diagnosis were produced under it.
+    allowed_uses:
+      fit: "relationship estimation, model fitting, feature/scaler statistics"
+      calibration: "normal-score threshold calibration ONLY"
+      test: "final evaluation only, once per frozen configuration"
+    forbidden_uses:
+      - "fitting or selecting any relationship, model, feature or hyper-parameter on calibration"
+      - "fitting or selecting anything on test"
+      - "using calibration to estimate relationships that are then scored on calibration"
+  window_definition:
+    span_unit: "timesteps of the canonical series (wall-clock equivalence reported, not used)"
+    relationship_spans_steps: [32, 128, 512]   # RQ3/RQ4 pre-registered span grid
+    rq1_block_rule: "block_len = clip(round(n_fit / 10), 500, 20000); 10 contiguous blocks"
+    rq1_min_block_len: 500
+    rq1_max_block_len: 20000
+    lag_policy: "lagged dependence uses lags 1..L with L = min(16, span//8); reported explicitly"
+    overlap_policy: >-
+      relationship estimation uses non-overlapping blocks; scoring may use a causal trailing
+      window only
+
+evaluation:
+  primary_protocol: "P-CAL"
+  calibration_protocol: "empirical (1-alpha) quantile of calibration scores, numpy linear interpolation"
+  primary_fpr: 0.01
+  target_fprs: [0.001, 0.005, 0.01, 0.02, 0.05]
+  primary_metric: "auprc_ap"
+  secondary_metrics: [auroc, pr_auc_trapz, precision, recall, f1, event_recall,
+                      mean_first_detection_delay, far_per_10k_normal]
+  diagnostics_required: [realised_test_fpr, time_block_fpr, calibration_ess,
+                         effective_tail_points, threshold_bootstrap_ci, threshold_gap_over_se,
+                         score_q99_ratio, identifiability_flag]
+  time_block_fpr:
+    n_blocks: 10
+    boundary_rule: "equal-width contiguous blocks of the official test split by row order"
+    label_free: true
+  identifiability:
+    rule: "target_fpr * calibration_ESS >= 10"
+    below_rule_action: "report NOT_IDENTIFIABLE; do not claim the operating point"
+  protocol_tiers:
+    P-CAL: {role: primary, causal: true, label_free: true}
+    P-ADAPT: {role: "secondary (must be pre-registered before evaluation)", causal: true,
+              label_free: true, status: not_adopted_in_this_version}
+    P-BUDGET: {role: diagnostic, causal: false, label_free: true, primary_allowed: false}
+  forbidden:
+    - "selecting or changing the protocol because it gives a realised FPR closer to the target"
+    - "choosing thresholds, relations, features or models on test labels"
+    - "promoting P-BUDGET to the primary protocol"
+
+research:
+  rqs:
+    - id: RQ1
+      title: "stability of normal cross-variable relationship estimates"
+      hypotheses: [H1]
+      primary_metric: "within-dataset stability of estimated relations across contiguous time blocks"
+      status: "candidate, pending ChatGPT freeze"
+    - id: RQ2
+      title: "incremental detection value of relational information over marginal scores"
+      hypotheses: [H2]
+      primary_metric: "auprc_ap difference vs univariate baseline (paired block bootstrap)"
+      status: "candidate, pending ChatGPT freeze"
+    - id: RQ3
+      title: "complementarity of short- and long-span relational evidence"
+      hypotheses: [H3]
+      primary_metric: "auprc_ap of short+long vs max(short, long)"
+      status: "candidate, pending ChatGPT freeze"
+    - id: RQ4
+      title: "value of multi-span relational modelling"
+      hypotheses: [H4]
+      primary_metric: "auprc_ap across the frozen span grid"
+      status: "candidate, pending ChatGPT freeze"
+    - id: RQ5
+      title: "probabilistic conditional scoring versus deterministic relational violation scores"
+      hypotheses: []
+      primary_metric: "auprc_ap and conditional NLL, only after RQ2-H2 is supported"
+      status: "not a primary hypothesis; sequenced after H2"
+  hypothesis_ids:
+    candidates: [H1, H2, H3, H4]
+    freeze_policy: "H ids become final only after ChatGPT review; no reordering after results"
+  groups:
+    A: "univariate-only baseline score"
+    B: "cross-variable relational score"
+    C: "fusion of A and B"
+    D: "relational-structure destruction negative control (permutation / wrong edges / time-shift)"
+    E: "random-relations control with matched edge count and capacity"
+  statistics:
+    bootstrap_reps: 5000
+    resampling_unit: "time blocks (and event-level resampling for event metrics)"
+    block_length_source: "ACF of calibration scores (first lag < 1/e), clamped [10, 2000]"
+    correction: "Holm within each hypothesis family"
+    effect_size: "Cliffs delta"
+    report: [point_estimate, ci_low, ci_high, effect_size, win_tie_loss, per_dataset]
+    p_value_policy: "p-values are reported as secondary; cluster dependence must be handled;
+                     no significance claim from correlated windows"
+  primary_comparison: "B vs A (paired, same dataset/splits/seed), Holm-corrected across datasets"
+
+reproducibility:
+  random_seeds:
+    neural: [42, 43, 44, 45, 46]
+    deterministic: [42]
+  deterministic_settings:
+    torch_deterministic: true
+    cudnn_deterministic: true
+    cudnn_benchmark: false
+    cublas_workspace_config: ":4096:8"
+    pythonhashseed: from_seed
+  environment_audit: "results/preregistration/environment_prereg.json"
+
+reporting:
+  time_block_fpr: true
+  calibration_ess: true
+  effective_tail_points: true
+  threshold_bootstrap_ci: true
+  threshold_gap_over_se: true
+  score_q99_ratio: true
+  identifiability_flag: true
+  realised_test_fpr: true
+  per_dataset_tables_required: true
+  cross_protocol_merging_forbidden: true
+
+provenance:
+  spec: "docs/PROVENANCE_SPEC.md"
+  required_run_fields:
+    - protocol_version
+    - protocol_hash
+    - git_commit
+    - data_fingerprint
+    - config_hash
+    - seed
+    - dataset
+    - split_id
+    - fit_rows
+    - calibration_rows
+    - test_rows
+    - device
+    - torch_version
+    - cuda_version
+    - started_utc
+    - finished_utc
+    - status
+  recommended_run_fields:
+    - model_version
+    - model_weight_sha256
+    - score_file_sha256
+    - failure_reason
+    - protocol_yaml_sha256
+  incomplete_record_policy: "a run missing any required field cannot be marked formally completed"
+
+governance:
+  experiment_authorisation: "NOT_GRANTED"
+  allowed_now: ["preregistration documents", "code framework", "unit tests", "read-only audits"]
+  forbidden_now:
+    - "formal model training"
+    - "H1-H4 experiment execution"
+    - "W2 full baseline runs"
+    - "new formal result generation"
+  review_owner: "ChatGPT (independent review) + project owner approval"
+  release_condition: "G0-G5 all pass AND an experiment-start request is separately approved"

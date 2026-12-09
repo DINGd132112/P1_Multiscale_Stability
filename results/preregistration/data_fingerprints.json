@@ -1,0 +1,385 @@
+{
+  "protocol": "FB_v1.1_90_10",
+  "datasets": {
+    "msl": {
+      "dataset": "msl",
+      "train_file_sha256": "a0f96be3c3fd3df0fd5c0551c728d36d71610bf1d9e08452a084d0e88b387cef",
+      "train_array_sha256": "f00993afcc10734e9c6e75b9e386ca5c7ba9a9bb3fdcd47401f9e6e009d6cbe5",
+      "test_file_sha256": "b429c30b6eb419e5a8b76de33c1e252a1f4fceafe7e5ee6ebe3b470e76f00ac8",
+      "test_array_sha256": "c768b638697e213004b63ebfea29efaadb0919cce3ee873c09e667e8ed6293f3",
+      "test_label_file_sha256": "2c6855f1f3b5ad3264da151e07193968ec96d11ac37d2bf7cb905b6291880a35",
+      "test_label_array_sha256": "3ab3bb20a4d443624872ef6257272fc39a20897f17a3f87c3b3391aacc16b1f4",
+      "arrays": {
+        "train": {
+          "shape": [
+            58317,
+            55
+          ],
+          "dtype": "float32"
+        },
+        "test": {
+          "shape": [
+            73729,
+            55
+          ],
+          "dtype": "float32"
+        },
+        "test_label": {
+          "shape": [
+            73729
+          ],
+          "dtype": "uint8"
+        }
+      },
+      "split": {
+        "official_train_rows": 58317,
+        "official_test_rows": 73729,
+        "fit": {
+          "start": 0,
+          "stop": 52485,
+          "rows": 52485
+        },
+        "calibration": {
+          "start": 52485,
+          "stop": 58317,
+          "rows": 5832
+        },
+        "test": {
+          "start": 0,
+          "stop": 73729,
+          "rows": 73729
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.100005
+      },
+      "labels": {
+        "n_steps": 73729,
+        "n_positive": 7766,
+        "anomaly_rate": 0.1053316876669967
+      },
+      "raw_sha256_from_manifest": {
+        "train": "data/raw/msl/train.csv",
+        "test": "data/raw/msl/test.csv",
+        "label": "data/raw/msl/test_label.csv",
+        "train_sha256": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+        "test_sha256": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+        "label_sha256": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+      },
+      "manifest_shapes": {
+        "train": [
+          58317,
+          55
+        ],
+        "test": [
+          73729,
+          55
+        ]
+      },
+      "manifest_version": "telemanom release (2018); local copy dated 2021-01-21"
+    },
+    "smap": {
+      "dataset": "smap",
+      "train_file_sha256": "cb0bf88715ac04c3fee9e67c4e070215059b64cfb872bb17910865303b9243b1",
+      "train_array_sha256": "cac586b5d2f717b81c45c7e79b4c6bc106ef13cd41e08a29936edc84f7770f1e",
+      "test_file_sha256": "98f47c103025de303591843fe912805bba319798cb9238c03bebe43c2186305f",
+      "test_array_sha256": "ba41428e3c11572256a2cd30be3c230f38da6f2e3bb57690fc0b9488946b4299",
+      "test_label_file_sha256": "fde8bd3ef482af4f430477de8f145efb0c7a9e6c44d46722d18199b791bf0c47",
+      "test_label_array_sha256": "e6f6c9a0c7cf16856e1cb32aeb201aa135950244968c306b96c112e93678f922",
+      "arrays": {
+        "train": {
+          "shape": [
+            135183,
+            25
+          ],
+          "dtype": "float32"
+        },
+        "test": {
+          "shape": [
+            427617,
+            25
+          ],
+          "dtype": "float32"
+        },
+        "test_label": {
+          "shape": [
+            427617
+          ],
+          "dtype": "uint8"
+        }
+      },
+      "split": {
+        "official_train_rows": 135183,
+        "official_test_rows": 427617,
+        "fit": {
+          "start": 0,
+          "stop": 121665,
+          "rows": 121665
+        },
+        "calibration": {
+          "start": 121665,
+          "stop": 135183,
+          "rows": 13518
+        },
+        "test": {
+          "start": 0,
+          "stop": 427617,
+          "rows": 427617
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099998
+      },
+      "labels": {
+        "n_steps": 427617,
+        "n_positive": 54696,
+        "anomaly_rate": 0.12790885301566587
+      },
+      "raw_sha256_from_manifest": {
+        "train": "data/raw/smap/train.csv",
+        "test": "data/raw/smap/test.csv",
+        "label": "data/raw/smap/test_label.csv",
+        "train_sha256": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+        "test_sha256": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+        "label_sha256": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+      },
+      "manifest_shapes": {
+        "train": [
+          135183,
+          25
+        ],
+        "test": [
+          427617,
+          25
+        ]
+      },
+      "manifest_version": "telemanom release (2018); local copy dated 2021-01-21"
+    },
+    "psm": {
+      "dataset": "psm",
+      "train_file_sha256": "cb6fdb187262a28c3cdc66a43d9b2d28bf0aa21985d795eb87a5a8d63e3d52e6",
+      "train_array_sha256": "2737787a2bfcf17c842e5b226e4b8d744d2eabb655fa43b2a558d1c302ec953c",
+      "test_file_sha256": "fe1d918f69877426841b2e2823ff7c52080f613cbfc90ccc3b4be163e4ba3ace",
+      "test_array_sha256": "1eaa009f4dc9566f70e5455b7713821fc56474c84b0cd363e91df03eddd7dcb8",
+      "test_label_file_sha256": "345f9561ee2453ad9cbf8a9ff5869ee34886e1531b5f0e4a8a2587769d010ea5",
+      "test_label_array_sha256": "60432ddaed029b52d1fa1ba1c6c943c231fd58a2dd28a053ea60bf2ff6cb7c56",
+      "arrays": {
+        "train": {
+          "shape": [
+            132481,
+            25
+          ],
+          "dtype": "float32"
+        },
+        "test": {
+          "shape": [
+            87841,
+            25
+          ],
+          "dtype": "float32"
+        },
+        "test_label": {
+          "shape": [
+            87841
+          ],
+          "dtype": "uint8"
+        }
+      },
+      "split": {
+        "official_train_rows": 132481,
+        "official_test_rows": 87841,
+        "fit": {
+          "start": 0,
+          "stop": 119233,
+          "rows": 119233
+        },
+        "calibration": {
+          "start": 119233,
+          "stop": 132481,
+          "rows": 13248
+        },
+        "test": {
+          "start": 0,
+          "stop": 87841,
+          "rows": 87841
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099999
+      },
+      "labels": {
+        "n_steps": 87841,
+        "n_positive": 24381,
+        "anomaly_rate": 0.27755831559294636
+      },
+      "raw_sha256_from_manifest": {
+        "train": "data/raw/psm/train.csv",
+        "test": "data/raw/psm/test.csv",
+        "label": "data/raw/psm/test_label.csv",
+        "train_sha256": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+        "test_sha256": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+        "label_sha256": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+      },
+      "manifest_shapes": {
+        "train": [
+          132481,
+          25
+        ],
+        "test": [
+          87841,
+          25
+        ]
+      },
+      "manifest_version": "PSM release; local copy dated 2021-01-21"
+    },
+    "swat": {
+      "dataset": "swat",
+      "train_file_sha256": "aeb7e0319433be991487fa39a025557d16f7259b318bed116fc3605cea728bf8",
+      "train_array_sha256": "84fa266cc9e6a2a72b06bbb52fc55e6b00f891e6b042ba85b305ec4e394984dc",
+      "test_file_sha256": "1c1204c303b489a7abb56e5ba30becb71c425038753bb461d79d331eb39d836b",
+      "test_array_sha256": "0280df7edcf8df88c6c48ecfa772f74613c4808e2131620ea6975c9036ab1656",
+      "test_label_file_sha256": "de8ca722ecf74f62ec3fb89fc90f1a190dcadfc6e3eda3e5fb833cccacbff285",
+      "test_label_array_sha256": "92eabc489fe4a5ea2728614d8424981d7b456cb31e4731d1c9fe42082c1079d1",
+      "arrays": {
+        "train": {
+          "shape": [
+            473400,
+            51
+          ],
+          "dtype": "float32"
+        },
+        "test": {
+          "shape": [
+            449919,
+            51
+          ],
+          "dtype": "float32"
+        },
+        "test_label": {
+          "shape": [
+            449919
+          ],
+          "dtype": "uint8"
+        }
+      },
+      "split": {
+        "official_train_rows": 473400,
+        "official_test_rows": 449919,
+        "fit": {
+          "start": 0,
+          "stop": 426060,
+          "rows": 426060
+        },
+        "calibration": {
+          "start": 426060,
+          "stop": 473400,
+          "rows": 47340
+        },
+        "test": {
+          "start": 0,
+          "stop": 449919,
+          "rows": 449919
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      },
+      "labels": {
+        "n_steps": 449919,
+        "n_positive": 54621,
+        "anomaly_rate": 0.12140185233342002
+      },
+      "raw_sha256_from_manifest": {
+        "train": "data/raw/swat/train.csv",
+        "test": "data/raw/swat/test.csv",
+        "label": "data/raw/swat/test_label.csv",
+        "train_sha256": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+        "test_sha256": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+        "label_sha256": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+      },
+      "manifest_shapes": {
+        "train": [
+          473400,
+          51
+        ],
+        "test": [
+          449919,
+          51
+        ]
+      },
+      "manifest_version": "iTrust SWaT release; local copy dated 2021-11-07"
+    },
+    "wadi": {
+      "dataset": "wadi",
+      "train_file_sha256": "b38fd2240acebbf33b88de7f738161246322b5e839ef9018707ecd8ed7152e8c",
+      "train_array_sha256": "53748ca3aaf9e81f89470ccf4dc6d4c103d27cd53c30a7723a03a072a7bf2dba",
+      "test_file_sha256": "f4395ad9d89fc000b280a06b5ecd2aa77850aa06747aacd3e28b6085cc89bbb9",
+      "test_array_sha256": "3e6c567423e92370346fe64d99eed978f08104898bf13200008ce1464bfb6fda",
+      "test_label_file_sha256": "397c218dbb2a53f6825342348898534b14ddcbb6efdb3c878b9c52a22bdc1e9c",
+      "test_label_array_sha256": "546d10457878435e2ed0f3ecb685febe6c893816d9bd67c9789c03fafddb5eb0",
+      "arrays": {
+        "train": {
+          "shape": [
+            784571,
+            127
+          ],
+          "dtype": "float32"
+        },
+        "test": {
+          "shape": [
+            172803,
+            127
+          ],
+          "dtype": "float32"
+        },
+        "test_label": {
+          "shape": [
+            172803
+          ],
+          "dtype": "uint8"
+        }
+      },
+      "split": {
+        "official_train_rows": 784571,
+        "official_test_rows": 172803,
+        "fit": {
+          "start": 0,
+          "stop": 706114,
+          "rows": 706114
+        },
+        "calibration": {
+          "start": 706114,
+          "stop": 784571,
+          "rows": 78457
+        },
+        "test": {
+          "start": 0,
+          "stop": 172803,
+          "rows": 172803
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      },
+      "labels": {
+        "n_steps": 172803,
+        "n_positive": 9977,
+        "anomaly_rate": 0.0577362661527867
+      },
+      "raw_sha256_from_manifest": {
+        "train": "data/raw/wadi_official/WADI/WADI_train.csv",
+        "test": "data/raw/wadi_official/WADI/WADI_test.csv",
+        "label": null,
+        "train_sha256": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+        "test_sha256": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6",
+        "label_sha256": null
+      },
+      "manifest_shapes": {
+        "train": [
+          784571,
+          127
+        ],
+        "test": [
+          172803,
+          127
+        ]
+      },
+      "manifest_version": "WADI A1/A2 release (WADI_train.csv / WADI_test.csv, Oct 2017)"
+    }
+  }
+}
