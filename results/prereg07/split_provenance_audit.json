@@ -1,0 +1,982 @@
+{
+  "phase": "P1-NRS-PREREG-07-FINAL-AUDIT",
+  "work_package": "W1",
+  "generated_utc": "2026-12-09T15:43:41.540181+00:00",
+  "test_accessed": false,
+  "read_only": true,
+  "protocol": {
+    "version": "p1-nrs-prereg-v1.3.0",
+    "hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "status": "REVISION_PENDING_CHATGPT_REVIEW",
+    "seal_status": "DEFERRED_PENDING_REVIEW"
+  },
+  "authoritative_split": {
+    "name": "FB_v1.1_90_10",
+    "source": "full-baseline docs/PROTOCOL.md v1.1; enforced by src/datasets/loader.py SPLITS",
+    "fit_definition": "first int(round(0.9 * T_train)) rows of the canonical official train",
+    "calibration_definition": "remaining rows of the canonical official train",
+    "test_definition": "official test split, evaluated once",
+    "swat_warmup_trim_rows": 21600,
+    "mixing_policy": "The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses 90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.\n",
+    "parent_protocols": {
+      "full_baseline": "docs/PROTOCOL.md (v1.1, 90/10) — read-only reference",
+      "p1_data_protocol": "docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here"
+    }
+  },
+  "documentary_declarations": [
+    {
+      "path": "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md",
+      "line": 129,
+      "text": "| 切分 | FB v1.1 90/10：Fit 前 90% 官方训练；Calibration 后 10%；官方 Test |",
+      "file_sha256": "40a6f696e48bd293015b2531f049c5f2a9c268f1ac62c0f42bf6b7d69d2aeaa3"
+    },
+    {
+      "path": "docs/PAPER1_EXPERIMENT_PREREGISTRATION.md",
+      "line": 131,
+      "text": "| 与 P1 60/20/20 | 严格分离，不混用 |",
+      "file_sha256": "40a6f696e48bd293015b2531f049c5f2a9c268f1ac62c0f42bf6b7d69d2aeaa3"
+    },
+    {
+      "path": "docs/EXPERIMENT_DESIGN.md",
+      "line": 36,
+      "text": "**固定元素：** 5 个真实数据集；FB v1.1 90/10 切分；P-CAL 阈值（linear 分位）；主指标 AUPRC-AP；",
+      "file_sha256": "26c4481e3485ff4b7216a24fbf7612664af0502f0600aac21015ae734af910f5"
+    },
+    {
+      "path": "docs/EXPERIMENT_DESIGN.md",
+      "line": 89,
+      "text": "**规则：** Paper 1 唯一主校准规则为 `np.quantile(..., method=\"linear\")`；旧 P1 60/20/20 模块的",
+      "file_sha256": "26c4481e3485ff4b7216a24fbf7612664af0502f0600aac21015ae734af910f5"
+    },
+    {
+      "path": "docs/PROVENANCE_SPEC.md",
+      "line": 61,
+      "text": "| `split_id` | 切分标识（本项目固定 `FB_v1.1_90_10`） |",
+      "file_sha256": "b825ffa8615a40e9f4a3c4d5740d116a68160a4a5864f0d922eb8cdac9a88a7c"
+    },
+    {
+      "path": "docs/DATA_PROTOCOL.md",
+      "line": 114,
+      "text": "> Val/Calib intervals. It does: all three datasets provide enough training rows for the 60/20/20",
+      "file_sha256": "32d2588f95a8ade65e21ca30cc50258e611bfeb77c319ff0489452b2e107c13a"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "line": 144,
+      "text": "* Verified 430 runs / 26 detectors / 5 datasets; calibration lengths match the 90/10 split exactly",
+      "file_sha256": "501196c065f46652dd31cb5791ffb7efb3e15ab2a5c3766c649ffbb67fe374cd"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "line": 147,
+      "text": "* The two protocols (FB 90/10, P1 60/20/20) are audited side by side and never merged.",
+      "file_sha256": "501196c065f46652dd31cb5791ffb7efb3e15ab2a5c3766c649ffbb67fe374cd"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "line": 302,
+      "text": "* Classification **A. METADATA_ONLY_MISMATCH**: all 430 runs executed the v1.1 90/10 split",
+      "file_sha256": "501196c065f46652dd31cb5791ffb7efb3e15ab2a5c3766c649ffbb67fe374cd"
+    },
+    {
+      "path": "configs/protocol/paper1_prereg_v1.yaml",
+      "line": 31,
+      "text": "full_baseline: \"docs/PROTOCOL.md (v1.1, 90/10) — read-only reference\"",
+      "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+    },
+    {
+      "path": "configs/protocol/paper1_prereg_v1.yaml",
+      "line": 32,
+      "text": "p1_data_protocol: \"docs/DATA_PROTOCOL.md (p1-data-v1.0, 60/20/20, 3 datasets) — NOT used here\"",
+      "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+    },
+    {
+      "path": "configs/protocol/paper1_prereg_v1.yaml",
+      "line": 53,
+      "text": "name: \"FB_v1.1_90_10\"",
+      "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+    },
+    {
+      "path": "configs/protocol/paper1_prereg_v1.yaml",
+      "line": 60,
+      "text": "The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses",
+      "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+    },
+    {
+      "path": "configs/protocol/paper1_prereg_v1.yaml",
+      "line": 61,
+      "text": "90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.",
+      "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+    }
+  ],
+  "code_implementation": {
+    "build_splits_defaults": {
+      "fit_frac": 0.6,
+      "val_frac": 0.2
+    },
+    "build_splits_constraints": {
+      "requires_val_fraction": "0 < val_frac < 1 (a Fit/Calibration-only 90/10 layout cannot be expressed)"
+    },
+    "prepare_dataset_defaults": {
+      "fit_frac": 0.6,
+      "val_frac": 0.2,
+      "cache_key_fit_frac_default": 0.6
+    },
+    "prepare_dataset_call_sites": [
+      {
+        "path": "src/training/pipeline.py",
+        "line": 163,
+        "args": [
+          "dataset"
+        ],
+        "kwargs": {
+          "verbose": "False"
+        }
+      },
+      {
+        "path": "src/training/h1.py",
+        "line": 32,
+        "args": [
+          "dataset"
+        ],
+        "kwargs": {
+          "verbose": "False"
+        }
+      }
+    ],
+    "cache_key_changes_with_split": true,
+    "cache_key_payload_fields": [
+      "cache_version",
+      "dataset",
+      "raw",
+      "warmup_drop",
+      "fit_frac",
+      "val_frac"
+    ],
+    "source_sha256": {
+      "src/data/splits.py": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898",
+      "src/data/dataset.py": "d866feae33fc5a19e00a7165a28bbe7b0ff57a91ceeba6b2b2f459c57726f5f3",
+      "src/training/pipeline.py": "ba0f056bd0f2d5a33580f69210581e49b6c0999cf6902d8365346debc4fa50dd",
+      "src/training/h1.py": "b52d31e928a16e533f7c434e0e03a6c6e8737124a04d109c5326f3a49ec7de6f"
+    }
+  },
+  "datasets": {
+    "swat": {
+      "display": "SWaT",
+      "cache_meta_file": [
+        "data/processed/swat_a2d8c9a8b82f5c30.meta.json"
+      ],
+      "run_dirs": [
+        "results/runs/prereg06_swat_w128__20261209T191214_745523_0002"
+      ],
+      "h1_record": "results/prereg06/h1/prereg06_h1_swat__20261209T192825_876518_0000/h1.json",
+      "raw_train_rows": 495000,
+      "warmup_drop_rows": 21600,
+      "n_train_effective": 473400,
+      "official_test_rows": 449919,
+      "cache_fit_frac": 0.6,
+      "cache_val_frac": 0.2,
+      "cache_version": "p1-w1-v1",
+      "fit_rows": 284040,
+      "val_rows": 94680,
+      "calib_rows": 94680,
+      "fit_fraction_actual": 0.6,
+      "val_fraction_actual": 0.2,
+      "calib_fraction_actual": 0.2,
+      "split_boundaries": {
+        "fit": {
+          "start": 0,
+          "stop": 284040,
+          "n_rows": 284040
+        },
+        "val": {
+          "start": 284040,
+          "stop": 378720,
+          "n_rows": 94680
+        },
+        "calib": {
+          "start": 378720,
+          "stop": 473400,
+          "n_rows": 94680
+        }
+      },
+      "continuity_checks": {
+        "fit_starts_at_zero": true,
+        "fit_val_contiguous": true,
+        "val_calib_contiguous": true,
+        "calib_ends_at_train_end": true,
+        "no_overlap": true,
+        "rows_cover_train": true,
+        "n_eff_equals_raw_minus_warmup": true
+      },
+      "preprocess_config_sha256": "690f272711ba766fbbd8ae8862f954b6c77bbfa57247d4682da45282e074f2c4",
+      "cache_file": "data/processed/swat_a2d8c9a8b82f5c30.npz",
+      "declared_90_10": {
+        "protocol_manifest_file": "results/preregistration/data_fingerprints.json",
+        "protocol_manifest_protocol": "FB_v1.1_90_10",
+        "declared_fit_rows": 426060,
+        "declared_calib_rows": 47340,
+        "declared_rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "declared_calibration_fraction": 0.1
+      },
+      "run_record": {
+        "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "train_samples": 284040,
+        "val_samples": 94680,
+        "calib_samples": 94680,
+        "n_features": 51,
+        "test_accessed": false,
+        "has_split_id_field": false,
+        "has_fit_rows_field": false,
+        "has_test_rows_field": false,
+        "has_split_fraction_field": false
+      },
+      "h1": {
+        "n_fit": 284040,
+        "block_len": 28404,
+        "n_permutations_effective": 5000,
+        "p_value_denominator": 5001,
+        "seed": 2027,
+        "test_accessed": false
+      },
+      "historical_430_baseline": {
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "n_runs": 86,
+        "expected_calibration": 47340,
+        "observed_calibration_lengths": [
+          47340
+        ],
+        "match": true,
+        "canonical_train_rows": 473400
+      },
+      "historical_p1_smoke": {
+        "n_runs_total": 9,
+        "rows_for_dataset": [
+          {
+            "run_id": "w1_gpu_smoke__20261209T013004",
+            "fit_rows": 284040,
+            "val_rows": 94680,
+            "calibration_length": 94680
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+            "fit_rows": 284040,
+            "val_rows": 94680,
+            "calibration_length": 94680
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+            "fit_rows": 284040,
+            "val_rows": 94680,
+            "calibration_length": 94680
+          }
+        ],
+        "declared_protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0), 3 datasets, 9 light smoke runs"
+      },
+      "consistency_checks": {
+        "actual_equals_protocol_90_10": false,
+        "actual_equals_code_default_60_20_20": true,
+        "run_record_equals_cache": true,
+        "h1_used_same_fit_rows": true,
+        "run_protocol_hash_current": true,
+        "run_record_complete_split_fields": false,
+        "continuity_ok": true
+      },
+      "consistency_status": "CONFLICT_PROTOCOL_90_10_VS_EXECUTION_60_20_20"
+    },
+    "psm": {
+      "display": "PSM",
+      "cache_meta_file": [
+        "data/processed/psm_ef3e2792770c575e.meta.json"
+      ],
+      "run_dirs": [
+        "results/runs/prereg06_psm_w128__20261209T191210_801016_0001"
+      ],
+      "h1_record": "results/prereg06/h1/prereg06_h1_psm__20261209T191450_618897_0000/h1.json",
+      "raw_train_rows": 132481,
+      "warmup_drop_rows": 0,
+      "n_train_effective": 132481,
+      "official_test_rows": 87841,
+      "cache_fit_frac": 0.6,
+      "cache_val_frac": 0.2,
+      "cache_version": "p1-w1-v1",
+      "fit_rows": 79489,
+      "val_rows": 26496,
+      "calib_rows": 26496,
+      "fit_fraction_actual": 0.600003,
+      "val_fraction_actual": 0.199998,
+      "calib_fraction_actual": 0.199998,
+      "split_boundaries": {
+        "fit": {
+          "start": 0,
+          "stop": 79489,
+          "n_rows": 79489
+        },
+        "val": {
+          "start": 79489,
+          "stop": 105985,
+          "n_rows": 26496
+        },
+        "calib": {
+          "start": 105985,
+          "stop": 132481,
+          "n_rows": 26496
+        }
+      },
+      "continuity_checks": {
+        "fit_starts_at_zero": true,
+        "fit_val_contiguous": true,
+        "val_calib_contiguous": true,
+        "calib_ends_at_train_end": true,
+        "no_overlap": true,
+        "rows_cover_train": true,
+        "n_eff_equals_raw_minus_warmup": true
+      },
+      "preprocess_config_sha256": "2f426687421cf0c3f133a13a3f8c67ad111892cbb91397ad46a1eca9c7d0ee80",
+      "cache_file": "data/processed/psm_ef3e2792770c575e.npz",
+      "declared_90_10": {
+        "protocol_manifest_file": "results/preregistration/data_fingerprints.json",
+        "protocol_manifest_protocol": "FB_v1.1_90_10",
+        "declared_fit_rows": 119233,
+        "declared_calib_rows": 13248,
+        "declared_rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "declared_calibration_fraction": 0.099999
+      },
+      "run_record": {
+        "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "train_samples": 79489,
+        "val_samples": 26496,
+        "calib_samples": 26496,
+        "n_features": 25,
+        "test_accessed": false,
+        "has_split_id_field": false,
+        "has_fit_rows_field": false,
+        "has_test_rows_field": false,
+        "has_split_fraction_field": false
+      },
+      "h1": {
+        "n_fit": 79489,
+        "block_len": 7949,
+        "n_permutations_effective": 5000,
+        "p_value_denominator": 5001,
+        "seed": 2027,
+        "test_accessed": false
+      },
+      "historical_430_baseline": {
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "n_runs": 86,
+        "expected_calibration": 13248,
+        "observed_calibration_lengths": [
+          13248
+        ],
+        "match": true,
+        "canonical_train_rows": 132481
+      },
+      "historical_p1_smoke": {
+        "n_runs_total": 9,
+        "rows_for_dataset": [
+          {
+            "run_id": "w1_gpu_smoke__20261209T013004",
+            "fit_rows": 79489,
+            "val_rows": 26496,
+            "calibration_length": 26496
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+            "fit_rows": 79489,
+            "val_rows": 26496,
+            "calibration_length": 26496
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+            "fit_rows": 79489,
+            "val_rows": 26496,
+            "calibration_length": 26496
+          }
+        ],
+        "declared_protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0), 3 datasets, 9 light smoke runs"
+      },
+      "consistency_checks": {
+        "actual_equals_protocol_90_10": false,
+        "actual_equals_code_default_60_20_20": true,
+        "run_record_equals_cache": true,
+        "h1_used_same_fit_rows": true,
+        "run_protocol_hash_current": true,
+        "run_record_complete_split_fields": false,
+        "continuity_ok": true
+      },
+      "consistency_status": "CONFLICT_PROTOCOL_90_10_VS_EXECUTION_60_20_20"
+    },
+    "msl": {
+      "display": "MSL",
+      "cache_meta_file": [
+        "data/processed/msl_7c067433b93ef5b9.meta.json"
+      ],
+      "run_dirs": [
+        "results/runs/prereg06_msl_w128__20261209T191205_237850_0000"
+      ],
+      "h1_record": "results/prereg06/h1/prereg06_h1_msl__20261209T190914_122551_0000/h1.json",
+      "raw_train_rows": 58317,
+      "warmup_drop_rows": 0,
+      "n_train_effective": 58317,
+      "official_test_rows": 73729,
+      "cache_fit_frac": 0.6,
+      "cache_val_frac": 0.2,
+      "cache_version": "p1-w1-v1",
+      "fit_rows": 34990,
+      "val_rows": 11663,
+      "calib_rows": 11664,
+      "fit_fraction_actual": 0.599997,
+      "val_fraction_actual": 0.199993,
+      "calib_fraction_actual": 0.20001,
+      "split_boundaries": {
+        "fit": {
+          "start": 0,
+          "stop": 34990,
+          "n_rows": 34990
+        },
+        "val": {
+          "start": 34990,
+          "stop": 46653,
+          "n_rows": 11663
+        },
+        "calib": {
+          "start": 46653,
+          "stop": 58317,
+          "n_rows": 11664
+        }
+      },
+      "continuity_checks": {
+        "fit_starts_at_zero": true,
+        "fit_val_contiguous": true,
+        "val_calib_contiguous": true,
+        "calib_ends_at_train_end": true,
+        "no_overlap": true,
+        "rows_cover_train": true,
+        "n_eff_equals_raw_minus_warmup": true
+      },
+      "preprocess_config_sha256": "441303660e48cd88861ea0badddefe6ef3a391c243b6a597157e01220830e04f",
+      "cache_file": "data/processed/msl_7c067433b93ef5b9.npz",
+      "declared_90_10": {
+        "protocol_manifest_file": "results/preregistration/data_fingerprints.json",
+        "protocol_manifest_protocol": "FB_v1.1_90_10",
+        "declared_fit_rows": 52485,
+        "declared_calib_rows": 5832,
+        "declared_rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "declared_calibration_fraction": 0.100005
+      },
+      "run_record": {
+        "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "train_samples": 34990,
+        "val_samples": 11663,
+        "calib_samples": 11664,
+        "n_features": 55,
+        "test_accessed": false,
+        "has_split_id_field": false,
+        "has_fit_rows_field": false,
+        "has_test_rows_field": false,
+        "has_split_fraction_field": false
+      },
+      "h1": {
+        "n_fit": 34990,
+        "block_len": 3499,
+        "n_permutations_effective": 5000,
+        "p_value_denominator": 5001,
+        "seed": 2027,
+        "test_accessed": false
+      },
+      "historical_430_baseline": {
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "n_runs": 86,
+        "expected_calibration": 5832,
+        "observed_calibration_lengths": [
+          5832
+        ],
+        "match": true,
+        "canonical_train_rows": 58317
+      },
+      "historical_p1_smoke": {
+        "n_runs_total": 9,
+        "rows_for_dataset": [
+          {
+            "run_id": "w1_gpu_smoke__20261209T013004",
+            "fit_rows": 34990,
+            "val_rows": 11663,
+            "calibration_length": 11664
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013150_101911_0000",
+            "fit_rows": 34990,
+            "val_rows": 11663,
+            "calibration_length": 11664
+          },
+          {
+            "run_id": "w1_gpu_smoke__20261209T013240_176948_0000",
+            "fit_rows": 34990,
+            "val_rows": 11663,
+            "calibration_length": 11664
+          }
+        ],
+        "declared_protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0), 3 datasets, 9 light smoke runs"
+      },
+      "consistency_checks": {
+        "actual_equals_protocol_90_10": false,
+        "actual_equals_code_default_60_20_20": true,
+        "run_record_equals_cache": true,
+        "h1_used_same_fit_rows": true,
+        "run_protocol_hash_current": true,
+        "run_record_complete_split_fields": false,
+        "continuity_ok": true
+      },
+      "consistency_status": "CONFLICT_PROTOCOL_90_10_VS_EXECUTION_60_20_20"
+    },
+    "smap": {
+      "display": "SMAP",
+      "cache_meta_file": [
+        "data/processed/smap_283a88e0805baa35.meta.json"
+      ],
+      "run_dirs": [
+        "results/runs/prereg06_smap_w128__20261209T214426_111514_0000"
+      ],
+      "h1_record": "results/prereg06/h1/prereg06_h1_smap__20261209T214943_094332_0000/h1.json",
+      "raw_train_rows": 135183,
+      "warmup_drop_rows": 0,
+      "n_train_effective": 135183,
+      "official_test_rows": 427617,
+      "cache_fit_frac": 0.6,
+      "cache_val_frac": 0.2,
+      "cache_version": "p1-w1-v1",
+      "fit_rows": 81110,
+      "val_rows": 27037,
+      "calib_rows": 27036,
+      "fit_fraction_actual": 0.600001,
+      "val_fraction_actual": 0.200003,
+      "calib_fraction_actual": 0.199996,
+      "split_boundaries": {
+        "fit": {
+          "start": 0,
+          "stop": 81110,
+          "n_rows": 81110
+        },
+        "val": {
+          "start": 81110,
+          "stop": 108147,
+          "n_rows": 27037
+        },
+        "calib": {
+          "start": 108147,
+          "stop": 135183,
+          "n_rows": 27036
+        }
+      },
+      "continuity_checks": {
+        "fit_starts_at_zero": true,
+        "fit_val_contiguous": true,
+        "val_calib_contiguous": true,
+        "calib_ends_at_train_end": true,
+        "no_overlap": true,
+        "rows_cover_train": true,
+        "n_eff_equals_raw_minus_warmup": true
+      },
+      "preprocess_config_sha256": "0c91b539f31484d3387223e885ce5756d40d832d69abbc43eb230b6e4cea2f99",
+      "cache_file": "data/processed/smap_283a88e0805baa35.npz",
+      "declared_90_10": {
+        "protocol_manifest_file": "results/preregistration/data_fingerprints.json",
+        "protocol_manifest_protocol": "FB_v1.1_90_10",
+        "declared_fit_rows": 121665,
+        "declared_calib_rows": 13518,
+        "declared_rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "declared_calibration_fraction": 0.099998
+      },
+      "run_record": {
+        "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "train_samples": 81110,
+        "val_samples": 27037,
+        "calib_samples": 27036,
+        "n_features": 25,
+        "test_accessed": false,
+        "has_split_id_field": false,
+        "has_fit_rows_field": false,
+        "has_test_rows_field": false,
+        "has_split_fraction_field": false
+      },
+      "h1": {
+        "n_fit": 81110,
+        "block_len": 8111,
+        "n_permutations_effective": 5000,
+        "p_value_denominator": 5001,
+        "seed": 2027,
+        "test_accessed": false
+      },
+      "historical_430_baseline": {
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "n_runs": 86,
+        "expected_calibration": 13518,
+        "observed_calibration_lengths": [
+          13518
+        ],
+        "match": true,
+        "canonical_train_rows": 135183
+      },
+      "historical_p1_smoke": {
+        "n_runs_total": 9,
+        "rows_for_dataset": [],
+        "declared_protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0), 3 datasets, 9 light smoke runs"
+      },
+      "consistency_checks": {
+        "actual_equals_protocol_90_10": false,
+        "actual_equals_code_default_60_20_20": true,
+        "run_record_equals_cache": true,
+        "h1_used_same_fit_rows": true,
+        "run_protocol_hash_current": true,
+        "run_record_complete_split_fields": false,
+        "continuity_ok": true
+      },
+      "consistency_status": "CONFLICT_PROTOCOL_90_10_VS_EXECUTION_60_20_20"
+    },
+    "wadi": {
+      "display": "WADI",
+      "cache_meta_file": [
+        "data/processed/wadi_ef807175220a024f.meta.json"
+      ],
+      "run_dirs": [
+        "results/runs/prereg06_wadi_w128__20261209T214436_686413_0000",
+        "results/runs/prereg06_wadi_w128__20261209T214533_858540_0000"
+      ],
+      "h1_record": "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json",
+      "raw_train_rows": 784571,
+      "warmup_drop_rows": 0,
+      "n_train_effective": 784571,
+      "official_test_rows": 172803,
+      "cache_fit_frac": 0.6,
+      "cache_val_frac": 0.2,
+      "cache_version": "p1-w1-v1",
+      "fit_rows": 470743,
+      "val_rows": 156914,
+      "calib_rows": 156914,
+      "fit_fraction_actual": 0.600001,
+      "val_fraction_actual": 0.2,
+      "calib_fraction_actual": 0.2,
+      "split_boundaries": {
+        "fit": {
+          "start": 0,
+          "stop": 470743,
+          "n_rows": 470743
+        },
+        "val": {
+          "start": 470743,
+          "stop": 627657,
+          "n_rows": 156914
+        },
+        "calib": {
+          "start": 627657,
+          "stop": 784571,
+          "n_rows": 156914
+        }
+      },
+      "continuity_checks": {
+        "fit_starts_at_zero": true,
+        "fit_val_contiguous": true,
+        "val_calib_contiguous": true,
+        "calib_ends_at_train_end": true,
+        "no_overlap": true,
+        "rows_cover_train": true,
+        "n_eff_equals_raw_minus_warmup": true
+      },
+      "preprocess_config_sha256": "25b158e789cfa432ca9aff6a9c1caba8109f40a19f7197145def10d8a0d2c5f3",
+      "cache_file": "data/processed/wadi_ef807175220a024f.npz",
+      "declared_90_10": {
+        "protocol_manifest_file": "results/preregistration/data_fingerprints.json",
+        "protocol_manifest_protocol": "FB_v1.1_90_10",
+        "declared_fit_rows": 706114,
+        "declared_calib_rows": 78457,
+        "declared_rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "declared_calibration_fraction": 0.1
+      },
+      "run_record": {
+        "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "train_samples": 470743,
+        "val_samples": 156914,
+        "calib_samples": 156914,
+        "n_features": 127,
+        "test_accessed": false,
+        "has_split_id_field": false,
+        "has_fit_rows_field": false,
+        "has_test_rows_field": false,
+        "has_split_fraction_field": false
+      },
+      "h1": {
+        "n_fit": 470743,
+        "block_len": 47074,
+        "n_permutations_effective": 5000,
+        "p_value_denominator": 5001,
+        "seed": 2027,
+        "test_accessed": false
+      },
+      "historical_430_baseline": {
+        "protocol": "FB (Fit 90% / Calib 10%)",
+        "n_runs": 86,
+        "expected_calibration": 78457,
+        "observed_calibration_lengths": [
+          78457
+        ],
+        "match": true,
+        "canonical_train_rows": 784571
+      },
+      "historical_p1_smoke": {
+        "n_runs_total": 9,
+        "rows_for_dataset": [],
+        "declared_protocol": "P1 (Fit 60% / Val 20% / Calib 20%)",
+        "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0), 3 datasets, 9 light smoke runs"
+      },
+      "consistency_checks": {
+        "actual_equals_protocol_90_10": false,
+        "actual_equals_code_default_60_20_20": true,
+        "run_record_equals_cache": true,
+        "h1_used_same_fit_rows": true,
+        "run_protocol_hash_current": true,
+        "run_record_complete_split_fields": false,
+        "continuity_ok": true
+      },
+      "consistency_status": "CONFLICT_PROTOCOL_90_10_VS_EXECUTION_60_20_20"
+    }
+  },
+  "historical_baseline_430": {
+    "protocol": {
+      "datasets": [
+        "msl",
+        "smap",
+        "psm",
+        "swat",
+        "wadi"
+      ],
+      "split": "Fit 90% / Calibration 10% of official train",
+      "source": "docs/PROTOCOL.md, configs/protocol/eval.yaml, src/datasets/loader.py",
+      "n_runs": 430,
+      "n_detectors": 26
+    },
+    "n_runs": 430,
+    "all_calibration_lengths_match": true
+  },
+  "historical_p1_smoke": {
+    "datasets": [
+      "swat",
+      "psm",
+      "msl"
+    ],
+    "split": "Fit 60% / Val 20% / Calibration 20%",
+    "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0)",
+    "n_runs": 9
+  },
+  "mixed_protocols": "never merged; reported side by side",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P0",
+      "finding": "The frozen protocol declares the FB v1.1 90/10 split (FB_v1.1_90_10): Fit = first 90% of the official train, Calibration = last 10%, no development/Val split.",
+      "evidence": "configs/protocol/paper1_prereg_v1.yaml#data.split_definition"
+    },
+    {
+      "id": "F2",
+      "severity": "P0",
+      "finding": "The five-dataset preregistration data fingerprint manifest is a 90/10 manifest (protocol=FB_v1.1_90_10) with one Fit/Calibration boundary per dataset.",
+      "evidence": "results/preregistration/data_fingerprints.json"
+    },
+    {
+      "id": "F3",
+      "severity": "P0",
+      "finding": "The implementation defaults to 60/20/20 and cannot express the protocol's Fit/Calibration-only layout (build_splits requires 0 < val_frac < 1).",
+      "evidence": {
+        "src/data/splits.py": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898",
+        "src/data/dataset.py": "d866feae33fc5a19e00a7165a28bbe7b0ff57a91ceeba6b2b2f459c57726f5f3",
+        "src/training/pipeline.py": "ba0f056bd0f2d5a33580f69210581e49b6c0999cf6902d8365346debc4fa50dd",
+        "src/training/h1.py": "b52d31e928a16e533f7c434e0e03a6c6e8737124a04d109c5326f3a49ec7de6f"
+      }
+    },
+    {
+      "id": "F4",
+      "severity": "P0",
+      "finding": "Every training-stage entry point calls prepare_dataset() without any split configuration, so the code default silently defines the split.",
+      "evidence": [
+        {
+          "path": "src/training/pipeline.py",
+          "line": 163,
+          "args": [
+            "dataset"
+          ],
+          "kwargs": {
+            "verbose": "False"
+          }
+        },
+        {
+          "path": "src/training/h1.py",
+          "line": 32,
+          "args": [
+            "dataset"
+          ],
+          "kwargs": {
+            "verbose": "False"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "severity": "P0",
+      "finding": "All five PREREG-07 training runs and all five H1 runs used 60/20/20: Fit/Val/Calib row counts equal the 60/20/20 construction of the same official train and differ from the preregistered 90/10 boundaries.",
+      "evidence": {
+        "swat": {
+          "fit_rows": 284040,
+          "declared_fit_rows": 426060,
+          "calib_rows": 94680,
+          "declared_calib_rows": 47340
+        },
+        "psm": {
+          "fit_rows": 79489,
+          "declared_fit_rows": 119233,
+          "calib_rows": 26496,
+          "declared_calib_rows": 13248
+        },
+        "msl": {
+          "fit_rows": 34990,
+          "declared_fit_rows": 52485,
+          "calib_rows": 11664,
+          "declared_calib_rows": 5832
+        },
+        "smap": {
+          "fit_rows": 81110,
+          "declared_fit_rows": 121665,
+          "calib_rows": 27036,
+          "declared_calib_rows": 13518
+        },
+        "wadi": {
+          "fit_rows": 470743,
+          "declared_fit_rows": 706114,
+          "calib_rows": 156914,
+          "declared_calib_rows": 78457
+        }
+      }
+    },
+    {
+      "id": "F6",
+      "severity": "P1",
+      "finding": "Run records carry protocol_hash of the frozen protocol but no split_id / fit_rows / test_rows / split fractions, so the protocol hash alone could not reveal the split mismatch.",
+      "evidence": {
+        "swat": {
+          "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 284040,
+          "val_samples": 94680,
+          "calib_samples": 94680,
+          "n_features": 51,
+          "test_accessed": false,
+          "has_split_id_field": false,
+          "has_fit_rows_field": false,
+          "has_test_rows_field": false,
+          "has_split_fraction_field": false
+        },
+        "psm": {
+          "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 79489,
+          "val_samples": 26496,
+          "calib_samples": 26496,
+          "n_features": 25,
+          "test_accessed": false,
+          "has_split_id_field": false,
+          "has_fit_rows_field": false,
+          "has_test_rows_field": false,
+          "has_split_fraction_field": false
+        },
+        "msl": {
+          "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 34990,
+          "val_samples": 11663,
+          "calib_samples": 11664,
+          "n_features": 55,
+          "test_accessed": false,
+          "has_split_id_field": false,
+          "has_fit_rows_field": false,
+          "has_test_rows_field": false,
+          "has_split_fraction_field": false
+        },
+        "smap": {
+          "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 81110,
+          "val_samples": 27037,
+          "calib_samples": 27036,
+          "n_features": 25,
+          "test_accessed": false,
+          "has_split_id_field": false,
+          "has_fit_rows_field": false,
+          "has_test_rows_field": false,
+          "has_split_fraction_field": false
+        },
+        "wadi": {
+          "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 470743,
+          "val_samples": 156914,
+          "calib_samples": 156914,
+          "n_features": 127,
+          "test_accessed": false,
+          "has_split_id_field": false,
+          "has_fit_rows_field": false,
+          "has_test_rows_field": false,
+          "has_split_fraction_field": false
+        }
+      }
+    },
+    {
+      "id": "F7",
+      "severity": "P1",
+      "finding": "configs/training_scope.yaml names the allowed splits but records no split definition, so the training authorisation has no split-level constraint.",
+      "evidence": "configs/training_scope.yaml"
+    },
+    {
+      "id": "F8",
+      "severity": "context",
+      "finding": "The 430 historical full-baseline runs are FB v1.1 90/10 (86 runs x 5 datasets, calibration lengths match exactly) and belong to a different protocol from the 9 light P1 60/20/20 smoke runs.",
+      "evidence": "results/audit/w17_a_protocol_audit.json"
+    },
+    {
+      "id": "F9",
+      "severity": "root-cause",
+      "finding": "Root cause: the 60/20/20 split written in W0-W1 implements the 3-dataset P1 data-audit protocol (docs/DATA_PROTOCOL.md p1-data-v1.0), which the Paper 1 protocol explicitly lists as NOT used; PREREG-06/07 reused that implementation default without reconciling it with the protocol and no acceptance gate checked split consistency.",
+      "evidence": "src/data/splits.py introduced in ded9b7c (W0-W1); protocol YAML introduced in fdc78c6 (PREREG-01); pipeline.py introduced in 8a02db8 (PREREG-06)"
+    }
+  ],
+  "classification": "PROTOCOL_IMPLEMENTATION_RUN_CONFLICT",
+  "split_consistency_status": "FAIL",
+  "owner_decision": "PENDING",
+  "owner_decision_required": [
+    "ratify FB v1.1 90/10 as the governed Paper 1 split and authorise the minimal retraining under it, or",
+    "approve an append-only protocol revision that legally redefines the Paper 1 split (version bump + new hash + explicit statement that the existing PREREG-06/07 runs were produced under the old definition)"
+  ],
+  "outputs": [
+    "results/prereg07/split_provenance_audit.csv",
+    "results/prereg07/split_provenance_audit.json"
+  ],
+  "csv_rows": 34
+}
