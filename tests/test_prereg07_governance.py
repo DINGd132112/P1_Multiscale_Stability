@@ -20,7 +20,8 @@ P7 = ROOT / "results" / "prereg07"
 
 def test_scope_covers_five_datasets_for_prereg07():
     scope = load_training_scope()
-    assert scope["task"] == "P1-NRS-PREREG-07"
+    # the five-dataset training scope introduced by PREREG-07 carries forward into PREREG-08
+    assert scope["task"] in ("P1-NRS-PREREG-07", "P1-NRS-PREREG-08")
     assert set(scope["allowed_datasets"]) == {"swat", "psm", "msl", "smap", "wadi"}
     assert scope["test_access"] is False
     assert scope["protocol_hash"] == "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"

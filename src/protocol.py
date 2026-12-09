@@ -281,3 +281,66 @@ def assert_experiment_authorised(doc: Dict[str, Any]) -> None:
         raise ExperimentNotAuthorised(
             f"formal experiments are not authorised (governance.experiment_authorisation="
             f"{state!r}); this phase may only build frameworks and run read-only audits")
+
+
+# ---------------------------------------------------------------- frozen data split
+#: The protocol's ``data.split_definition.name`` is the only split identifier a formal run
+#: may use.  The ratios are frozen against that name so the YAML text (which is prose) stays
+#: the single source of truth while the numbers cannot drift silently: if the YAML name
+#: changes without a matching registry update, :func:`protocol_split` raises.
+PROTOCOL_SPLIT_REGISTRY: Dict[str, Dict[str, float]] = {
+    "FB_v1.1_90_10": {
+        "fit_fraction": 0.90,
+        "calibration_fraction": 0.10,
+        "development_fraction": 0.00,
+    },
+}
+
+#: split ids that are explicitly *not* the Paper 1 protocol (historical data-audit protocol)
+NON_PROTOCOL_SPLIT_IDS = ("p1-data-v1.0", "legacy_60_20_20")
+
+
+def protocol_split(doc: Optional[Dict[str, Any]] = None,
+                   verify_text: bool = True) -> Dict[str, Any]:
+    """Return the frozen split definition declared by the protocol YAML.
+
+    The YAML prose is validated against the registered ratios: the split name must be
+    registered, the Fit definition must state the 0.9 boundary and the Calibration
+    definition must describe the remaining rows.  A mismatch raises ``ProtocolError``
+    instead of silently falling back to a default.
+    """
+    doc = doc if doc is not None else load_protocol(verify=True)
+    split_def = get(doc, "data.split_definition", {}) or {}
+    name = str(split_def.get("name") or "")
+    if name not in PROTOCOL_SPLIT_REGISTRY:
+        raise ProtocolError(
+            f"split definition {name!r} is not registered as a frozen protocol split; "
+            f"registered: {sorted(PROTOCOL_SPLIT_REGISTRY)}")
+    if name in NON_PROTOCOL_SPLIT_IDS:
+        raise ProtocolError(f"{name!r} is a historical non-Paper-1 split id")
+    fractions = dict(PROTOCOL_SPLIT_REGISTRY[name])
+    if verify_text:
+        fit_text = str(split_def.get("fit_definition") or "")
+        calib_text = str(split_def.get("calibration_definition") or "")
+        if "0.9" not in fit_text:
+            raise ProtocolError(
+                "protocol fit_definition does not state the frozen 0.9 boundary")
+        if not calib_text.strip():
+            raise ProtocolError("protocol calibration_definition is empty")
+        total = (fractions["fit_fraction"] + fractions["calibration_fraction"]
+                 + fractions["development_fraction"])
+        if abs(total - 1.0) > 1e-9:
+            raise ProtocolError(f"registered split fractions do not sum to 1: {total}")
+    return {
+        "split_id": name,
+        "source": split_def.get("source"),
+        "test_definition": split_def.get("test_definition"),
+        "mixing_policy": split_def.get("mixing_policy"),
+        "protocol_version": get(doc, "protocol.protocol_version"),
+        "protocol_hash": get(doc, "protocol.protocol_hash"),
+        **fractions,
+    }
+
+
+def protocol_split_id(doc: Optional[Dict[str, Any]] = None) -> str:
+    return str(protocol_split(doc)["split_id"])

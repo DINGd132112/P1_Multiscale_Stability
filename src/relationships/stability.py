@@ -232,6 +232,32 @@ def stability_report(X_fit: np.ndarray, estimator: RelationshipEstimator, k_bloc
             "block_len": h1_block_len(X.shape[0], k_blocks)}
 
 
+def h1_shift_table(n_fit: int, n_variables: int, block_len: Optional[int] = None,
+                   n_permutations: int = PROTOCOL_H1_N_PERMUTATIONS,
+                   seed: int = PROTOCOL_H1_SEED,
+                   k_blocks: int = 10) -> np.ndarray:
+    """Reproduce the frozen circular-shift table as an explicit ``(n_perm, p)`` array.
+
+    The draw order is identical to :func:`circular_shift_null` (permutation-major,
+    variable-minor), so ``h1_shift_table(...)[0]`` equals the recorded
+    ``shifts_first_rep``.  Exposing the table lets every H1 run persist a shift-table hash
+    without changing the frozen statistic.
+    """
+    n = int(n_fit)
+    p = int(n_variables)
+    if n <= 0 or p <= 0:
+        raise ValueError("n_fit and n_variables must be positive")
+    if block_len is None:
+        block_len = h1_block_len(n, k_blocks)
+    shift_min, shift_max = h1_shift_range(n, int(block_len))
+    generator = np.random.default_rng(int(seed))
+    table = np.empty((int(n_permutations), p), dtype=np.int64)
+    for i in range(int(n_permutations)):
+        for j in range(p):
+            table[i, j] = generator.integers(shift_min, shift_max + 1)
+    return table
+
+
 def circular_shift_null(X_fit: np.ndarray, estimator: RelationshipEstimator,
                         block_len: Optional[int] = None,
                         n_permutations: int = PROTOCOL_H1_N_PERMUTATIONS,

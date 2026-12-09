@@ -2,7 +2,7 @@
   "phase": "PREREG-08",
   "document": "docs/PREREG_08_SPLIT_DECISION_RECONCILIATION.md",
   "generated_utc": "2026-12-09T16:11:15.638770+00:00",
-  "owner_decision": "PENDING",
+  "owner_decision": "APPROVED_OPTION_A",
   "recommended_option": "A",
   "options": {
     "A": {
@@ -114,7 +114,7 @@
     }
   },
   "blocking_conditions": [
-    "owner has not confirmed option A or B",
+    "G89 must pass on the retrained 90/10 artifacts before Test readiness",
     "G89 is FAIL and must be upgraded + passed before any formal retraining",
     "G18 FPR margin remains BLOCKED_PENDING_OWNER_DECISION",
     "formal Test remains NOT_GRANTED (H2-H4 not run)"
@@ -124,5 +124,12 @@
     "rebuild five processed caches under 90/10 (new cache keys, old caches kept)",
     "retrain five datasets and rerun five H1 runs on the 90% Fit",
     "independent recompute, B2 risk re-audit, multiscale FPR/FAR study"
-  ]
+  ],
+  "owner_decision_record": {
+    "decision": "OPTION_A_KEEP_FB_V1.1_90_10",
+    "decided_utc": "2026-12-10T00:19:00+08:00",
+    "channel": "project owner answered the PREREG-08 split decision gate (interactive question)",
+    "scope": "keep the frozen FB v1.1 90/10 split, fix the protocol-driven split implementation, retrain the five datasets and recompute H1; protocol YAML/hash unchanged",
+    "approved_by": "project owner"
+  }
 }

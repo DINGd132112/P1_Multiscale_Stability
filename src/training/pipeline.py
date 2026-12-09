@@ -153,17 +153,36 @@ def diagnostic_block(val: np.ndarray, calib: np.ndarray, alphas=(0.001, 0.005, 0
     return out
 
 
+def _score_or_empty(scorer, X: np.ndarray) -> np.ndarray:
+    """Score a split; the frozen protocol has no development split, so Val may be empty."""
+    X = np.asarray(X, dtype=np.float64)
+    if X.shape[0] == 0:
+        return np.zeros(0, dtype=np.float64)
+    return scorer.score(X)
+
+
+def _relational_or_empty(X: np.ndarray, g_ref: np.ndarray, window: int, device: str,
+                         batch_size: int) -> Dict[str, object]:
+    X = np.asarray(X, dtype=np.float64)
+    if X.shape[0] == 0:
+        return {"scores": np.zeros(0, dtype=np.float64), "device": device,
+                "n_windows": 0}
+    return gpu_relational.relational_scores(X, g_ref, window, device=device,
+                                            batch_size=batch_size, estimator="R-P")
+
+
 # ------------------------------------------------------------------ main runner
 def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda",
                 batch_size: int = 2048, seed: int = 42,
-                out_root: Optional[Path] = None) -> Dict[str, object]:
+                out_root: Optional[Path] = None,
+                run_prefix: str = "prereg08") -> Dict[str, object]:
     scope = assert_training_scope("TRAINING_VALIDATION")
     if dataset not in (scope.get("allowed_datasets") or []):
         raise ValueError(f"dataset {dataset!r} is outside the training scope")
     bundle = prepare_dataset(dataset, verbose=False)
     view = training_view(bundle, "TRAINING_VALIDATION")
     out_root = Path(out_root or RUNS_ROOT)
-    run_id = new_run_id("prereg06", dataset, f"w{window}")
+    run_id = new_run_id(run_prefix, dataset, f"w{window}")
     run_dir = ensure_dir(out_root / run_id)
     t_start = time.time()
     start_iso = _dt.datetime.now(_dt.timezone.utc).isoformat()
@@ -173,6 +192,9 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     dev = device if gpu_relational.gpu_available() else "cpu"
 
     X_fit, X_val, X_calib = view.X_fit, view.X_val, view.X_calib
+    has_val = int(len(X_val)) > 0
+    print(f"[{dataset}] split={bundle.split.split_id} fit={len(X_fit)} "
+          f"val={len(X_val)} calib={len(X_calib)}", flush=True)
 
     # reference relationship on the full Fit split (closed-form Fit step)
     est = PearsonCorrelation()
@@ -195,7 +217,8 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
         print(f"[{dataset}] fitting {name} ...", flush=True)
         t_g = time.time()
         scorer.fit(X_fit)
-        scores[name] = {"val": scorer.score(X_val), "calib": scorer.score(X_calib)}
+        scores[name] = {"val": _score_or_empty(scorer, X_val),
+                        "calib": _score_or_empty(scorer, X_calib)}
         meta["groups"][name] = {
             **scorer.describe(),
             "device": "cpu",
@@ -211,10 +234,9 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     for w in (window, *[x for x in MULTISCALE_WINDOWS if x != window]):
         print(f"[{dataset}] GPU B2 window={w} ...", flush=True)
         t_g = time.time()
-        v = gpu_relational.relational_scores(X_val, g_ref, w, device=dev, batch_size=batch_size,
-                                             estimator="R-P")
-        c = gpu_relational.relational_scores(X_calib, g_ref, w, device=dev, batch_size=batch_size,
-                                             estimator="R-P")
+        v = _relational_or_empty(X_val, g_ref, w, dev, batch_size)
+        c = gpu_relational.relational_scores(X_calib, g_ref, w, device=dev,
+                                             batch_size=batch_size, estimator="R-P")
         key = "B2" if w == window else f"B2_w{w}"
         scores[key] = {"val": v["scores"], "calib": c["scores"]}
         meta["groups"][key] = {
@@ -307,10 +329,9 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
             else:  # E
                 xv, xc, ref_used = X_val, X_calib, ref_random
                 m = rnd_meta
-            v = gpu_relational.relational_scores(xv, ref_used, window, device=dev,
-                                                 batch_size=batch_size)
+            v = _relational_or_empty(xv, ref_used, window, dev, batch_size)
             c = gpu_relational.relational_scores(xc, ref_used, window, device=dev,
-                                                 batch_size=batch_size)
+                                                 batch_size=batch_size, estimator="R-P")
             control_scores[cname]["val"][seed_i] = v["scores"]
             control_scores[cname]["calib"][seed_i] = c["scores"]
             if seed_i == CONTROL_SEEDS[0]:
@@ -346,13 +367,20 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
                        "Test split, which is outside the training scope"),
         }
     cross = {}
+    diag_split = "val" if has_val else "calib"
     keys = [k for k in ("A2", "B1", "B2", "D1", "D2", "D3", "D4", "D4p", "E") if k in scores]
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
-            r = _rank_corr(scores[a]["val"], scores[b]["val"])
+            r = _rank_corr(scores[a][diag_split], scores[b][diag_split])
             if r is not None:
                 cross[f"{a}_vs_{b}"] = r
-    diagnostics["_cross_group_rank_corr_val"] = cross
+    diagnostics[f"_cross_group_rank_corr_{diag_split}"] = cross
+    diagnostics["_diagnostic_score_split"] = diag_split
+    if not has_val:
+        diagnostics["_no_development_split"] = (
+            "the frozen protocol has no development split; training-stage diagnostics are "
+            "computed on Calibration scores and are descriptive only (never used for model "
+            "selection or threshold choice)")
     diagnostics["_diagnostics_seconds"] = round(time.time() - t_diag, 3)
 
     print(f"[{dataset}] saving checkpoints ...", flush=True)
@@ -370,6 +398,19 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
     atomic_write_json(run_dir / "diagnostics.json", diagnostics)
 
     elapsed = time.time() - t_start
+    split_dict = bundle.split.as_dict()
+    processed_path = ROOT / "data/processed" / str(bundle.meta.get("cache_file", ""))
+    import hashlib as _hashlib
+
+    def _file_sha256(path: Path) -> Optional[str]:
+        if not path.is_file():
+            return None
+        h = _hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(8 * 1024 * 1024), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
     record = {
         "run_id": run_id, "run_scope": "TRAINING_VALIDATION", "dataset": dataset,
         "display_name": view.display_name, "model": "Paper1-A/B/C/D/E", "experiment_group": "ALL",
@@ -381,16 +422,30 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
         "fpr_non_inferiority_status": get(protocol_doc,
                                           "evaluation.fpr_non_inferiority.status"),
         "git_commit": _git_commit(), "data_fingerprint": _data_fingerprint(dataset),
+        "data_sha256": {
+            "raw": bundle.meta.get("raw_sha256"),
+            "processed_npz": str(bundle.meta.get("cache_file")),
+            "processed_npz_sha256": _file_sha256(processed_path),
+        },
+        "split_id": bundle.split.split_id,
+        "fit_rows": int(len(X_fit)),
+        "calibration_rows": int(len(X_calib)),
+        "val_rows": int(len(X_val)),
+        "test_rows": int(bundle.split.n_test),
+        "split": split_dict,
+        "split_definition_source": bundle.meta.get("split_scheme"),
         "config_hash": compute_protocol_hash(load_yaml(ROOT / "configs" / "training_scope.yaml")),
         "start_time": start_iso,
         "end_time": None, "device": dev, "gpu_model": gpu,
-        "cuda_version": _cuda_version(),
+        "cuda_version": _cuda_version(), "torch_version": _torch_version(),
         "train_samples": int(len(X_fit)), "val_samples": int(len(X_val)),
         "calib_samples": int(len(X_calib)), "n_features": int(p),
         "test_accessed": False,
         "training_status": "COMPLETED",
-        "validation_status": "COMPLETED_UNLABELED_VAL",
-        "val_metrics": "NOT_AVAILABLE_NO_LABELS_IN_VAL",
+        "validation_status": ("COMPLETED_UNLABELED_VAL" if has_val
+                              else "NO_DEVELOPMENT_SPLIT_BY_PROTOCOL"),
+        "val_metrics": ("NOT_AVAILABLE_NO_LABELS_IN_VAL" if has_val
+                        else "NO_VAL_SPLIT_IN_FROZEN_PROTOCOL"),
         "training_seconds": round(elapsed, 3),
         "gpu_peak_memory_mb": _gpu_peak_mb(),
         "window": int(window), "multiscale_windows": list(MULTISCALE_WINDOWS),
@@ -429,6 +484,14 @@ def _cuda_version() -> str:
     try:
         import torch
         return str(torch.version.cuda)
+    except Exception:  # pragma: no cover
+        return ""
+
+
+def _torch_version() -> str:
+    try:
+        import torch
+        return str(torch.__version__)
     except Exception:  # pragma: no cover
         return ""
 

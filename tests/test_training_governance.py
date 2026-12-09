@@ -46,7 +46,7 @@ def test_scope_file_grants_training_only():
     assert scope["test_access"] is False
     assert "FORMAL_EXPERIMENT" in scope["forbidden_scopes"]
     assert set(scope["allowed_datasets"]) == {"swat", "psm", "msl", "smap", "wadi"}
-    assert scope["task"] == "P1-NRS-PREREG-07"
+    assert scope["task"] in ("P1-NRS-PREREG-07", "P1-NRS-PREREG-08")
 
 
 def test_formal_scope_rejected():

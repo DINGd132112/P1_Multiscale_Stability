@@ -1,27 +1,37 @@
-﻿training_authorisation:
-  task: "P1-NRS-PREREG-07"
+training_authorisation:
+  task: "P1-NRS-PREREG-08"
   status: "GRANTED_FOR_TRAINING_VALIDATION"
-  granted_utc: "2026-12-09T18:48:41+08:00"
-  base_commit: "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd"
+  granted_utc: "2026-12-10T00:20:00+08:00"
+  base_commit: "7645fd2ace6a462f5d2c38234191fcb6b7b0d1d2"
   protocol_version: "p1-nrs-prereg-v1.3.0"
   protocol_hash: "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"
+  owner_decision:
+    decision: "OPTION_A_KEEP_FB_V1.1_90_10"
+    decided_utc: "2026-12-10T00:19:00+08:00"
+    channel: "project owner answered the PREREG-08 split decision gate"
+    scope: >
+      The owner approved keeping the frozen FB v1.1 90/10 split, fixing the data-split
+      implementation so it is driven by the protocol, retraining the five datasets and
+      recomputing H1 on the 90% Fit. The protocol YAML and its hash are not modified.
   allowed_scopes:
     - MODEL_DEVELOPMENT
     - TRAINING_VALIDATION
   forbidden_scopes:
     - FORMAL_EXPERIMENT
   allowed_datasets: [swat, psm, msl, smap, wadi]
-  stage2_datasets_pending: []  # added in PREREG-07 after data recovery validation
-  prereg07_added_datasets: [smap, wadi]
-  allowed_splits: [fit, val, calib]
+  allowed_splits: [fit, calibration]
+  split_id: "FB_v1.1_90_10"
+  fit_fraction: 0.90
+  calibration_fraction: 0.10
+  development_fraction: 0.00
   test_access: false
   formal_experiment_authorisation: "NOT_GRANTED"
   fpr_non_inferiority_status: "BLOCKED_PENDING_OWNER_DECISION"
   fpr_non_inferiority_margin: null
   seal_status: "DEFERRED_PENDING_REVIEW"
   notes: >
-    This file grants only model development and training/validation work on Fit/Val/Calib.
-    It does NOT authorise H1-H4 formal hypothesis tests, formal Test evaluation, or the
-    interpretation of Test results. protocol.experiment_authorisation stays NOT_GRANTED.
-
-
+    This file grants only model development and training/validation work on the protocol
+    Fit/Calibration splits of the five datasets. PREREG-06/07 60/20/20 artifacts stay
+    append-only historical evidence and are not overwritten. It does NOT authorise H1-H4
+    formal hypothesis tests, formal Test evaluation, or the interpretation of Test results.
+    protocol.experiment_authorisation stays NOT_GRANTED.
