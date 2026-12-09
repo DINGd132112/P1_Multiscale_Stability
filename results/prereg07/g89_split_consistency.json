@@ -1,0 +1,666 @@
+{
+  "gate": "G89",
+  "name": "Protocol Split Consistency Gate",
+  "status": "FAIL",
+  "protocol": {
+    "name": "FB_v1.1_90_10",
+    "hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "fit_fraction": 0.9,
+    "calibration_fraction": 0.1,
+    "development_fraction": 0.0
+  },
+  "owner_decision": "PENDING",
+  "checks": [
+    {
+      "id": "C1",
+      "name": "protocol declares one explicit split definition",
+      "status": "PASS",
+      "severity": "blocking",
+      "detail": {
+        "name": "FB_v1.1_90_10",
+        "source": "full-baseline docs/PROTOCOL.md v1.1; enforced by src/datasets/loader.py SPLITS",
+        "fit_fraction": 0.9,
+        "calibration_fraction": 0.1,
+        "development_fraction": 0.0,
+        "test_definition": "official test split, evaluated once",
+        "problems": []
+      }
+    },
+    {
+      "id": "C2",
+      "name": "implementation split defaults match the protocol",
+      "status": "FAIL",
+      "severity": "blocking",
+      "detail": {
+        "protocol": {
+          "fit_frac": 0.9,
+          "development_frac": 0.0
+        },
+        "code": {
+          "fit_frac": 0.6,
+          "val_frac": 0.2
+        },
+        "call_sites_without_split_config": 2,
+        "problems": [
+          "implementation fit_frac=0.6 but protocol declares 0.9",
+          "implementation val_frac=0.2 but protocol declares a development fraction of 0.0",
+          "2 prepare_dataset call site(s) do not pass any split configuration"
+        ],
+        "source_sha256": {
+          "src/data/splits.py": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898",
+          "src/data/dataset.py": "d866feae33fc5a19e00a7165a28bbe7b0ff57a91ceeba6b2b2f459c57726f5f3",
+          "src/training/pipeline.py": "ba0f056bd0f2d5a33580f69210581e49b6c0999cf6902d8365346debc4fa50dd",
+          "src/training/h1.py": "b52d31e928a16e533f7c434e0e03a6c6e8737124a04d109c5326f3a49ec7de6f"
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "name": "preregistered fingerprint manifest matches protocol",
+      "status": "PASS",
+      "severity": "blocking",
+      "detail": {
+        "datasets_checked": 5,
+        "problems": []
+      }
+    },
+    {
+      "id": "C4",
+      "name": "executed split (cache + run records) matches protocol",
+      "status": "FAIL",
+      "severity": "blocking",
+      "detail": {
+        "datasets_checked": 5,
+        "problems": [
+          "swat: executed cache fit_rows=284040 but protocol expects 426060 (FB_v1.1_90_10)",
+          "swat: executed cache val_rows=94680 but protocol expects 0 (FB_v1.1_90_10)",
+          "swat: executed cache calib_rows=94680 but protocol expects 47340 (FB_v1.1_90_10)",
+          "psm: executed cache fit_rows=79489 but protocol expects 119233 (FB_v1.1_90_10)",
+          "psm: executed cache val_rows=26496 but protocol expects 0 (FB_v1.1_90_10)",
+          "psm: executed cache calib_rows=26496 but protocol expects 13248 (FB_v1.1_90_10)",
+          "msl: executed cache fit_rows=34990 but protocol expects 52485 (FB_v1.1_90_10)",
+          "msl: executed cache val_rows=11663 but protocol expects 0 (FB_v1.1_90_10)",
+          "msl: executed cache calib_rows=11664 but protocol expects 5832 (FB_v1.1_90_10)",
+          "smap: executed cache fit_rows=81110 but protocol expects 121665 (FB_v1.1_90_10)",
+          "smap: executed cache val_rows=27037 but protocol expects 0 (FB_v1.1_90_10)",
+          "smap: executed cache calib_rows=27036 but protocol expects 13518 (FB_v1.1_90_10)",
+          "wadi: executed cache fit_rows=470743 but protocol expects 706114 (FB_v1.1_90_10)",
+          "wadi: executed cache val_rows=156914 but protocol expects 0 (FB_v1.1_90_10)",
+          "wadi: executed cache calib_rows=156914 but protocol expects 78457 (FB_v1.1_90_10)"
+        ]
+      }
+    },
+    {
+      "id": "C5",
+      "name": "run records carry split_id / fit_rows / calibration_rows / test_rows",
+      "status": "BLOCKED",
+      "severity": "blocking",
+      "detail": {
+        "required_fields": [
+          "split_id",
+          "fit_rows",
+          "calibration_rows",
+          "test_rows"
+        ],
+        "problems": [
+          "swat: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+          "psm: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+          "msl: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+          "smap: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+          "wadi: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']"
+        ]
+      }
+    },
+    {
+      "id": "C6",
+      "name": "single protocol split_id across all runs",
+      "status": "BLOCKED",
+      "severity": "blocking",
+      "detail": {
+        "reason": "no run carries a split_id"
+      }
+    },
+    {
+      "id": "C7",
+      "name": "run protocol_hash matches the frozen protocol",
+      "status": "PASS",
+      "severity": "blocking",
+      "detail": {
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "mismatched": {}
+      }
+    },
+    {
+      "id": "C8",
+      "name": "H1 runs on the protocol Fit block",
+      "status": "FAIL",
+      "severity": "blocking",
+      "detail": {
+        "datasets_checked": 5,
+        "problems": [
+          "swat: H1 n_fit=284040 but protocol Fit=426060.0",
+          "psm: H1 n_fit=79489 but protocol Fit=119233.0",
+          "msl: H1 n_fit=34990 but protocol Fit=52485.0",
+          "smap: H1 n_fit=81110 but protocol Fit=121665.0",
+          "wadi: H1 n_fit=470743 but protocol Fit=706114.0"
+        ]
+      }
+    },
+    {
+      "id": "C9",
+      "name": "cache key separates different splits and records the split",
+      "status": "PASS",
+      "severity": "blocking",
+      "detail": {
+        "cache_key_fields": [
+          "cache_version",
+          "dataset",
+          "raw",
+          "warmup_drop",
+          "fit_frac",
+          "val_frac"
+        ],
+        "samples": [
+          {
+            "dataset": "swat",
+            "split_signature": "60/20/20",
+            "cache_key": "a2d8c9a8b82f5c30"
+          },
+          {
+            "dataset": "swat",
+            "split_signature": "90/10",
+            "cache_key": "a68e83073f1bfa2f"
+          },
+          {
+            "dataset": "psm",
+            "split_signature": "60/20/20",
+            "cache_key": "ef3e2792770c575e"
+          },
+          {
+            "dataset": "psm",
+            "split_signature": "90/10",
+            "cache_key": "a14a5811c40446ae"
+          },
+          {
+            "dataset": "msl",
+            "split_signature": "60/20/20",
+            "cache_key": "7c067433b93ef5b9"
+          },
+          {
+            "dataset": "msl",
+            "split_signature": "90/10",
+            "cache_key": "1814c6930e54649e"
+          },
+          {
+            "dataset": "smap",
+            "split_signature": "60/20/20",
+            "cache_key": "283a88e0805baa35"
+          },
+          {
+            "dataset": "smap",
+            "split_signature": "90/10",
+            "cache_key": "1bfee10617a6bb0b"
+          },
+          {
+            "dataset": "wadi",
+            "split_signature": "60/20/20",
+            "cache_key": "ef807175220a024f"
+          },
+          {
+            "dataset": "wadi",
+            "split_signature": "90/10",
+            "cache_key": "56959c13e76d1603"
+          }
+        ],
+        "problems": [],
+        "notes": [
+          "cache key does not carry a split identifier; the split is still uniquely determined by fit/development fractions + raw hashes + warm-up trim, but a split_id would make the provenance explicit"
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "name": "historical baseline protocol boundary is explicit",
+      "status": "PASS",
+      "severity": "blocking",
+      "detail": {
+        "entries": [
+          {
+            "protocol": "FB_v1.1_90_10",
+            "declared_split": "Fit 90% / Calibration 10% of official train",
+            "source": "docs/PROTOCOL.md, configs/protocol/eval.yaml, src/datasets/loader.py",
+            "datasets": [
+              "msl",
+              "smap",
+              "psm",
+              "swat",
+              "wadi"
+            ],
+            "n_runs": 430,
+            "n_detectors": 26,
+            "mixed_into_current_results": false
+          },
+          {
+            "protocol": "p1-data-v1.0",
+            "declared_split": "Fit 60% / Val 20% / Calibration 20%",
+            "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0)",
+            "datasets": [
+              "swat",
+              "psm",
+              "msl"
+            ],
+            "n_runs": 9,
+            "n_detectors": null,
+            "mixed_into_current_results": false
+          }
+        ],
+        "mixing_policy": "The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses 90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.\n",
+        "problems": []
+      }
+    }
+  ],
+  "n_checks": 10,
+  "n_failed": 3,
+  "n_blocked": 2,
+  "findings": [
+    "C2 implementation split defaults match the protocol: implementation fit_frac=0.6 but protocol declares 0.9",
+    "C2 implementation split defaults match the protocol: implementation val_frac=0.2 but protocol declares a development fraction of 0.0",
+    "C2 implementation split defaults match the protocol: 2 prepare_dataset call site(s) do not pass any split configuration",
+    "C4 executed split (cache + run records) matches protocol: swat: executed cache fit_rows=284040 but protocol expects 426060 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: swat: executed cache val_rows=94680 but protocol expects 0 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: swat: executed cache calib_rows=94680 but protocol expects 47340 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: psm: executed cache fit_rows=79489 but protocol expects 119233 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: psm: executed cache val_rows=26496 but protocol expects 0 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: psm: executed cache calib_rows=26496 but protocol expects 13248 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: msl: executed cache fit_rows=34990 but protocol expects 52485 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: msl: executed cache val_rows=11663 but protocol expects 0 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: msl: executed cache calib_rows=11664 but protocol expects 5832 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: smap: executed cache fit_rows=81110 but protocol expects 121665 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: smap: executed cache val_rows=27037 but protocol expects 0 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: smap: executed cache calib_rows=27036 but protocol expects 13518 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: wadi: executed cache fit_rows=470743 but protocol expects 706114 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: wadi: executed cache val_rows=156914 but protocol expects 0 (FB_v1.1_90_10)",
+    "C4 executed split (cache + run records) matches protocol: wadi: executed cache calib_rows=156914 but protocol expects 78457 (FB_v1.1_90_10)",
+    "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: swat: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+    "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: psm: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+    "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: msl: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+    "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: smap: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+    "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: wadi: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+    "C6 single protocol split_id across all runs: no run carries a split_id",
+    "C8 H1 runs on the protocol Fit block: swat: H1 n_fit=284040 but protocol Fit=426060.0",
+    "C8 H1 runs on the protocol Fit block: psm: H1 n_fit=79489 but protocol Fit=119233.0",
+    "C8 H1 runs on the protocol Fit block: msl: H1 n_fit=34990 but protocol Fit=52485.0",
+    "C8 H1 runs on the protocol Fit block: smap: H1 n_fit=81110 but protocol Fit=121665.0",
+    "C8 H1 runs on the protocol Fit block: wadi: H1 n_fit=470743 but protocol Fit=706114.0"
+  ],
+  "pass_condition": "owner-confirmed split definition == protocol YAML == implementation defaults == processed caches == run records == H1 Fit rows; cache keys separate splits; the historical baseline protocol boundary is explicit; run protocol_hash matches",
+  "fail_condition": "any concrete protocol/implementation/run conflict, a split_id mismatch, or two data protocols mixed into one result set",
+  "blocked_condition": "missing evidence, or the owner has not confirmed the formal split definition",
+  "phase": "P1-NRS-PREREG-07-FINAL-AUDIT",
+  "work_package": "W2",
+  "generated_utc": "2026-12-09T15:46:03.150380+00:00",
+  "test_accessed": false,
+  "read_only": true,
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "split_id": "FB_v1.1_90_10_fit0.9_dev0_cal0.1",
+  "split_signature": "0.9/0/0.1",
+  "evidence": {
+    "protocol_yaml": "configs/protocol/paper1_prereg_v1.yaml",
+    "protocol_yaml_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089",
+    "fingerprint_manifest": "results/preregistration/data_fingerprints.json",
+    "fingerprint_manifest_sha256": "3fae47410019decf345998b53775bcfb3ffdf412e44b124c3558068b1c1cb077",
+    "datasets": {
+      "swat": {
+        "cache_meta": "data/processed/swat_a2d8c9a8b82f5c30.meta.json",
+        "run_record": "results/runs/prereg06_swat_w128__20261209T191214_745523_0002/run.json",
+        "h1_record": "results/prereg06/h1/prereg06_h1_swat__20261209T192825_876518_0000/h1.json",
+        "n_train_effective": 473400,
+        "expected_fit_rows": 426060,
+        "declared": {
+          "fit_rows": 426060,
+          "development_rows": 0,
+          "development_rows_note": "the FB v1.1 manifest records only Fit / Calibration / official Test; no development (Val) split exists",
+          "calibration_rows": 47340,
+          "protocol": "FB_v1.1_90_10"
+        },
+        "cache": {
+          "fit_rows": 284040,
+          "val_rows": 94680,
+          "calib_rows": 94680,
+          "fit_frac": 0.6,
+          "val_frac": 0.2,
+          "cache_key": "a2d8c9a8b82f5c30",
+          "cache_version": "p1-w1-v1"
+        },
+        "run": {
+          "present": true,
+          "split_id": null,
+          "fit_rows": null,
+          "val_rows": null,
+          "calib_rows": null,
+          "test_rows": null,
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 284040,
+          "val_samples": 94680,
+          "calib_samples": 94680,
+          "test_accessed": false
+        },
+        "h1": {
+          "n_fit": 284040,
+          "n_permutations_effective": 5000,
+          "test_accessed": false
+        }
+      },
+      "psm": {
+        "cache_meta": "data/processed/psm_ef3e2792770c575e.meta.json",
+        "run_record": "results/runs/prereg06_psm_w128__20261209T191210_801016_0001/run.json",
+        "h1_record": "results/prereg06/h1/prereg06_h1_psm__20261209T191450_618897_0000/h1.json",
+        "n_train_effective": 132481,
+        "expected_fit_rows": 119233,
+        "declared": {
+          "fit_rows": 119233,
+          "development_rows": 0,
+          "development_rows_note": "the FB v1.1 manifest records only Fit / Calibration / official Test; no development (Val) split exists",
+          "calibration_rows": 13248,
+          "protocol": "FB_v1.1_90_10"
+        },
+        "cache": {
+          "fit_rows": 79489,
+          "val_rows": 26496,
+          "calib_rows": 26496,
+          "fit_frac": 0.6,
+          "val_frac": 0.2,
+          "cache_key": "ef3e2792770c575e",
+          "cache_version": "p1-w1-v1"
+        },
+        "run": {
+          "present": true,
+          "split_id": null,
+          "fit_rows": null,
+          "val_rows": null,
+          "calib_rows": null,
+          "test_rows": null,
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 79489,
+          "val_samples": 26496,
+          "calib_samples": 26496,
+          "test_accessed": false
+        },
+        "h1": {
+          "n_fit": 79489,
+          "n_permutations_effective": 5000,
+          "test_accessed": false
+        }
+      },
+      "msl": {
+        "cache_meta": "data/processed/msl_7c067433b93ef5b9.meta.json",
+        "run_record": "results/runs/prereg06_msl_w128__20261209T191205_237850_0000/run.json",
+        "h1_record": "results/prereg06/h1/prereg06_h1_msl__20261209T190914_122551_0000/h1.json",
+        "n_train_effective": 58317,
+        "expected_fit_rows": 52485,
+        "declared": {
+          "fit_rows": 52485,
+          "development_rows": 0,
+          "development_rows_note": "the FB v1.1 manifest records only Fit / Calibration / official Test; no development (Val) split exists",
+          "calibration_rows": 5832,
+          "protocol": "FB_v1.1_90_10"
+        },
+        "cache": {
+          "fit_rows": 34990,
+          "val_rows": 11663,
+          "calib_rows": 11664,
+          "fit_frac": 0.6,
+          "val_frac": 0.2,
+          "cache_key": "7c067433b93ef5b9",
+          "cache_version": "p1-w1-v1"
+        },
+        "run": {
+          "present": true,
+          "split_id": null,
+          "fit_rows": null,
+          "val_rows": null,
+          "calib_rows": null,
+          "test_rows": null,
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 34990,
+          "val_samples": 11663,
+          "calib_samples": 11664,
+          "test_accessed": false
+        },
+        "h1": {
+          "n_fit": 34990,
+          "n_permutations_effective": 5000,
+          "test_accessed": false
+        }
+      },
+      "smap": {
+        "cache_meta": "data/processed/smap_283a88e0805baa35.meta.json",
+        "run_record": "results/runs/prereg06_smap_w128__20261209T214426_111514_0000/run.json",
+        "h1_record": "results/prereg06/h1/prereg06_h1_smap__20261209T214943_094332_0000/h1.json",
+        "n_train_effective": 135183,
+        "expected_fit_rows": 121665,
+        "declared": {
+          "fit_rows": 121665,
+          "development_rows": 0,
+          "development_rows_note": "the FB v1.1 manifest records only Fit / Calibration / official Test; no development (Val) split exists",
+          "calibration_rows": 13518,
+          "protocol": "FB_v1.1_90_10"
+        },
+        "cache": {
+          "fit_rows": 81110,
+          "val_rows": 27037,
+          "calib_rows": 27036,
+          "fit_frac": 0.6,
+          "val_frac": 0.2,
+          "cache_key": "283a88e0805baa35",
+          "cache_version": "p1-w1-v1"
+        },
+        "run": {
+          "present": true,
+          "split_id": null,
+          "fit_rows": null,
+          "val_rows": null,
+          "calib_rows": null,
+          "test_rows": null,
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 81110,
+          "val_samples": 27037,
+          "calib_samples": 27036,
+          "test_accessed": false
+        },
+        "h1": {
+          "n_fit": 81110,
+          "n_permutations_effective": 5000,
+          "test_accessed": false
+        }
+      },
+      "wadi": {
+        "cache_meta": "data/processed/wadi_ef807175220a024f.meta.json",
+        "run_record": "results/runs/prereg06_wadi_w128__20261209T214533_858540_0000/run.json",
+        "h1_record": "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json",
+        "n_train_effective": 784571,
+        "expected_fit_rows": 706114,
+        "declared": {
+          "fit_rows": 706114,
+          "development_rows": 0,
+          "development_rows_note": "the FB v1.1 manifest records only Fit / Calibration / official Test; no development (Val) split exists",
+          "calibration_rows": 78457,
+          "protocol": "FB_v1.1_90_10"
+        },
+        "cache": {
+          "fit_rows": 470743,
+          "val_rows": 156914,
+          "calib_rows": 156914,
+          "fit_frac": 0.6,
+          "val_frac": 0.2,
+          "cache_key": "ef807175220a024f",
+          "cache_version": "p1-w1-v1"
+        },
+        "run": {
+          "present": true,
+          "split_id": null,
+          "fit_rows": null,
+          "val_rows": null,
+          "calib_rows": null,
+          "test_rows": null,
+          "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+          "protocol_version": "p1-nrs-prereg-v1.3.0",
+          "train_samples": 470743,
+          "val_samples": 156914,
+          "calib_samples": 156914,
+          "test_accessed": false
+        },
+        "h1": {
+          "n_fit": 470743,
+          "n_permutations_effective": 5000,
+          "test_accessed": false
+        }
+      }
+    },
+    "code": {
+      "fit_frac": 0.6,
+      "val_frac": 0.2,
+      "build_splits_defaults": {
+        "fit_frac": 0.6,
+        "val_frac": 0.2
+      },
+      "cache_key_fields": [
+        "cache_version",
+        "dataset",
+        "raw",
+        "warmup_drop",
+        "fit_frac",
+        "val_frac"
+      ],
+      "call_sites_without_split_config": 2,
+      "call_sites": [
+        {
+          "path": "src/training/pipeline.py",
+          "line": 163,
+          "args": [
+            "dataset"
+          ],
+          "kwargs": [
+            "verbose"
+          ],
+          "passes_split_config": false
+        },
+        {
+          "path": "src/training/h1.py",
+          "line": 32,
+          "args": [
+            "dataset"
+          ],
+          "kwargs": [
+            "verbose"
+          ],
+          "passes_split_config": false
+        }
+      ],
+      "source_sha256": {
+        "src/data/splits.py": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898",
+        "src/data/dataset.py": "d866feae33fc5a19e00a7165a28bbe7b0ff57a91ceeba6b2b2f459c57726f5f3",
+        "src/training/pipeline.py": "ba0f056bd0f2d5a33580f69210581e49b6c0999cf6902d8365346debc4fa50dd",
+        "src/training/h1.py": "b52d31e928a16e533f7c434e0e03a6c6e8737124a04d109c5326f3a49ec7de6f"
+      }
+    },
+    "history": {
+      "entries": [
+        {
+          "protocol": "FB_v1.1_90_10",
+          "declared_split": "Fit 90% / Calibration 10% of official train",
+          "source": "docs/PROTOCOL.md, configs/protocol/eval.yaml, src/datasets/loader.py",
+          "datasets": [
+            "msl",
+            "smap",
+            "psm",
+            "swat",
+            "wadi"
+          ],
+          "n_runs": 430,
+          "n_detectors": 26,
+          "mixed_into_current_results": false
+        },
+        {
+          "protocol": "p1-data-v1.0",
+          "declared_split": "Fit 60% / Val 20% / Calibration 20%",
+          "source": "P1 docs/DATA_PROTOCOL.md (p1-data-v1.0)",
+          "datasets": [
+            "swat",
+            "psm",
+            "msl"
+          ],
+          "n_runs": 9,
+          "n_detectors": null,
+          "mixed_into_current_results": false
+        }
+      ],
+      "mixing_policy": "The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses 90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.\n",
+      "n_baseline_runs": 430,
+      "all_calibration_lengths_match": true,
+      "w1_7_audit": "results/audit/w17_a_protocol_audit.json"
+    },
+    "cache_key_samples": [
+      {
+        "dataset": "swat",
+        "split_signature": "60/20/20",
+        "cache_key": "a2d8c9a8b82f5c30"
+      },
+      {
+        "dataset": "swat",
+        "split_signature": "90/10",
+        "cache_key": "a68e83073f1bfa2f"
+      },
+      {
+        "dataset": "psm",
+        "split_signature": "60/20/20",
+        "cache_key": "ef3e2792770c575e"
+      },
+      {
+        "dataset": "psm",
+        "split_signature": "90/10",
+        "cache_key": "a14a5811c40446ae"
+      },
+      {
+        "dataset": "msl",
+        "split_signature": "60/20/20",
+        "cache_key": "7c067433b93ef5b9"
+      },
+      {
+        "dataset": "msl",
+        "split_signature": "90/10",
+        "cache_key": "1814c6930e54649e"
+      },
+      {
+        "dataset": "smap",
+        "split_signature": "60/20/20",
+        "cache_key": "283a88e0805baa35"
+      },
+      {
+        "dataset": "smap",
+        "split_signature": "90/10",
+        "cache_key": "1bfee10617a6bb0b"
+      },
+      {
+        "dataset": "wadi",
+        "split_signature": "60/20/20",
+        "cache_key": "ef807175220a024f"
+      },
+      {
+        "dataset": "wadi",
+        "split_signature": "90/10",
+        "cache_key": "56959c13e76d1603"
+      }
+    ]
+  },
+  "owner_decision_required": [
+    "ratify FB v1.1 90/10 and authorise retraining under it, or",
+    "approve an append-only protocol revision that legally redefines the Paper 1 split before any Test-based claim"
+  ],
+  "split_provenance_audit": "results/prereg07/split_provenance_audit.json"
+}
