@@ -307,7 +307,14 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
         print(f"[{dataset}] D/E controls seed={seed_i} ...", flush=True)
         for cname in ("D1", "D2", "D3", "D4", "D4p", "E"):
             if cname == "D1":
-                xv, m = column_shuffle_within_blocks(X_val, block_len=max(2, window), seed=2029 + seed_i)
+                if has_val:
+                    xv, m = column_shuffle_within_blocks(X_val, block_len=max(2, window),
+                                                         seed=2029 + seed_i)
+                else:
+                    xv = np.zeros((0, p), dtype=np.float64)
+                    m = {"control": "column_permutation_within_block",
+                         "preserved": ["marginals", "autocorrelation"],
+                         "destroyed": ["within-block cross-variable alignment"]}
                 xc, _ = column_shuffle_within_blocks(X_calib, block_len=max(2, window),
                                                      seed=2029 + seed_i)
                 ref_used = g_ref
@@ -323,8 +330,16 @@ def run_dataset(dataset: str, window: int = DEFAULT_WINDOW, device: str = "cuda"
                 xv, xc, ref_used = X_val, X_calib, ref_rewired
                 m = rew_meta
             elif cname == "D4p":
-                xv, m = fixed_margin_break_relation(X_val, min_shift=window, seed=2028 + seed_i)
-                xc, _ = fixed_margin_break_relation(X_calib, min_shift=window, seed=2028 + seed_i)
+                if has_val:
+                    xv, m = fixed_margin_break_relation(X_val, min_shift=window,
+                                                        seed=2028 + seed_i)
+                else:
+                    xv = np.zeros((0, p), dtype=np.float64)
+                    m = {"control": "fixed_margin_break_relation",
+                         "preserved": ["marginals", "within-variable autocorrelation"],
+                         "destroyed": ["cross-variable alignment"]}
+                xc, _ = fixed_margin_break_relation(X_calib, min_shift=window,
+                                                    seed=2028 + seed_i)
                 ref_used = g_ref
             else:  # E
                 xv, xc, ref_used = X_val, X_calib, ref_random
