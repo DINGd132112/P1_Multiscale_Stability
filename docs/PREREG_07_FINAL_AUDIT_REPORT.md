@@ -103,7 +103,7 @@ PREREG-01（`fdc78c6`）起的协议真源声明 FB v1.1 90/10 并明确排除 6
 | W2 | 新增 G89 门 + 自动测试 | **完成**：`src/audit/split_consistency.py`、`scripts/verify_prereg07_g89.py`、`tests/test_protocol_split_consistency.py`（14 项全过）、`results/prereg07/g89_split_consistency.json` |
 | W3 | WADI H1 执行方式审计与文档统一 | **完成**：[`docs/PREREG_07_WADI_H1_EXECUTION_AUDIT.md`](PREREG_07_WADI_H1_EXECUTION_AUDIT.md)；训练报告已改为 `thread_pool` |
 | W4 | Git 证据链溯源 | **完成**：[`docs/PREREG_07_GIT_PROVENANCE_AUDIT.md`](PREREG_07_GIT_PROVENANCE_AUDIT.md) |
-| W5 | FPR 非劣界负责人决策材料 | **完成**：[`docs/PREREG_07_FPR_OWNER_DECISION.md`](PREREG_07_FPR_OWNER_DECISION.md)；`margin = null`、`OWNER_DECISION = PENDING` |
+| W5 | FPR 非劣界负责人决策材料 | **完成**：[`docs/PREREG_07_FPR_OWNER_DECISION.md`](PREREG_07_FPR_OWNER_DECISION.md)；`margin = null`、`OWNER_DECISION = PENDING`；另报告 7 项协议/设计/代码表述差异（仅报告、未修改任何文件，见该文档 §6.3） |
 | W6 | 正式 Test 授权申请（申请，不是授权） | **完成**：[`docs/PREREG_07_FINAL_TEST_AUTHORIZATION_REQUEST.md`](PREREG_07_FINAL_TEST_AUTHORIZATION_REQUEST.md) |
 | W7 | 最终验收 G89–G93 + 验收 JSON + 本报告 | **完成**：G89 FAIL，G90/G91/G92/G93 PASS；`final_status = TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED` |
 
