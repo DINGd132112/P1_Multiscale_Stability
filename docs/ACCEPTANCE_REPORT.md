@@ -31,7 +31,7 @@
 | 正式运行记录 | **0** |
 | 是否训练模型 | **否** |
 | 是否生成正式实验结果 | **否** |
-| Git | 新提交（见 §11）；工作区干净 |
+| Git | **2a21241**（origin/master 已同步）；工作区干净 |
 
 ---
 
@@ -72,7 +72,7 @@
 | D7 | 修订前保护基线 | `results/preregistration/revision_baseline.json` | 完成 |
 | D8 | 自动测试与一致性审计结果 | `results/preregistration/preregistration_revision_audit.json`、`preregistration_verification_v1_1.json` | 完成 |
 | D9 | 协议验证结果 | `results/preregistration/protocol_validation_v1_1.json` | 完成 |
-| D10 | Git 提交 | 见 §11 | 完成 |
+| D10 | Git 提交 | **2a21241**（origin/master 同步） | 完成 |
 
 ---
 
