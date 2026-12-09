@@ -1,0 +1,294 @@
+{
+  "phase": "P1-NRS-PREREG-07-FINAL-AUDIT",
+  "work_package": "W0",
+  "generated_utc": "2026-12-09T15:53:45.938924+00:00",
+  "audit_start_utc": "2026-12-09T23:40:41+08:00",
+  "snapshot_note": "This snapshot was taken before the audit produced any commit; the audit's own commits are additional document/evidence commits on p1-nrs-prereg-07-final-audit and never rewrite the original four.",
+  "test_accessed": false,
+  "git": {
+    "branch": "p1-nrs-prereg-07-final-audit",
+    "initial_head": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+    "initial_head_observed": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+    "head_at_snapshot": "00693663e48b6d98285880652a9e103657d1f894",
+    "remote_heads": {
+      "origin/p1-nrs-prereg-07": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+      "origin/master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+      "origin/p1-nrs-prereg-06": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd"
+    },
+    "clean_status_at_audit_start": true,
+    "clean_status_at_audit_start_note": "verified by `git status --porcelain` returning empty at the first audit step, before any audit file was written",
+    "clean_status_at_snapshot": false,
+    "status_at_snapshot_raw": "?? results/prereg07/final_audit_acceptance.json\n?? results/prereg07/final_audit_baseline.json\n?? scripts/prereg07_final_audit_snapshot.py\n?? scripts/verify_prereg07_final_audit.py",
+    "master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+    "master_unchanged": true,
+    "commits": {
+      "f92f1e3": {
+        "full": "f92f1e37ce603ee280a0ae38b70d5af66c84a547",
+        "subject": "PREREG-07: restore and validate SMAP WADI data",
+        "author_date": "2026-12-09T22:47:44+08:00",
+        "commit_date": "2026-12-09T22:47:44+08:00",
+        "role": "experiment data recovery (SMAP/WADI)"
+      },
+      "4823c53": {
+        "full": "4823c534919ba6d3b1311e33925bc5db1d47e749",
+        "subject": "PREREG-07: complete five-dataset training coverage",
+        "author_date": "2026-12-09T22:47:49+08:00",
+        "commit_date": "2026-12-09T22:47:49+08:00",
+        "role": "experiment results (five-dataset training-stage runs)"
+      },
+      "89702c6": {
+        "full": "89702c6ed666c78c998be402713ff7ea8245e7a0",
+        "subject": "PREREG-07: provenance risk audit and acceptance report",
+        "author_date": "2026-12-09T22:47:54+08:00",
+        "commit_date": "2026-12-09T22:47:57+08:00",
+        "role": "acceptance evidence (provenance / risk / acceptance report)"
+      },
+      "71b3359": {
+        "full": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+        "subject": "docs: record PREREG-07 acceptance status after branch push",
+        "author_date": "2026-12-09T22:48:19+08:00",
+        "commit_date": "2026-12-09T22:48:19+08:00",
+        "role": "final document commit before the audit (acceptance status after push)"
+      }
+    }
+  },
+  "files": {
+    "configs/protocol/paper1_prereg_v1.yaml": {
+      "sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089",
+      "size_bytes": 30989
+    },
+    "configs/protocol/paper1_prereg_v1.revision.sha256": {
+      "sha256": "930ea30f28fb7e38829cf5917cc2591f51e6c68b1134fb1fb35aa1d9352b5032",
+      "size_bytes": 66
+    },
+    "configs/training_scope.yaml": {
+      "sha256": "78acd086d97f2feb97fb8ad7fece44d8e1ccad84d5116baef7962d6b6bf93c20",
+      "size_bytes": 1138
+    },
+    "src/data/splits.py": {
+      "sha256": "ac72e10ac4efa47d46d9f6e5e9717ddfee12626fe1ac5771e4913e42903b8898",
+      "size_bytes": 3455
+    },
+    "src/data/dataset.py": {
+      "sha256": "d866feae33fc5a19e00a7165a28bbe7b0ff57a91ceeba6b2b2f459c57726f5f3",
+      "size_bytes": 7748
+    },
+    "src/training/pipeline.py": {
+      "sha256": "ba0f056bd0f2d5a33580f69210581e49b6c0999cf6902d8365346debc4fa50dd",
+      "size_bytes": 22110
+    },
+    "src/training/h1.py": {
+      "sha256": "b52d31e928a16e533f7c434e0e03a6c6e8737124a04d109c5326f3a49ec7de6f",
+      "size_bytes": 2730
+    },
+    "src/protocol.py": {
+      "sha256": "e6651d3c9abd65b4343e6eff91a3e24ad4f9f7eaa71cf51fe5d6a85be446a3bb",
+      "size_bytes": 11347
+    },
+    "results/prereg07/acceptance.json": {
+      "sha256": "da06ba395b8d452b97bf9ee392ddc1233c61d49e4feb42a9b2418e93d32dae19",
+      "size_bytes": 8813
+    },
+    "results/prereg06/acceptance.json": {
+      "sha256": "0579695f39ff743a20ecbcd1564ccc3e4c900add4fe7440e13ab2778bd5b290a",
+      "size_bytes": 3284
+    },
+    "results/preregistration/data_fingerprints.json": {
+      "sha256": "3fae47410019decf345998b53775bcfb3ffdf412e44b124c3558068b1c1cb077",
+      "size_bytes": 12565
+    },
+    "results/prereg07/data_fingerprints.json": {
+      "sha256": "0637f6041845b7bdc49f6daa2a4f337881d85562ddfdb80e4aeaae24aa558681",
+      "size_bytes": 48728
+    },
+    "results/prereg07/data_recovery.json": {
+      "sha256": "955cd4825b9de71535527eb9e0e08253e98c2bd2249a1fccfd99dfae953850a5",
+      "size_bytes": 14258
+    },
+    "results/prereg07/training_summary.json": {
+      "sha256": "79c28a361eb582aa53d27e0a9390159b84621f0bf3c40b30a2cf65ac817606f4",
+      "size_bytes": 14178
+    },
+    "results/prereg07/b2_diagnostic_summary.json": {
+      "sha256": "c8431bbe04572469014564f03371c6d5d84afe04b7d5b629bfc790e3ac594d8e",
+      "size_bytes": 4092
+    },
+    "results/prereg07/protocol_provenance.json": {
+      "sha256": "74b8d378f626ca59f159ea8a64c28ce8a3dc05f4dc86ba92592bca0679e0cb4c",
+      "size_bytes": 4809
+    },
+    "results/prereg07/final_freeze_fingerprint.json": {
+      "sha256": "f6b12f412d0bbf13b46396a636ae76a24405831c9678fd069045402563455d9d",
+      "size_bytes": 472
+    },
+    "docs/PREREG_07_ACCEPTANCE_REPORT.md": {
+      "sha256": "227fd86b73a9fe2d8c6e1a21c805a6d6f28afae59a97a21deda4bacec57e2b2a",
+      "size_bytes": 5838
+    },
+    "docs/PREREG_07_TRAINING_REPORT.md": {
+      "sha256": "d24e6228dcf1d4c4acf7fec848dc18087db5a47e1f6d1fab4e5a0c1be2e43162",
+      "size_bytes": 3759
+    },
+    "docs/PREREG_07_B2_SCIENTIFIC_RISK.md": {
+      "sha256": "242f6b1bb15c990fc76c1a7c9fce2bf485a463324aa77e86de48fccae52fbc99",
+      "size_bytes": 5603
+    },
+    "results/runs/prereg06_msl_w128__20261209T191205_237850_0000/run.json": {
+      "sha256": "3dcc7355eafbe71f07f9dd359f5a391ba50a59b1b4c1e2da60e3a494e3655d98",
+      "size_bytes": 2228
+    },
+    "results/runs/prereg06_psm_w128__20261209T191210_801016_0001/run.json": {
+      "sha256": "75ce80359d3f7dccdab32bc2fedbbc9e765cdea114ae2eb39f1caeec29769137",
+      "size_bytes": 2226
+    },
+    "results/runs/prereg06_smap_w128__20261209T214426_111514_0000/run.json": {
+      "sha256": "533476c4b9247f705c6c842166c755831e8bcc983288a18f66c745ca8067535c",
+      "size_bytes": 2231
+    },
+    "results/runs/prereg06_swat_w128__20261209T191214_745523_0002/run.json": {
+      "sha256": "304f4d602a8db73fa1f2fb4e3be0d527ee9c4eaea608d69fe2df9545c35be10b",
+      "size_bytes": 2235
+    },
+    "results/runs/prereg06_wadi_w128__20261209T214533_858540_0000/run.json": {
+      "sha256": "7c8cc066ab3e887d842001ebc6a6419f582e5cc9306ebf52d7f4398f131feead",
+      "size_bytes": 2239
+    },
+    "results/prereg06/h1/prereg06_h1_msl__20261209T190914_122551_0000/h1.json": {
+      "sha256": "d6450d2e68e6c3b8da5f8789254f86f83c09ee4977931807a0e078c459b0ffe6",
+      "size_bytes": 3415
+    },
+    "results/prereg06/h1/prereg06_h1_psm__20261209T191450_618897_0000/h1.json": {
+      "sha256": "4f485af6c390d0d2917800c792595bc887d27f8be4bd57b9988b61bac0712d07",
+      "size_bytes": 2978
+    },
+    "results/prereg06/h1/prereg06_h1_smap__20261209T214943_094332_0000/h1.json": {
+      "sha256": "fc9bd81a96e562eaab0d966f2b866acd877888ea2c738339968bdfeea1410e10",
+      "size_bytes": 2982
+    },
+    "results/prereg06/h1/prereg06_h1_swat__20261209T192825_876518_0000/h1.json": {
+      "sha256": "19f91b1f28a55b22929d7e1ae4a69527913f1ef4ffad2d4a86fdc701ef5004f4",
+      "size_bytes": 3448
+    },
+    "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json": {
+      "sha256": "51cbaf9720cecf9dfb3e80a3b7906207de9cec8df24f23691c063f3850ee8293",
+      "size_bytes": 2293
+    }
+  },
+  "governance": {
+    "protocol_version": "p1-nrs-prereg-v1.3.0",
+    "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "protocol_status": "REVISION_PENDING_CHATGPT_REVIEW",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "experiment_authorisation": "NOT_GRANTED",
+    "g18_fpr_non_inferiority": "BLOCKED_PENDING_OWNER_DECISION",
+    "fpr_margin": null,
+    "training_scope_status": "GRANTED_FOR_TRAINING_VALIDATION"
+  },
+  "existing_acceptance": {
+    "source": "results/prereg07/acceptance.json",
+    "n_gates": 18,
+    "n_failed": 0,
+    "n_blocked": 0,
+    "final_status": "TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION",
+    "gates": [
+      {
+        "gate": "G71",
+        "name": "PREREG-06 history preserved",
+        "status": "PASS"
+      },
+      {
+        "gate": "G72",
+        "name": "SMAP data verification",
+        "status": "PASS"
+      },
+      {
+        "gate": "G73",
+        "name": "WADI data verification",
+        "status": "PASS"
+      },
+      {
+        "gate": "G74",
+        "name": "GPU training (five datasets)",
+        "status": "PASS"
+      },
+      {
+        "gate": "G75",
+        "name": "Model coverage consistent",
+        "status": "PASS"
+      },
+      {
+        "gate": "G76",
+        "name": "D/E seeds 42-46",
+        "status": "PASS"
+      },
+      {
+        "gate": "G77",
+        "name": "Multiscale 32/128/512 + H3/H4",
+        "status": "PASS"
+      },
+      {
+        "gate": "G78",
+        "name": "H1 five datasets (5000/5001)",
+        "status": "PASS"
+      },
+      {
+        "gate": "G79",
+        "name": "Independent recomputation",
+        "status": "PASS"
+      },
+      {
+        "gate": "G80",
+        "name": "Five-dataset summary",
+        "status": "PASS"
+      },
+      {
+        "gate": "G81",
+        "name": "B2 risk disclosure without method changes",
+        "status": "PASS"
+      },
+      {
+        "gate": "G82",
+        "name": "Protocol provenance",
+        "status": "PASS"
+      },
+      {
+        "gate": "G83",
+        "name": "final_freeze fingerprint recorded",
+        "status": "PASS"
+      },
+      {
+        "gate": "G84",
+        "name": "Test isolation (all runs test_accessed=false)",
+        "status": "PASS"
+      },
+      {
+        "gate": "G85",
+        "name": "Governance protection",
+        "status": "PASS"
+      },
+      {
+        "gate": "G86",
+        "name": "Full test suite",
+        "status": "PASS"
+      },
+      {
+        "gate": "G87",
+        "name": "Git sync",
+        "status": "PASS"
+      },
+      {
+        "gate": "G88",
+        "name": "Acceptance report complete",
+        "status": "PASS"
+      }
+    ],
+    "limitation": "G71-G88 did not include a protocol-split consistency check; G89 is added by this final audit and records the conflict."
+  },
+  "test_isolation": {
+    "n_training_run_records": 5,
+    "n_h1_records": 5,
+    "all_training_test_accessed_false": true,
+    "all_h1_test_accessed_false": true,
+    "test_arrays_or_labels_read_in_this_audit": false
+  }
+}
