@@ -1,0 +1,108 @@
+{
+  "phase": "PREREG-07 W4",
+  "current_protocol": {
+    "version": "p1-nrs-prereg-v1.3.0",
+    "hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "file_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089",
+    "head": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd"
+  },
+  "protocol_yaml_history": [
+    {
+      "commit": "15fa49858dea6953a1d06341e6033a8175eb8a05",
+      "yaml_present": true,
+      "declared_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "computed_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"
+    },
+    {
+      "commit": "57dfbd766d30deca9732307e9a7167ee6799b8cc",
+      "yaml_present": true,
+      "declared_hash": "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6",
+      "computed_hash": "1a877df9993a67f73f0478ace93876c58a4a53f4be098f492f355ba65e4e55e6"
+    },
+    {
+      "commit": "a545c146d6739a8e8cac811afb45bd687b805432",
+      "yaml_present": true,
+      "declared_hash": "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d",
+      "computed_hash": "62bdf4c288b0e0d22e13c1e88dc93baf44cbd0987c6b283fa09a5e5ff61df01d"
+    },
+    {
+      "commit": "bc6e3c46d168444b1a77af9afc1d449cd5752c40",
+      "yaml_present": true,
+      "declared_hash": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf",
+      "computed_hash": "6ac5c0feaee3b87079100c38a68cf9848a649cce53554429923d701225afffdf"
+    },
+    {
+      "commit": "2a2124112ee50ccabc8e6228c24a7f18d0c03750",
+      "yaml_present": true,
+      "declared_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe",
+      "computed_hash": "574df16703a043da31801575d6e67bfa73ad41a8a0259577af5378ceeeb7a9fe"
+    },
+    {
+      "commit": "fdc78c67a5d6a844b933fce5c9d29561650f1431",
+      "yaml_present": true,
+      "declared_hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf",
+      "computed_hash": "c088ae4293763223baced2c674a5532a7163cf653fae37cbf08511567b2b58bf"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+      "dataset": "msl",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "matches_current_hash": true,
+      "config_hash": "86f19d79a6b07c1b9247fa292a6dae4017ec69293f942e35234e951cbc18c7c8"
+    },
+    {
+      "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+      "dataset": "psm",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "matches_current_hash": true,
+      "config_hash": "86f19d79a6b07c1b9247fa292a6dae4017ec69293f942e35234e951cbc18c7c8"
+    },
+    {
+      "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+      "dataset": "smap",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+      "matches_current_hash": true,
+      "config_hash": "6596e6ce94a62f41663ace2e69786f29d60f76560643c9a9f7ca275a2d2c3e48"
+    },
+    {
+      "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+      "dataset": "swat",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "matches_current_hash": true,
+      "config_hash": "86f19d79a6b07c1b9247fa292a6dae4017ec69293f942e35234e951cbc18c7c8"
+    },
+    {
+      "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+      "dataset": "wadi",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+      "matches_current_hash": true,
+      "config_hash": "6596e6ce94a62f41663ace2e69786f29d60f76560643c9a9f7ca275a2d2c3e48"
+    }
+  ],
+  "training_scope": {
+    "task": "P1-NRS-PREREG-07",
+    "base_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+    "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "allowed_datasets": [
+      "swat",
+      "psm",
+      "msl",
+      "smap",
+      "wadi"
+    ],
+    "test_access": false
+  },
+  "note": "The protocol hash changed after the PREREG-05 acceptance commit when the H1 input lock was added (0f0497d). PREREG-06 runs record the post-lock hash; the PREREG-05 report cites the pre-lock hash. Historical records are not rewritten."
+}

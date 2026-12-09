@@ -1,0 +1,11 @@
+{
+  "path": "D:\\第三篇论文\\manifests\\final_freeze.json",
+  "exists": true,
+  "sha256": "f90fff26f9e0058af432e2a9db3b6ceb53b8bb0825b2f3e2ff652cdfb07087ab",
+  "size": 3300,
+  "external_repo_head": "9031ae7d91435e5078137f3da1039543f0efd314",
+  "external_git_status": "M manifests/final_freeze.json",
+  "decision": "keep as historical frozen record (PREREG-06 owner decision)",
+  "decision_document": "docs/PREREG_06_FINAL_FREEZE_DECISION.md",
+  "p1_modified": false
+}

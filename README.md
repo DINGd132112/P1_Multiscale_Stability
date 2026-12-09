@@ -99,6 +99,16 @@ python scripts/build_prereg06_tables.py
 python scripts/prereg06_report_tables.py
 python scripts/independently_recompute_prereg06.py
 python scripts/verify_prereg06.py
+
+# P1-NRS-PREREG-07 — five-dataset coverage and test-authorization preparation
+python scripts/prereg07_data_recovery.py        # SMAP/WADI raw identity + P1 caches + fingerprints
+python scripts/run_prereg06_training.py --datasets smap wadi
+python scripts/run_prereg06_h1.py --datasets smap
+python scripts/run_prereg07_h1_parallel.py --dataset wadi --workers 8
+python scripts/prereg07_baseline_audit.py
+python scripts/prereg07_provenance.py
+python scripts/prereg07_summary.py
+python scripts/verify_prereg07.py               # G71-G88 acceptance
 ```
 
 Everything is written under `results/`; raw data is only ever read.

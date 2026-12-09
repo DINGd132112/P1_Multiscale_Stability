@@ -1,0 +1,351 @@
+{
+  "phase": "P1-NRS-PREREG-07",
+  "protocol_version": "p1-nrs-prereg-v1.3.0",
+  "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "branch": "p1-nrs-prereg-07",
+  "head": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+  "n_training_runs": 5,
+  "n_h1_runs": 5,
+  "datasets": [
+    "msl",
+    "psm",
+    "smap",
+    "swat",
+    "wadi"
+  ],
+  "gates": [
+    {
+      "gate": "G71",
+      "name": "PREREG-06 history preserved",
+      "status": "PASS",
+      "evidence": {
+        "protected_runs": [
+          "prereg06_swat_w128__20261209T191214_745523_0002",
+          "prereg06_psm_w128__20261209T191210_801016_0001",
+          "prereg06_msl_w128__20261209T191205_237850_0000"
+        ],
+        "unchanged": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "gate": "G72",
+      "name": "SMAP data verification",
+      "status": "PASS",
+      "evidence": {
+        "identity": true,
+        "raw_hash_match": {
+          "train": true,
+          "test": true,
+          "label": true
+        },
+        "label_values_match": true,
+        "rows": {
+          "cache_file": "smap_283a88e0805baa35.npz",
+          "cache_hit": true,
+          "fit_rows": 81110,
+          "val_rows": 27037,
+          "calib_rows": 27036,
+          "test_rows": 427617,
+          "n_features": 25,
+          "split": {
+            "fit": {
+              "start": 0,
+              "stop": 81110,
+              "n_rows": 81110
+            },
+            "val": {
+              "start": 81110,
+              "stop": 108147,
+              "n_rows": 27037
+            },
+            "calib": {
+              "start": 108147,
+              "stop": 135183,
+              "n_rows": 27036
+            },
+            "test": {
+              "start": 0,
+              "stop": 427617,
+              "n_rows": 427617,
+              "official_split": true
+            },
+            "n_train_effective": 135183,
+            "warmup_drop": 0,
+            "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+          },
+          "n_test_positive": 54696,
+          "test_label_rate": 0.12790885301566587,
+          "X_fit_sha256": "a6090be631330c36e9ceed87afd89310e00eba40be09f7c17240b30293cf30b9",
+          "X_val_sha256": "de369e2ad6aec776e1c0a2980483d3c91626b8e42641a32e292509988ddc48bb",
+          "X_calib_sha256": "311020019b45c589a64402465ca929fbd3f6ac3aa62c04f671fb9e081169a68f"
+        }
+      }
+    },
+    {
+      "gate": "G73",
+      "name": "WADI data verification",
+      "status": "PASS",
+      "evidence": {
+        "identity": true,
+        "raw_hash_match": {
+          "train": true,
+          "test": true,
+          "label": null
+        },
+        "label_values_match": true,
+        "rows": {
+          "cache_file": "wadi_ef807175220a024f.npz",
+          "cache_hit": true,
+          "fit_rows": 470743,
+          "val_rows": 156914,
+          "calib_rows": 156914,
+          "test_rows": 172803,
+          "n_features": 127,
+          "split": {
+            "fit": {
+              "start": 0,
+              "stop": 470743,
+              "n_rows": 470743
+            },
+            "val": {
+              "start": 470743,
+              "stop": 627657,
+              "n_rows": 156914
+            },
+            "calib": {
+              "start": 627657,
+              "stop": 784571,
+              "n_rows": 156914
+            },
+            "test": {
+              "start": 0,
+              "stop": 172803,
+              "n_rows": 172803,
+              "official_split": true
+            },
+            "n_train_effective": 784571,
+            "warmup_drop": 0,
+            "ordering": "fit < val < calib < test (strictly time-ordered, no overlap)"
+          },
+          "n_test_positive": 9977,
+          "test_label_rate": 0.0577362661527867,
+          "X_fit_sha256": "2ee07c2a685ac55012a40b0db48edb9867a067fa3e553b2c1551baf3578f3ea5",
+          "X_val_sha256": "16b13eaa7b1245cc0988ebc4ff3e7d9aba925cc0cac832ceb830c94ac6709572",
+          "X_calib_sha256": "4d1c5a8227c0fcfb84f28531250acf4fd8d615e293f60050e3bafc13002ce284"
+        }
+      }
+    },
+    {
+      "gate": "G74",
+      "name": "GPU training (five datasets)",
+      "status": "PASS",
+      "evidence": {
+        "n_cuda_runs": 5,
+        "datasets": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ]
+      }
+    },
+    {
+      "gate": "G75",
+      "name": "Model coverage consistent",
+      "status": "PASS",
+      "evidence": {
+        "missing": {
+          "msl": [],
+          "psm": [],
+          "smap": [],
+          "swat": [],
+          "wadi": []
+        }
+      }
+    },
+    {
+      "gate": "G76",
+      "name": "D/E seeds 42-46",
+      "status": "PASS",
+      "evidence": {
+        "n_runs": 5
+      }
+    },
+    {
+      "gate": "G77",
+      "name": "Multiscale 32/128/512 + H3/H4",
+      "status": "PASS",
+      "evidence": {}
+    },
+    {
+      "gate": "G78",
+      "name": "H1 five datasets (5000/5001)",
+      "status": "PASS",
+      "evidence": {
+        "swat": {
+          "present": true,
+          "status": "OK",
+          "effective": 5000,
+          "failed": 0,
+          "denominator": 5001,
+          "test_accessed": false,
+          "ok": true
+        },
+        "psm": {
+          "present": true,
+          "status": "OK",
+          "effective": 5000,
+          "failed": 0,
+          "denominator": 5001,
+          "test_accessed": false,
+          "ok": true
+        },
+        "msl": {
+          "present": true,
+          "status": "OK",
+          "effective": 5000,
+          "failed": 0,
+          "denominator": 5001,
+          "test_accessed": false,
+          "ok": true
+        },
+        "smap": {
+          "present": true,
+          "status": "OK",
+          "effective": 5000,
+          "failed": 0,
+          "denominator": 5001,
+          "test_accessed": false,
+          "ok": true
+        },
+        "wadi": {
+          "present": true,
+          "status": "OK",
+          "effective": 5000,
+          "failed": 0,
+          "denominator": 5001,
+          "test_accessed": false,
+          "ok": true
+        }
+      }
+    },
+    {
+      "gate": "G79",
+      "name": "Independent recomputation",
+      "status": "PASS",
+      "evidence": {
+        "n_runs": 5,
+        "all_pass": true
+      }
+    },
+    {
+      "gate": "G80",
+      "name": "Five-dataset summary",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "swat",
+          "psm",
+          "msl",
+          "smap",
+          "wadi"
+        ]
+      }
+    },
+    {
+      "gate": "G81",
+      "name": "B2 risk disclosure without method changes",
+      "status": "PASS",
+      "evidence": {
+        "datasets": [
+          "msl",
+          "psm",
+          "smap",
+          "swat",
+          "wadi"
+        ],
+        "risk_doc": true
+      }
+    },
+    {
+      "gate": "G82",
+      "name": "Protocol provenance",
+      "status": "PASS",
+      "evidence": {
+        "hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "history_ok": true,
+        "runs_match": true,
+        "n_runs_in_provenance": 5
+      }
+    },
+    {
+      "gate": "G83",
+      "name": "final_freeze fingerprint recorded",
+      "status": "PASS",
+      "evidence": {
+        "sha256": "f90fff26f9e0058af432e2a9db3b6ceb53b8bb0825b2f3e2ff652cdfb07087ab",
+        "p1_modified": false
+      }
+    },
+    {
+      "gate": "G84",
+      "name": "Test isolation (all runs test_accessed=false)",
+      "status": "PASS",
+      "evidence": {
+        "n_training": 5,
+        "training_flags": [
+          "False"
+        ]
+      }
+    },
+    {
+      "gate": "G85",
+      "name": "Governance protection",
+      "status": "PASS",
+      "evidence": {
+        "authorisation": "NOT_GRANTED",
+        "seal": "DEFERRED_PENDING_REVIEW",
+        "g18": "BLOCKED_PENDING_OWNER_DECISION"
+      }
+    },
+    {
+      "gate": "G86",
+      "name": "Full test suite",
+      "status": "PASS",
+      "evidence": {
+        "tail": "383 passed, 1 skipped in 10.62s"
+      }
+    },
+    {
+      "gate": "G87",
+      "name": "Git sync",
+      "status": "FAIL",
+      "evidence": {
+        "branch": "p1-nrs-prereg-07",
+        "head": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+        "remote_head": "",
+        "clean": false
+      }
+    },
+    {
+      "gate": "G88",
+      "name": "Acceptance report complete",
+      "status": "PASS",
+      "evidence": {}
+    }
+  ],
+  "n_gates": 18,
+  "n_failed": 1,
+  "n_blocked": 0,
+  "final_status": "TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED",
+  "blocked": [
+    "formal Test access NOT_GRANTED",
+    "H1-H4 formal hypothesis tests not authorised",
+    "G18 FPR non-inferiority margin BLOCKED_PENDING_OWNER_DECISION"
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "phase": "PREREG-07 W0",
+  "prereg06_acceptance_status": "TRAINING_STAGE1_COMPLETE_PENDING_CHATGPT_REVIEW",
+  "prereg06_gates": {
+    "G60": "PASS",
+    "G61": "PASS",
+    "G62": "PASS",
+    "G63": "PASS",
+    "G64": "PASS",
+    "G65": "PASS",
+    "G66": "PASS",
+    "G67": "PASS",
+    "G68": "PASS",
+    "G69": "PASS",
+    "G70": "PASS"
+  },
+  "current_protocol_version": "p1-nrs-prereg-v1.3.0",
+  "current_protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+  "n_prereg06_runs": 5,
+  "datasets": [
+    "msl",
+    "psm",
+    "smap",
+    "swat",
+    "wadi"
+  ],
+  "all_devices_cuda": true,
+  "all_test_accessed_false": true,
+  "all_files_present": true,
+  "all_protocol_hashes": [
+    "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701"
+  ],
+  "runs": [
+    {
+      "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+      "dataset": "msl",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "test_accessed": false,
+      "run_scope": "TRAINING_VALIDATION",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "train_samples": 34990,
+      "val_samples": 11663,
+      "calib_samples": 11664,
+      "files": {
+        "scores.npz": {
+          "exists": true,
+          "size": 2596515,
+          "sha256": "4a8ced92f62b499eba01157b4078d7dc0316d5649455d268c2bfa916c8487d58"
+        },
+        "references.npz": {
+          "exists": true,
+          "size": 21058,
+          "sha256": "06ee2d8eedf98d27db8aa326cb12afd7f96e71637ed140e6d786a69ad0a222fc"
+        },
+        "fit_coefficients.npz": {
+          "exists": true,
+          "size": 140593,
+          "sha256": "651548e62372e2c245450ffe97fde855ea4c40f63d8aa842baef7b036f57765f"
+        },
+        "diagnostics.json": {
+          "exists": true,
+          "size": 29897,
+          "sha256": "47c15b346de1c6941697bbfd67734f24ef66691d2fb406d60683cde9244b9d69"
+        },
+        "run.json": {
+          "exists": true,
+          "size": 2228,
+          "sha256": "3dcc7355eafbe71f07f9dd359f5a391ba50a59b1b4c1e2da60e3a494e3655d98"
+        }
+      },
+      "files_all_present": true
+    },
+    {
+      "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+      "dataset": "psm",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "test_accessed": false,
+      "run_scope": "TRAINING_VALIDATION",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "train_samples": 79489,
+      "val_samples": 26496,
+      "calib_samples": 26496,
+      "files": {
+        "scores.npz": {
+          "exists": true,
+          "size": 7085011,
+          "sha256": "12b355d4496675aea795e4c57eca35707cc437e27eb1134a913a6cd9b8343f77"
+        },
+        "references.npz": {
+          "exists": true,
+          "size": 12436,
+          "sha256": "2c59e6462452f2433ab1f258939ae74dbd5b854c9a32b5846ce69a0c304a367d"
+        },
+        "fit_coefficients.npz": {
+          "exists": true,
+          "size": 80252,
+          "sha256": "9e9281b9106560c766e8ff99b0a16b20fdec6381b54ccd0daf6eee512a06ede5"
+        },
+        "diagnostics.json": {
+          "exists": true,
+          "size": 30334,
+          "sha256": "3f98e9c6bd4c22da4eb7742f2f83e01a2133a5f72510533cec4ca19e70d0be84"
+        },
+        "run.json": {
+          "exists": true,
+          "size": 2226,
+          "sha256": "75ce80359d3f7dccdab32bc2fedbbc9e765cdea114ae2eb39f1caeec29769137"
+        }
+      },
+      "files_all_present": true
+    },
+    {
+      "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+      "dataset": "smap",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "test_accessed": false,
+      "run_scope": "TRAINING_VALIDATION",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+      "train_samples": 81110,
+      "val_samples": 27037,
+      "calib_samples": 27036,
+      "files": {
+        "scores.npz": {
+          "exists": true,
+          "size": 4150131,
+          "sha256": "13cc7927d928a14c820c3f6d78450bbd11bf93f8d162814a4fbea7c794955fb5"
+        },
+        "references.npz": {
+          "exists": true,
+          "size": 11078,
+          "sha256": "6de89e7265aa47dda259b176f96c2b3fc4593c63e1e97cd60f54a86d9560ffce"
+        },
+        "fit_coefficients.npz": {
+          "exists": true,
+          "size": 71763,
+          "sha256": "587fa84cecc522354263ff371260e56aaeba5ece84b33f4cb403296cca665ac4"
+        },
+        "diagnostics.json": {
+          "exists": true,
+          "size": 29876,
+          "sha256": "6e386da2ddbd62764b76afc7eeda49e9a9dedd1f94e194fddea10a2e89fd244b"
+        },
+        "run.json": {
+          "exists": true,
+          "size": 2231,
+          "sha256": "533476c4b9247f705c6c842166c755831e8bcc983288a18f66c745ca8067535c"
+        }
+      },
+      "files_all_present": true
+    },
+    {
+      "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+      "dataset": "swat",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "test_accessed": false,
+      "run_scope": "TRAINING_VALIDATION",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+      "train_samples": 284040,
+      "val_samples": 94680,
+      "calib_samples": 94680,
+      "files": {
+        "scores.npz": {
+          "exists": true,
+          "size": 24534012,
+          "sha256": "8f5e0b78ee13493d0e71412111742690193941476865b3d8bf624fe486273d7a"
+        },
+        "references.npz": {
+          "exists": true,
+          "size": 34677,
+          "sha256": "8bcb6e180f1a8011939621f15ba7d26bc9d01c8eb73e3cc39cf2de46f987950c"
+        },
+        "fit_coefficients.npz": {
+          "exists": true,
+          "size": 214820,
+          "sha256": "cff9c28a40c59326a36df2ed02985b1698649c684ba0e688f84a24548fecec04"
+        },
+        "diagnostics.json": {
+          "exists": true,
+          "size": 30349,
+          "sha256": "abb5636519b11591df00fa62746dffb1bffae23a61f9bef723917b2c56015741"
+        },
+        "run.json": {
+          "exists": true,
+          "size": 2235,
+          "sha256": "304f4d602a8db73fa1f2fb4e3be0d527ee9c4eaea608d69fe2df9545c35be10b"
+        }
+      },
+      "files_all_present": true
+    },
+    {
+      "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+      "dataset": "wadi",
+      "device": "cuda",
+      "gpu_model": "NVIDIA GeForce RTX 5080",
+      "test_accessed": false,
+      "run_scope": "TRAINING_VALIDATION",
+      "protocol_version": "p1-nrs-prereg-v1.3.0",
+      "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+      "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+      "train_samples": 470743,
+      "val_samples": 156914,
+      "calib_samples": 156914,
+      "files": {
+        "scores.npz": {
+          "exists": true,
+          "size": 41191341,
+          "sha256": "9495f76ba3fd0b760eabdfa4984372083768356ac1e6226308dcdad3d6768aaa"
+        },
+        "references.npz": {
+          "exists": true,
+          "size": 233438,
+          "sha256": "1432dbafd2fdbe253908777bd7c2b3939b9da02687fe945856251f1f7161e7ff"
+        },
+        "fit_coefficients.npz": {
+          "exists": true,
+          "size": 1125334,
+          "sha256": "baf157315edb1e1c60023e0ec31f785a3734cef7e1c0ba93af27c98d09355b0a"
+        },
+        "diagnostics.json": {
+          "exists": true,
+          "size": 30037,
+          "sha256": "39cde236bb111b6c203ac000e70016a6a30d756c6ccb501f9995b73bb67f8fc3"
+        },
+        "run.json": {
+          "exists": true,
+          "size": 2239,
+          "sha256": "7c8cc066ab3e887d842001ebc6a6419f582e5cc9306ebf52d7f4398f131feead"
+        }
+      },
+      "files_all_present": true
+    }
+  ],
+  "docs": {
+    "docs/PREREG_06_TRAINING_READINESS.md": true,
+    "docs/PREREG_06_MODEL_IMPLEMENTATION.md": true,
+    "docs/PREREG_06_TRAINING_REPORT.md": true,
+    "docs/PREREG_06_EXPERIMENT_RESULTS.md": true,
+    "docs/PREREG_06_FAILURE_ANALYSIS.md": true,
+    "docs/PREREG_06_ACCEPTANCE_REPORT.md": true,
+    "docs/PREREG_06_FINAL_FREEZE_DECISION.md": true
+  },
+  "preserved": true
+}

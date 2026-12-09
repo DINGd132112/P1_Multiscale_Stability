@@ -588,6 +588,36 @@ G18 仍 BLOCKED；seal 仍 DEFERRED。
 
 ---
 
+## 2026-12-09 — P1-NRS-PREREG-07：五数据集覆盖与 Test 准入准备
+
+**未访问 Test、未运行 H1–H4 正式检验、未修改协议/授权/冻结状态。**
+
+### 数据恢复（W1）
+* 新增 P1 数据规格 SMAP（25 通道）与 WADI（127 通道，官方 test CSV 内嵌 label、含 datetime）；
+* `src/data/raw_io.py` 支持时间戳/内嵌标签列的删除；预处理与切分完全复用 P1 冻结实现；
+* SMAP/WADI 原始 CSV SHA-256 与父工作区 canonical 元数据一致；WADI 标签逐元素比较 0 差异；
+* 新增 processed caches 与指纹（`results/prereg07/data_fingerprints.json`）。
+
+### 训练覆盖补齐（W2）
+* SMAP 与 WADI 在 RTX 5080 上完成 19 组、多尺度、五 Seed 负对照训练运行；
+* WADI 的 B1 设计矩阵约 7.6 GB，改为分块 Gram 累加（数学等价），训练 130 s 完成；
+* H1：SWaT/PSM/MSL/SMAP 串行完成；WADI 用同一 shift 表并行执行（8 进程）完成，5000/5000 有效。
+
+### 五数据集诊断与 B2 风险（W3）
+* 五数据集统一比较表（`five_dataset_comparison.csv`）与 B2 诊断 JSON；
+* 披露 D2/D3/E 与 B2 的相关：SWaT/PSM/WADI 0.84–0.996，SMAP 为负相关；D4′ 五数据集均近 0；
+* 明确 H2-D/H2-E 可能失败，禁止改负对照/比较族规避。
+
+### 溯源与准入（W4/W5）
+* 协议六个历史版本 hash 全部“声明=独立复算”；当前 `ea2a57f3…`，全部运行使用当前 hash；
+* 数据指纹、final_freeze 指纹（`f90fff26…`）归档；
+* 新增 FPR 决策材料与 Test 授权申请；G18 仍 `BLOCKED_PENDING_OWNER_DECISION`。
+
+### 状态
+`TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION`（若全部 gate 通过）；Test 仍未授权。
+
+---
+
 ## Open items (deliberately not done in this phase)
 
 | item | why | owner gate |
