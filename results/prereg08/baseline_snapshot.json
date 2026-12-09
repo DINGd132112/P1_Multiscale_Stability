@@ -1,0 +1,976 @@
+{
+  "phase": "PREREG-08",
+  "work_package": "W0",
+  "generated_utc": "2026-12-09T16:10:40.718537+00:00",
+  "test_accessed": false,
+  "read_only": true,
+  "purpose": "immutable baseline snapshot before PREREG-08 changes anything",
+  "git": {
+    "base_branch": "p1-nrs-prereg-07-final-audit",
+    "base_head": "7645fd2ace6a462f5d2c38234191fcb6b7b0d1d2",
+    "new_branch": "p1-nrs-prereg-08",
+    "branch": "p1-nrs-prereg-08",
+    "head": "7645fd2ace6a462f5d2c38234191fcb6b7b0d1d2",
+    "clean_worktree": false,
+    "master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+    "remote_heads": {
+      "origin/master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+      "origin/p1-nrs-prereg-07": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+      "origin/p1-nrs-prereg-07-final-audit": "7645fd2ace6a462f5d2c38234191fcb6b7b0d1d2",
+      "origin/p1-nrs-prereg-08": "origin/p1-nrs-prereg-08"
+    },
+    "history_protection": {
+      "prereg06_runs_preserved": true,
+      "prereg07_runs_preserved": true,
+      "original_npz_h1_json_preserved": true,
+      "policy": "append-only; new runs get new run_ids; no historical record is overwritten by PREREG-08"
+    }
+  },
+  "protocol": {
+    "version": "p1-nrs-prereg-v1.3.0",
+    "hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+    "status": "REVISION_PENDING_CHATGPT_REVIEW",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "split_definition": {
+      "name": "FB_v1.1_90_10",
+      "source": "full-baseline docs/PROTOCOL.md v1.1; enforced by src/datasets/loader.py SPLITS",
+      "fit_definition": "first int(round(0.9 * T_train)) rows of the canonical official train",
+      "calibration_definition": "remaining rows of the canonical official train",
+      "test_definition": "official test split, evaluated once",
+      "swat_warmup_trim_rows": 21600,
+      "mixing_policy": "The P1 60/20/20 split and the full-baseline 90/10 split are never mixed. This phase uses 90/10 exclusively because all 430 completed baseline runs and the W1.7 diagnosis used it.\n",
+      "allowed_uses": {
+        "fit": "relationship estimation, model fitting, scaler statistics",
+        "calibration": "normal-score threshold calibration ONLY",
+        "test": "final evaluation only, once per frozen configuration"
+      },
+      "forbidden_uses": [
+        "fitting or selecting any relationship, model, feature or hyper-parameter on calibration",
+        "fitting or selecting anything on test",
+        "using calibration to estimate relationships that are then scored on calibration"
+      ]
+    },
+    "yaml_sha256": "d1e8604da4477fdd2588a6d0692199c335118d85c489ce9b1f4d493dff921089"
+  },
+  "governance": {
+    "experiment_authorisation": "NOT_GRANTED",
+    "seal_status": "DEFERRED_PENDING_REVIEW",
+    "g18_fpr_non_inferiority": "BLOCKED_PENDING_OWNER_DECISION",
+    "fpr_margin": null,
+    "final_freeze": {
+      "path": "D:\\第三篇论文\\manifests\\final_freeze.json",
+      "exists": true,
+      "sha256": "f90fff26f9e0058af432e2a9db3b6ceb53b8bb0825b2f3e2ff652cdfb07087ab",
+      "size": 3300,
+      "external_repo_head": "9031ae7d91435e5078137f3da1039543f0efd314",
+      "external_git_status": "M manifests/final_freeze.json",
+      "decision": "keep as historical frozen record (PREREG-06 owner decision)",
+      "decision_document": "docs/PREREG_06_FINAL_FREEZE_DECISION.md",
+      "p1_modified": false
+    }
+  },
+  "fingerprints": {
+    "swat": {
+      "raw_sha256": {
+        "train": "e7cc334f37517ed3a2fb27d82adc4249b67822383713bb8c261a97072070de09",
+        "test": "09cc018e19e8aa337fd9b8342cf5eca047d1e8725a052c41e6abf02083e94ea3",
+        "label": "7ad24bbfee32afe15151c68f373f493a1bf0561badbd2f4e5dac08d83d940b4b"
+      },
+      "raw_sizes": {
+        "train": 133562093,
+        "test": 120119224,
+        "label": 1349767
+      },
+      "processed_integrity": {
+        "processed_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\data\\processed\\swat_a2d8c9a8b82f5c30.npz",
+        "recorded_sha256": "7441238999d3c0dce573afd0664c6256a91163b367f8de99813110dfb43c368e",
+        "recorded_size": 14538957,
+        "current_sha256": "7441238999d3c0dce573afd0664c6256a91163b367f8de99813110dfb43c368e",
+        "current_size": 14538957,
+        "matches_recorded": true
+      },
+      "preregistration_split": {
+        "official_train_rows": 473400,
+        "official_test_rows": 449919,
+        "fit": {
+          "start": 0,
+          "stop": 426060,
+          "rows": 426060
+        },
+        "calibration": {
+          "start": 426060,
+          "stop": 473400,
+          "rows": 47340
+        },
+        "test": {
+          "start": 0,
+          "stop": 449919,
+          "rows": 449919
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      }
+    },
+    "psm": {
+      "raw_sha256": {
+        "train": "cc871dc50ee23084a738d6f2b20d53302aa8285b7a6e904670412b7ac9b56011",
+        "test": "728370ddd445d1053732129a191741a0e247ca67d502ad9d491a60b9a29018f7",
+        "label": "5819acd0c617be30af32d5f45f9bec299a6aa8d9f51a3f3e07c064a8c75dd7d7"
+      },
+      "raw_sizes": {
+        "train": 38672877,
+        "test": 25755905,
+        "label": 263530
+      },
+      "processed_integrity": {
+        "processed_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\data\\processed\\psm_ef3e2792770c575e.npz",
+        "recorded_sha256": "14b08db307afebbc985dc8b7cc4ddf7e870d1ade7677830aa922ce725447bd4a",
+        "recorded_size": 13882308,
+        "current_sha256": "14b08db307afebbc985dc8b7cc4ddf7e870d1ade7677830aa922ce725447bd4a",
+        "current_size": 13882308,
+        "matches_recorded": true
+      },
+      "preregistration_split": {
+        "official_train_rows": 132481,
+        "official_test_rows": 87841,
+        "fit": {
+          "start": 0,
+          "stop": 119233,
+          "rows": 119233
+        },
+        "calibration": {
+          "start": 119233,
+          "stop": 132481,
+          "rows": 13248
+        },
+        "test": {
+          "start": 0,
+          "stop": 87841,
+          "rows": 87841
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099999
+      }
+    },
+    "msl": {
+      "raw_sha256": {
+        "train": "8ceba1249a40c90c4df71737146b4f34969fd743797a0f492758b110cbb73810",
+        "test": "b28536ae0d1b0bca2b3f3d7ce7a5490d5c384cacb155a40edbc6bbf6ee3a26ff",
+        "label": "1aa1e5187b6b7c40026b4f9e11e02a1fe76ca0de8bf9a3713a608ce7f61afba2"
+      },
+      "raw_sizes": {
+        "train": 6908284,
+        "test": 8781394,
+        "label": 221197
+      },
+      "processed_integrity": {
+        "processed_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\data\\processed\\msl_7c067433b93ef5b9.npz",
+        "recorded_sha256": "3c310441e0cd588b8ca229ce7f07e1969bab99f5b017446ccc5a7684e84ab2fb",
+        "recorded_size": 288616,
+        "current_sha256": "3c310441e0cd588b8ca229ce7f07e1969bab99f5b017446ccc5a7684e84ab2fb",
+        "current_size": 288616,
+        "matches_recorded": true
+      },
+      "preregistration_split": {
+        "official_train_rows": 58317,
+        "official_test_rows": 73729,
+        "fit": {
+          "start": 0,
+          "stop": 52485,
+          "rows": 52485
+        },
+        "calibration": {
+          "start": 52485,
+          "stop": 58317,
+          "rows": 5832
+        },
+        "test": {
+          "start": 0,
+          "stop": 73729,
+          "rows": 73729
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.100005
+      }
+    },
+    "smap": {
+      "raw_sha256": {
+        "train": "1ff0876185e9a046a74face4449b8c6b0058e32706cb7faaea4a459bbb69d533",
+        "test": "6e9afc439c3b70ce54356bac1e1dac63fccb98557fd8a92c3faafcb9fbbeb492",
+        "label": "a7d9d6e596bb59fd4579a920488ad1e9c61c227ca69ca01be767094ce15a6dd6"
+      },
+      "raw_sizes": {
+        "train": 7793719,
+        "test": 24778890,
+        "label": 1282861
+      },
+      "processed_integrity": {
+        "processed_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\data\\processed\\smap_283a88e0805baa35.npz",
+        "recorded_sha256": "7c70af7783adf6b83dddbbd677a8b02c9ec60a55de9f99aa41cc63b6062060ef",
+        "recorded_size": 642030,
+        "current_sha256": "7c70af7783adf6b83dddbbd677a8b02c9ec60a55de9f99aa41cc63b6062060ef",
+        "current_size": 642030,
+        "matches_recorded": true
+      },
+      "preregistration_split": {
+        "official_train_rows": 135183,
+        "official_test_rows": 427617,
+        "fit": {
+          "start": 0,
+          "stop": 121665,
+          "rows": 121665
+        },
+        "calibration": {
+          "start": 121665,
+          "stop": 135183,
+          "rows": 13518
+        },
+        "test": {
+          "start": 0,
+          "stop": 427617,
+          "rows": 427617
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.099998
+      }
+    },
+    "wadi": {
+      "raw_sha256": {
+        "train": "a278ae880b115f4e8cb65e585ebfe14a15c0d248797adbe30904786af1be5120",
+        "test": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6",
+        "label": "f005cb4fc1df8ca731bdaf407d5c9ef3647299bd447db46a25e2d2b81fe896a6"
+      },
+      "raw_sizes": {
+        "train": 587132800,
+        "test": 150917261,
+        "label": 150917261
+      },
+      "processed_integrity": {
+        "processed_path": "D:\\第三篇论文\\P1_Multiscale_Stability\\data\\processed\\wadi_ef807175220a024f.npz",
+        "recorded_sha256": "f04aa452d3baeea879845fd6450c268f75819947dadb190c2f6fb88590a7b518",
+        "recorded_size": 22583893,
+        "current_sha256": "f04aa452d3baeea879845fd6450c268f75819947dadb190c2f6fb88590a7b518",
+        "current_size": 22583893,
+        "matches_recorded": true
+      },
+      "preregistration_split": {
+        "official_train_rows": 784571,
+        "official_test_rows": 172803,
+        "fit": {
+          "start": 0,
+          "stop": 706114,
+          "rows": 706114
+        },
+        "calibration": {
+          "start": 706114,
+          "stop": 784571,
+          "rows": 78457
+        },
+        "test": {
+          "start": 0,
+          "stop": 172803,
+          "rows": 172803
+        },
+        "rule": "Fit = first int(round(0.9*T_train)) rows of the canonical official train; Calibration = remaining rows; Test = official test",
+        "calibration_fraction": 0.1
+      }
+    }
+  },
+  "training_inventory": {
+    "n_completed_training_runs": 5,
+    "datasets": [
+      "msl",
+      "psm",
+      "smap",
+      "swat",
+      "wadi"
+    ],
+    "run_dirs": [
+      {
+        "run_dir": "results/runs/prereg06_msl_w128__20261209T191205_237850_0000",
+        "run_json": true,
+        "size_bytes": 2790343,
+        "run_id": "prereg06_msl_w128__20261209T191205_237850_0000",
+        "dataset": "msl",
+        "run_scope": "TRAINING_VALIDATION",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+        "train_samples": 34990,
+        "val_samples": 11663,
+        "calib_samples": 11664,
+        "test_accessed": false,
+        "training_seconds": 5.455,
+        "gpu_peak_memory_mb": 1623.56,
+        "device": "cuda",
+        "control_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "groups": [
+          "A1",
+          "A2",
+          "A_cap",
+          "B1",
+          "B2",
+          "B2_w32",
+          "B2_w512",
+          "B2_w128",
+          "C1",
+          "C2",
+          "H3_joint_32_512",
+          "H4_joint_32_128_512",
+          "H4_joint_32_512",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D4p",
+          "E"
+        ],
+        "has_split_id": false
+      },
+      {
+        "run_dir": "results/runs/prereg06_psm_w128__20261209T191210_801016_0001",
+        "run_json": true,
+        "size_bytes": 7210311,
+        "run_id": "prereg06_psm_w128__20261209T191210_801016_0001",
+        "dataset": "psm",
+        "run_scope": "TRAINING_VALIDATION",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+        "train_samples": 79489,
+        "val_samples": 26496,
+        "calib_samples": 26496,
+        "test_accessed": false,
+        "training_seconds": 3.68,
+        "gpu_peak_memory_mb": 1623.56,
+        "device": "cuda",
+        "control_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "groups": [
+          "A1",
+          "A2",
+          "A_cap",
+          "B1",
+          "B2",
+          "B2_w32",
+          "B2_w512",
+          "B2_w128",
+          "C1",
+          "C2",
+          "H3_joint_32_512",
+          "H4_joint_32_128_512",
+          "H4_joint_32_512",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D4p",
+          "E"
+        ],
+        "has_split_id": false
+      },
+      {
+        "run_dir": "results/runs/prereg06_smap_w128__20261209T214426_111514_0000",
+        "run_json": true,
+        "size_bytes": 4265131,
+        "run_id": "prereg06_smap_w128__20261209T214426_111514_0000",
+        "dataset": "smap",
+        "run_scope": "TRAINING_VALIDATION",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+        "train_samples": 81110,
+        "val_samples": 27037,
+        "calib_samples": 27036,
+        "test_accessed": false,
+        "training_seconds": 5.476,
+        "gpu_peak_memory_mb": 745.82,
+        "device": "cuda",
+        "control_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "groups": [
+          "A1",
+          "A2",
+          "A_cap",
+          "B1",
+          "B2",
+          "B2_w32",
+          "B2_w512",
+          "B2_w128",
+          "C1",
+          "C2",
+          "H3_joint_32_512",
+          "H4_joint_32_128_512",
+          "H4_joint_32_512",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D4p",
+          "E"
+        ],
+        "has_split_id": false
+      },
+      {
+        "run_dir": "results/runs/prereg06_swat_w128__20261209T191214_745523_0002",
+        "run_json": true,
+        "size_bytes": 24816145,
+        "run_id": "prereg06_swat_w128__20261209T191214_745523_0002",
+        "dataset": "swat",
+        "run_scope": "TRAINING_VALIDATION",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "git_commit": "0f0497df09f2dee8cc49b4b10533d5b80c03a531",
+        "train_samples": 284040,
+        "val_samples": 94680,
+        "calib_samples": 94680,
+        "test_accessed": false,
+        "training_seconds": 27.643,
+        "gpu_peak_memory_mb": 1623.56,
+        "device": "cuda",
+        "control_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "groups": [
+          "A1",
+          "A2",
+          "A_cap",
+          "B1",
+          "B2",
+          "B2_w32",
+          "B2_w512",
+          "B2_w128",
+          "C1",
+          "C2",
+          "H3_joint_32_512",
+          "H4_joint_32_128_512",
+          "H4_joint_32_512",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D4p",
+          "E"
+        ],
+        "has_split_id": false
+      },
+      {
+        "run_dir": "results/runs/prereg06_wadi_w128__20261209T214436_686413_0000",
+        "run_json": false,
+        "size_bytes": 0
+      },
+      {
+        "run_dir": "results/runs/prereg06_wadi_w128__20261209T214533_858540_0000",
+        "run_json": true,
+        "size_bytes": 42582441,
+        "run_id": "prereg06_wadi_w128__20261209T214533_858540_0000",
+        "dataset": "wadi",
+        "run_scope": "TRAINING_VALIDATION",
+        "protocol_version": "p1-nrs-prereg-v1.3.0",
+        "protocol_hash": "ea2a57f397c72a48b46d0695a7439dd4524d1a175b8aeb5afe3c9628918bf701",
+        "git_commit": "5aa462459a2bfdb902fefa30c4f8d2c94c3d49fd",
+        "train_samples": 470743,
+        "val_samples": 156914,
+        "calib_samples": 156914,
+        "test_accessed": false,
+        "training_seconds": 130.124,
+        "gpu_peak_memory_mb": 3921.34,
+        "device": "cuda",
+        "control_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "groups": [
+          "A1",
+          "A2",
+          "A_cap",
+          "B1",
+          "B2",
+          "B2_w32",
+          "B2_w512",
+          "B2_w128",
+          "C1",
+          "C2",
+          "H3_joint_32_512",
+          "H4_joint_32_128_512",
+          "H4_joint_32_512",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D4p",
+          "E"
+        ],
+        "has_split_id": false
+      }
+    ],
+    "aborted_or_incomplete_dirs": [
+      "results/runs/prereg06_wadi_w128__20261209T214436_686413_0000"
+    ],
+    "training_summary": {
+      "path": "results/prereg07/training_summary.json",
+      "n_datasets_trained": 5,
+      "datasets": [
+        "swat",
+        "psm",
+        "msl",
+        "smap",
+        "wadi"
+      ]
+    }
+  },
+  "h1_inventory": {
+    "n_records": 5,
+    "records": [
+      {
+        "path": "results/prereg06/h1/prereg06_h1_msl__20261209T190914_122551_0000/h1.json",
+        "run_id": "prereg06_h1_msl__20261209T190914_122551_0000",
+        "dataset": "msl",
+        "test_accessed": false,
+        "n_fit": 34990,
+        "n_permutations_requested": 5000,
+        "n_permutations_effective": 5000,
+        "n_permutations_failed": 0,
+        "seed": 2027,
+        "p_value_denominator": 5001,
+        "empirical_p": 0.0001999600079984003,
+        "observed": 0.4705324582017007,
+        "null_q95": 0.25844195422845306,
+        "block_len": 3499,
+        "seconds": 157.927,
+        "execution": null
+      },
+      {
+        "path": "results/prereg06/h1/prereg06_h1_psm__20261209T191450_618897_0000/h1.json",
+        "run_id": "prereg06_h1_psm__20261209T191450_618897_0000",
+        "dataset": "psm",
+        "test_accessed": false,
+        "n_fit": 79489,
+        "n_permutations_requested": 5000,
+        "n_permutations_effective": 5000,
+        "n_permutations_failed": 0,
+        "seed": 2027,
+        "p_value_denominator": 5001,
+        "empirical_p": 0.0001999600079984003,
+        "observed": 0.8171658203609669,
+        "null_q95": 0.5856790680390276,
+        "block_len": 7949,
+        "seconds": 114.65,
+        "execution": null
+      },
+      {
+        "path": "results/prereg06/h1/prereg06_h1_smap__20261209T214943_094332_0000/h1.json",
+        "run_id": "prereg06_h1_smap__20261209T214943_094332_0000",
+        "dataset": "smap",
+        "test_accessed": false,
+        "n_fit": 81110,
+        "n_permutations_requested": 5000,
+        "n_permutations_effective": 5000,
+        "n_permutations_failed": 0,
+        "seed": 2027,
+        "p_value_denominator": 5001,
+        "empirical_p": 0.0001999600079984003,
+        "observed": 0.6333472982114129,
+        "null_q95": 0.22371127711510055,
+        "block_len": 8111,
+        "seconds": 119.934,
+        "execution": null
+      },
+      {
+        "path": "results/prereg06/h1/prereg06_h1_swat__20261209T192825_876518_0000/h1.json",
+        "run_id": "prereg06_h1_swat__20261209T192825_876518_0000",
+        "dataset": "swat",
+        "test_accessed": false,
+        "n_fit": 284040,
+        "n_permutations_requested": 5000,
+        "n_permutations_effective": 5000,
+        "n_permutations_failed": 0,
+        "seed": 2027,
+        "p_value_denominator": 5001,
+        "empirical_p": 0.0001999600079984003,
+        "observed": 0.5724675242357744,
+        "null_q95": 0.14353371948331492,
+        "block_len": 28404,
+        "seconds": 747.835,
+        "execution": null
+      },
+      {
+        "path": "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json",
+        "run_id": "prereg07_h1_wadi__20261209T222633_927767_0000",
+        "dataset": "wadi",
+        "test_accessed": false,
+        "n_fit": 470743,
+        "n_permutations_requested": 5000,
+        "n_permutations_effective": 5000,
+        "n_permutations_failed": 0,
+        "seed": 2027,
+        "p_value_denominator": 5001,
+        "empirical_p": 0.0001999600079984003,
+        "observed": 0.5467710180357438,
+        "null_q95": 0.05601105343105963,
+        "block_len": 47074,
+        "seconds": 918.675,
+        "execution": {
+          "mode": "thread_pool",
+          "workers": 8,
+          "shift_table_matches_serial": true
+        }
+      }
+    ]
+  },
+  "acceptance": {
+    "prereg07_G71_G88": {
+      "source": "results/prereg07/acceptance.json",
+      "n_gates": 18,
+      "n_failed": 0,
+      "n_blocked": 0,
+      "final_status_as_recorded": "TRAINING_STAGE_COMPLETE_PENDING_TEST_AUTHORIZATION",
+      "gates": [
+        {
+          "gate": "G71",
+          "name": "PREREG-06 history preserved",
+          "status": "PASS"
+        },
+        {
+          "gate": "G72",
+          "name": "SMAP data verification",
+          "status": "PASS"
+        },
+        {
+          "gate": "G73",
+          "name": "WADI data verification",
+          "status": "PASS"
+        },
+        {
+          "gate": "G74",
+          "name": "GPU training (five datasets)",
+          "status": "PASS"
+        },
+        {
+          "gate": "G75",
+          "name": "Model coverage consistent",
+          "status": "PASS"
+        },
+        {
+          "gate": "G76",
+          "name": "D/E seeds 42-46",
+          "status": "PASS"
+        },
+        {
+          "gate": "G77",
+          "name": "Multiscale 32/128/512 + H3/H4",
+          "status": "PASS"
+        },
+        {
+          "gate": "G78",
+          "name": "H1 five datasets (5000/5001)",
+          "status": "PASS"
+        },
+        {
+          "gate": "G79",
+          "name": "Independent recomputation",
+          "status": "PASS"
+        },
+        {
+          "gate": "G80",
+          "name": "Five-dataset summary",
+          "status": "PASS"
+        },
+        {
+          "gate": "G81",
+          "name": "B2 risk disclosure without method changes",
+          "status": "PASS"
+        },
+        {
+          "gate": "G82",
+          "name": "Protocol provenance",
+          "status": "PASS"
+        },
+        {
+          "gate": "G83",
+          "name": "final_freeze fingerprint recorded",
+          "status": "PASS"
+        },
+        {
+          "gate": "G84",
+          "name": "Test isolation (all runs test_accessed=false)",
+          "status": "PASS"
+        },
+        {
+          "gate": "G85",
+          "name": "Governance protection",
+          "status": "PASS"
+        },
+        {
+          "gate": "G86",
+          "name": "Full test suite",
+          "status": "PASS"
+        },
+        {
+          "gate": "G87",
+          "name": "Git sync",
+          "status": "PASS"
+        },
+        {
+          "gate": "G88",
+          "name": "Acceptance report complete",
+          "status": "PASS"
+        }
+      ]
+    },
+    "final_audit_G89_G93": {
+      "source": "results/prereg07/final_audit_acceptance.json",
+      "final_status": "TRAINING_STAGE_BLOCKED_AUDIT_REQUIRED",
+      "n_failed": 1,
+      "n_blocked": 0,
+      "gates": [
+        {
+          "gate": "G89",
+          "name": "Protocol split consistency",
+          "status": "FAIL",
+          "evidence": {
+            "status_as_recorded": "FAIL",
+            "n_failed": 3,
+            "n_blocked": 2,
+            "failed_checks": [
+              "C2",
+              "C4",
+              "C8"
+            ],
+            "blocked_checks": [
+              "C5",
+              "C6"
+            ],
+            "owner_decision": "PENDING",
+            "split_provenance_audit": "results/prereg07/split_provenance_audit.json",
+            "record": "results/prereg07/g89_split_consistency.json",
+            "stale_problems": []
+          }
+        },
+        {
+          "gate": "G90",
+          "name": "WADI H1 execution record consistency",
+          "status": "PASS",
+          "evidence": {
+            "checks": {
+              "thread_pool": true,
+              "workers_ge_2": true,
+              "shift_table_matches_serial": true,
+              "permutations_effective_5000": true,
+              "permutations_failed_0": true,
+              "seed_2027": true,
+              "denominator_5001": true,
+              "ten_blocks": true,
+              "blocks_cover_fit": true,
+              "test_accessed_false": true,
+              "status_ok": true,
+              "training_report_consistent": true,
+              "execution_audit_doc_present": true
+            },
+            "h1_record": "results/prereg06/h1/prereg07_h1_wadi__20261209T222633_927767_0000/h1.json",
+            "h1_sha256": "51cbaf9720cecf9dfb3e80a3b7906207de9cec8df24f23691c063f3850ee8293",
+            "training_report_sha256": "d24e6228dcf1d4c4acf7fec848dc18087db5a47e1f6d1fab4e5a0c1be2e43162",
+            "execution_audit_doc": "docs/PREREG_07_WADI_H1_EXECUTION_AUDIT.md"
+          }
+        },
+        {
+          "gate": "G91",
+          "name": "Git evidence-chain completeness",
+          "status": "PASS",
+          "evidence": {
+            "branch": "p1-nrs-prereg-07-final-audit",
+            "head": "90cc523eeba8dab7b4c316a4164afae57debcc25",
+            "pre_audit_head": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+            "master": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+            "master_expected": "314d060eb3a71fd418f1655b3b6c264ae59e6324",
+            "original_commits": {
+              "f92f1e3": {
+                "exists": true,
+                "full": "f92f1e37ce603ee280a0ae38b70d5af66c84a547",
+                "subject": "PREREG-07: restore and validate SMAP WADI data",
+                "role": "SMAP/WADI data recovery"
+              },
+              "4823c53": {
+                "exists": true,
+                "full": "4823c534919ba6d3b1311e33925bc5db1d47e749",
+                "subject": "PREREG-07: complete five-dataset training coverage",
+                "role": "five-dataset training-stage runs"
+              },
+              "89702c6": {
+                "exists": true,
+                "full": "89702c6ed666c78c998be402713ff7ea8245e7a0",
+                "subject": "PREREG-07: provenance risk audit and acceptance report",
+                "role": "provenance / risk / acceptance evidence"
+              },
+              "71b3359": {
+                "exists": true,
+                "full": "71b3359db2b69a4502271dd95fe1d556e20323bb",
+                "subject": "docs: record PREREG-07 acceptance status after branch push",
+                "role": "acceptance status after branch push"
+              }
+            },
+            "remote_audit_branch": "origin/p1-nrs-prereg-07-final-audit",
+            "remote_audit_head": "90cc523eeba8dab7b4c316a4164afae57debcc25",
+            "remote_contains_pre_audit_head": true,
+            "baseline_json": "results/prereg07/final_audit_baseline.json",
+            "provenance_doc": "docs/PREREG_07_GIT_PROVENANCE_AUDIT.md",
+            "problems": []
+          }
+        },
+        {
+          "gate": "G92",
+          "name": "FPR owner-decision material completeness",
+          "status": "PASS",
+          "evidence": {
+            "tokens": {
+              "four_metrics": true,
+              "abs": true,
+              "rel": true,
+              "burden": true,
+              "block_max_token": true,
+              "absolute_definition": true,
+              "relative_definition": true,
+              "burden_unit": true,
+              "block_max_definition": true,
+              "bootstrap_5000": true,
+              "blocks_10": true,
+              "min_valid_reps_200": true,
+              "one_sided": true,
+              "joint_rule": true,
+              "unit_consistency": true,
+              "nonsignificance_forbidden": true,
+              "owner_pending": true,
+              "margin_null": true,
+              "g18_blocked": true,
+              "blank_decision_block": true
+            },
+            "margin": null,
+            "g18_status": "BLOCKED_PENDING_OWNER_DECISION",
+            "problems": [],
+            "doc": "docs/PREREG_07_FPR_OWNER_DECISION.md",
+            "doc_sha256": "667d95cfd721e47d8e2cdd55333a6250b5969adf796ca35c1a9d22393e822c20"
+          }
+        },
+        {
+          "gate": "G93",
+          "name": "Formal Test authorisation request completeness",
+          "status": "PASS",
+          "evidence": {
+            "tokens": {
+              "not_an_authorisation": true,
+              "ready_section": true,
+              "not_ready_section": true,
+              "g89_fail_recorded": true,
+              "margin_not_frozen": true,
+              "authoriser_field": true,
+              "authorisation_time_field": true,
+              "protocol_version_field": true,
+              "protocol_hash_field": true,
+              "allowed_datasets_field": true,
+              "comparison_families_field": true,
+              "statistical_tests_field": true,
+              "do_not_change_field": true,
+              "h2_not_run": true,
+              "h3_h4_not_run": true,
+              "test_not_authorised": true
+            },
+            "problems": [],
+            "doc": "docs/PREREG_07_FINAL_TEST_AUTHORIZATION_REQUEST.md",
+            "doc_sha256": "52abc45104afb66bec9b6c32e9e0b3bf7540ddecff2ba3ab9121fee35560557f",
+            "governance": {
+              "experiment_authorisation": "NOT_GRANTED",
+              "seal_status": "DEFERRED_PENDING_REVIEW",
+              "g18": "BLOCKED_PENDING_OWNER_DECISION"
+            }
+          }
+        }
+      ]
+    },
+    "g89_fail_original_evidence": {
+      "status": "FAIL",
+      "n_failed": 3,
+      "n_blocked": 2,
+      "checks": {
+        "C1": "PASS",
+        "C2": "FAIL",
+        "C3": "PASS",
+        "C4": "FAIL",
+        "C5": "BLOCKED",
+        "C6": "BLOCKED",
+        "C7": "PASS",
+        "C8": "FAIL",
+        "C9": "PASS",
+        "C10": "PASS"
+      },
+      "findings": [
+        "C2 implementation split defaults match the protocol: implementation fit_frac=0.6 but protocol declares 0.9",
+        "C2 implementation split defaults match the protocol: implementation val_frac=0.2 but protocol declares a development fraction of 0.0",
+        "C2 implementation split defaults match the protocol: 2 prepare_dataset call site(s) do not pass any split configuration",
+        "C4 executed split (cache + run records) matches protocol: swat: executed cache fit_rows=284040 but protocol expects 426060 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: swat: executed cache val_rows=94680 but protocol expects 0 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: swat: executed cache calib_rows=94680 but protocol expects 47340 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: psm: executed cache fit_rows=79489 but protocol expects 119233 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: psm: executed cache val_rows=26496 but protocol expects 0 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: psm: executed cache calib_rows=26496 but protocol expects 13248 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: msl: executed cache fit_rows=34990 but protocol expects 52485 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: msl: executed cache val_rows=11663 but protocol expects 0 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: msl: executed cache calib_rows=11664 but protocol expects 5832 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: smap: executed cache fit_rows=81110 but protocol expects 121665 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: smap: executed cache val_rows=27037 but protocol expects 0 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: smap: executed cache calib_rows=27036 but protocol expects 13518 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: wadi: executed cache fit_rows=470743 but protocol expects 706114 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: wadi: executed cache val_rows=156914 but protocol expects 0 (FB_v1.1_90_10)",
+        "C4 executed split (cache + run records) matches protocol: wadi: executed cache calib_rows=156914 but protocol expects 78457 (FB_v1.1_90_10)",
+        "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: swat: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+        "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: psm: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+        "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: msl: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+        "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: smap: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+        "C5 run records carry split_id / fit_rows / calibration_rows / test_rows: wadi: run record missing ['split_id', 'fit_rows', 'calibration_rows', 'test_rows']",
+        "C6 single protocol split_id across all runs: no run carries a split_id",
+        "C8 H1 runs on the protocol Fit block: swat: H1 n_fit=284040 but protocol Fit=426060.0",
+        "C8 H1 runs on the protocol Fit block: psm: H1 n_fit=79489 but protocol Fit=119233.0",
+        "C8 H1 runs on the protocol Fit block: msl: H1 n_fit=34990 but protocol Fit=52485.0",
+        "C8 H1 runs on the protocol Fit block: smap: H1 n_fit=81110 but protocol Fit=121665.0",
+        "C8 H1 runs on the protocol Fit block: wadi: H1 n_fit=470743 but protocol Fit=706114.0"
+      ],
+      "owner_decision": "PENDING",
+      "record": "results/prereg07/g89_split_consistency.json"
+    }
+  },
+  "test_isolation": {
+    "n_training_run_records": 5,
+    "all_training_test_accessed_false": true,
+    "n_h1_records": 5,
+    "all_h1_test_accessed_false": true,
+    "test_arrays_or_labels_read_in_this_snapshot": false,
+    "formal_test_authorised": false
+  },
+  "disk_usage": {
+    "results_runs_bytes": 81675237,
+    "data_processed_bytes": 51969854,
+    "results_prereg07_bytes": 478481794
+  }
+}
